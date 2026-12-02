@@ -185,7 +185,7 @@ export const NODES: StoryNode[] = [
   {
     "id": "oss",
     "label": "Open source",
-    "sub": "32 merged upstream",
+    "sub": "34 merged upstream",
     "r": 12,
     "color": "#5ee6ff",
     "target": "#source",

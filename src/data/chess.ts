@@ -6,28 +6,28 @@
 export type ChessData = typeof chess;
 
 export const chess = {
-  "generatedAt": "2026-11-20T16:13:59.686Z",
+  "generatedAt": "2026-12-02T03:21:41.587Z",
   "username": "darkpandawarrior",
   "totals": {
-    "games": 19300,
-    "wins": 9389,
-    "losses": 9421,
+    "games": 19333,
+    "wins": 9404,
+    "losses": 9439,
     "draws": 490,
     "hours": 763
   },
   "boardTime": {
     "scope": "both platforms, two measurements",
     "lichessHours": 763,
-    "chesscomHours": 312,
-    "combinedHours": 1075,
+    "chesscomHours": 314,
+    "combinedHours": 1078,
     "note": "lichess self-reports playTime.total; the chess.com half is derived from live-game PGN wall clock (UTCDate/StartTime to EndDate/EndTime). Two measurement methods, not one uniform metric.",
     "chesscom": {
-      "games": 4875,
+      "games": 4908,
       "skipped": 0,
       "excludedDaily": 306,
       "byClass": {
         "bullet": 28.7,
-        "blitz": 268.3,
+        "blitz": 270.6,
         "rapid": 14.8
       },
       "meanMinutes": 3.8
@@ -35,9 +35,9 @@ export const chess = {
   },
   "length": {
     "scope": "chess.com",
-    "games": 4875,
+    "games": 4908,
     "median": 32,
-    "mean": 33.963,
+    "mean": 33.951,
     "max": 90,
     "winMedian": 29,
     "lossMedian": 33,
@@ -45,47 +45,47 @@ export const chess = {
       {
         "lo": 0,
         "hi": 20,
-        "n": 728,
-        "winRate": 0.582,
-        "flagShareOfLosses": 0.128
+        "n": 732,
+        "winRate": 0.579,
+        "flagShareOfLosses": 0.127
       },
       {
         "lo": 20,
         "hi": 30,
-        "n": 1383,
-        "winRate": 0.561,
-        "flagShareOfLosses": 0.306
+        "n": 1394,
+        "winRate": 0.56,
+        "flagShareOfLosses": 0.303
       },
       {
         "lo": 30,
         "hi": 40,
-        "n": 1284,
-        "winRate": 0.493,
-        "flagShareOfLosses": 0.355
+        "n": 1293,
+        "winRate": 0.495,
+        "flagShareOfLosses": 0.354
       },
       {
         "lo": 40,
         "hi": 50,
-        "n": 636,
-        "winRate": 0.467,
-        "flagShareOfLosses": 0.339
+        "n": 642,
+        "winRate": 0.466,
+        "flagShareOfLosses": 0.344
       },
       {
         "lo": 50,
         "hi": 60,
-        "n": 400,
-        "winRate": 0.365,
-        "flagShareOfLosses": 0.402
+        "n": 402,
+        "winRate": 0.366,
+        "flagShareOfLosses": 0.404
       },
       {
         "lo": 60,
         "hi": null,
-        "n": 255,
-        "winRate": 0.267,
-        "flagShareOfLosses": 0.31
+        "n": 256,
+        "winRate": 0.266,
+        "flagShareOfLosses": 0.314
       }
     ],
-    "decided": 4686
+    "decided": 4719
   },
   "material": {
     "scope": "chess.com",
@@ -98,7 +98,7 @@ export const chess = {
     "moves": [
       {
         "move": "d4",
-        "n": 1837
+        "n": 1854
       },
       {
         "move": "g3",
@@ -124,18 +124,18 @@ export const chess = {
   },
   "clutch": {
     "scope": "chess.com",
-    "n": 606,
-    "wins": 182,
-    "rate": 0.3
+    "n": 612,
+    "wins": 183,
+    "rate": 0.299
   },
   "checkmate": {
     "scope": "chess.com",
-    "delivered": 735,
-    "received": 1113
+    "delivered": 740,
+    "received": 1118
   },
   "span": {
     "from": "2019-02-09",
-    "to": "2026-11-20"
+    "to": "2026-12-01"
   },
   "activityByYear": [
     {
@@ -176,7 +176,7 @@ export const chess = {
     {
       "year": "2026",
       "lichess": 0,
-      "chesscom": 1512
+      "chesscom": 1545
     }
   ],
   "platforms": [
@@ -214,8 +214,8 @@ export const chess = {
       "id": "chess.com",
       "url": "https://www.chess.com/member/darkpandawarrior",
       "joined": "2021-01-22",
-      "lastActive": "2026-11-20",
-      "games": 5181,
+      "lastActive": "2026-12-01",
+      "games": 5214,
       "peaks": [
         {
           "format": "blitz",
@@ -238,8 +238,8 @@ export const chess = {
     }
   ],
   "thesis": {
-    "decidedOnClock": 0.41,
-    "lossesOnTime": 0.494,
+    "decidedOnClock": 0.409,
+    "lossesOnTime": 0.493,
     "winsOnTime": 0.325,
     "deciles": [
       {
@@ -250,7 +250,7 @@ export const chess = {
       },
       {
         "bucket": 1,
-        "win": 0.951,
+        "win": 0.952,
         "loss": 0.935,
         "gap": 0.017
       },
@@ -263,8 +263,8 @@ export const chess = {
       {
         "bucket": 3,
         "win": 0.822,
-        "loss": 0.769,
-        "gap": 0.053
+        "loss": 0.77,
+        "gap": 0.052
       },
       {
         "bucket": 4,
@@ -275,24 +275,24 @@ export const chess = {
       {
         "bucket": 5,
         "win": 0.67,
-        "loss": 0.593,
+        "loss": 0.594,
         "gap": 0.077
       },
       {
         "bucket": 6,
         "win": 0.586,
         "loss": 0.501,
-        "gap": 0.085
+        "gap": 0.084
       },
       {
         "bucket": 7,
         "win": 0.506,
         "loss": 0.42,
-        "gap": 0.086
+        "gap": 0.085
       },
       {
         "bucket": 8,
-        "win": 0.436,
+        "win": 0.435,
         "loss": 0.355,
         "gap": 0.081
       },
@@ -303,11 +303,11 @@ export const chess = {
         "gap": 0.081
       }
     ],
-    "sampleSize": 3600
+    "sampleSize": 3633
   },
   "discipline": {
-    "distinctDays": 2345,
-    "spanDays": 2842,
+    "distinctDays": 2353,
+    "spanDays": 2853,
     "longestDayStreak": 298,
     "longestWin": 12,
     "longestLoss": 14
@@ -315,23 +315,23 @@ export const chess = {
   "tilt": {
     "afterWin": 0.502,
     "afterLoss": 0.47,
-    "n": 8498
+    "n": 8508
   },
   "sessionDecay": [
     {
       "position": 1,
       "winRate": 0.484,
-      "n": 10557
+      "n": 10580
     },
     {
       "position": 2,
       "winRate": 0.485,
-      "n": 4297
+      "n": 4303
     },
     {
       "position": 3,
       "winRate": 0.489,
-      "n": 2054
+      "n": 2058
     },
     {
       "position": 4,
@@ -595,48 +595,48 @@ export const chess = {
       "openings": [
         {
           "name": "Scandinavian Defense Mieses Kotrc Variation",
-          "count": 215,
-          "share": 0.283
+          "count": 220,
+          "share": 0.284
         },
         {
           "name": "Scandinavian Defense",
-          "count": 61,
-          "share": 0.08
+          "count": 63,
+          "share": 0.081
         },
         {
           "name": "Queens Pawn Opening Zukertort Chigorin Variation",
-          "count": 24,
+          "count": 25,
           "share": 0.032
         },
         {
           "name": "French Defense Advance Variation",
-          "count": 22,
-          "share": 0.029
+          "count": 23,
+          "share": 0.03
         },
         {
           "name": "Queens Pawn Opening",
           "count": 22,
-          "share": 0.029
+          "share": 0.028
         }
       ]
     }
   ],
   "colour": {
     "white": {
-      "games": 9651,
+      "games": 9668,
       "winRate": 0.49
     },
     "black": {
-      "games": 9649,
-      "winRate": 0.483
+      "games": 9665,
+      "winRate": 0.482
     }
   },
   "accuracy": {
-    "mean": 70.634,
-    "inWins": 73.622,
-    "inLosses": 64.132,
-    "covered": 523,
-    "total": 5181
+    "mean": 70.587,
+    "inWins": 73.541,
+    "inLosses": 64.047,
+    "covered": 532,
+    "total": 5214
   },
   "bestUpset": {
     "opRating": 1867,
@@ -647,25 +647,23 @@ export const chess = {
     "speed": "rapid"
   },
   "puzzle": {
-    "id": "GjqO9",
-    "fen": "5k2/8/5PPK/1p6/1P2p3/3b1P2/8/8 w - - 0 1",
+    "id": "hXNHy",
+    "fen": "5rk1/6p1/4b2p/1p1p4/p2P1R2/2P1p1P1/P1B1RrK1/8 w - - 1 1",
     "solution": [
-      "g6g7",
-      "f8f7",
-      "h6h7",
-      "f7f6",
-      "g7g8q"
+      "e2f2",
+      "e3f2",
+      "c2h7",
+      "g8h7",
+      "f4f8"
     ],
-    "rating": 1741,
+    "rating": 1914,
     "themes": [
       "endgame",
-      "advancedPawn",
-      "crushing",
       "long",
-      "promotion",
-      "bishopEndgame"
+      "deflection",
+      "advantage"
     ],
-    "lastMove": "e5e4"
+    "lastMove": "f3f2"
   },
   "arc": [
     {
@@ -1237,8 +1235,16 @@ export const chess = {
           "r": 1355
         },
         {
-          "t": 1795189675000,
-          "r": 1355
+          "t": 1796026251000,
+          "r": 1357
+        },
+        {
+          "t": 1796055949000,
+          "r": 1365
+        },
+        {
+          "t": 1796134156000,
+          "r": 1332
         }
       ]
     },
