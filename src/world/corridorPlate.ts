@@ -27,11 +27,11 @@ export interface CorridorPlateMeta {
   years: CorridorPlateYear[];
 }
 export const corridorPlateMeta: CorridorPlateMeta = {
-  "generatedAt": "2026-11-20T16:14:00.407Z",
+  "generatedAt": "2026-12-03T08:11:06.319Z",
   "width": 2400,
   "height": 800,
   "from": "2019-01",
-  "to": "2026-11",
+  "to": "2026-12",
   "lanes": [
     {
       "key": "work",
@@ -65,31 +65,35 @@ export const corridorPlateMeta: CorridorPlateMeta = {
     },
     {
       "year": 2020,
-      "xFraction": 0.1263157894736842
+      "xFraction": 0.125
     },
     {
       "year": 2021,
-      "xFraction": 0.25263157894736843
+      "xFraction": 0.25
     },
     {
       "year": 2022,
-      "xFraction": 0.37894736842105264
+      "xFraction": 0.375
     },
     {
       "year": 2023,
-      "xFraction": 0.5052631578947369
+      "xFraction": 0.5
     },
     {
       "year": 2024,
-      "xFraction": 0.631578947368421
+      "xFraction": 0.625
     },
     {
       "year": 2025,
-      "xFraction": 0.7578947368421053
+      "xFraction": 0.75
     },
     {
       "year": 2026,
-      "xFraction": 0.8842105263157894
+      "xFraction": 0.875
+    },
+    {
+      "year": 2027,
+      "xFraction": 1
     }
   ]
 };
