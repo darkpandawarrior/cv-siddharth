@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-20T16:13:59.686Z",
+  "generatedAt": "2026-12-06T16:29:37.208Z",
   "counts": {
     "year-strata": 8,
     "weir": 4,
     "footbridge": 0,
-    "pr-stone": 32,
+    "pr-stone": 36,
     "lesson-kite": 23,
     "archive-kite": 10,
     "chess-paddy": 8,
     "firefly": 208,
     "deepmal-niche": 178,
     "benchmark": 54,
-    "site-courses": 26,
+    "site-courses": 27,
     "employer-marker": 2
   },
   "peaks": {
@@ -486,9 +486,14 @@
       "peakAt": "2026-11-16T16:37:06.853Z"
     },
     "river-width:2026-11": {
-      "current": 24.464419682448217,
-      "peak": 24.464419682448217,
-      "peakAt": "2026-11-20T16:13:59.686Z"
+      "current": 25.57373253482993,
+      "peak": 25.57373253482993,
+      "peakAt": "2026-12-06T16:29:37.208Z"
+    },
+    "river-width:2026-12": {
+      "current": 20.706718245240044,
+      "peak": 20.706718245240044,
+      "peakAt": "2026-12-06T16:29:37.208Z"
     },
     "district-bench:foundation": {
       "current": 46,
@@ -626,14 +631,14 @@
       "peakAt": "2026-09-25"
     },
     "reach-installs:reach-installs": {
-      "current": 3017075,
-      "peak": 3017075,
-      "peakAt": "2026-11-16T16:37:06.853Z"
+      "current": 3021115,
+      "peak": 3021115,
+      "peakAt": "2026-12-06T16:29:37.208Z"
     },
     "reach-upstream:reach-upstream": {
-      "current": 30,
-      "peak": 30,
-      "peakAt": "2026-11-16T16:37:06.853Z"
+      "current": 34,
+      "peak": 34,
+      "peakAt": "2026-12-06T16:29:37.208Z"
     }
   }
 }
