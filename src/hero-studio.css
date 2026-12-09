@@ -215,6 +215,13 @@
 .project-studio-orbit { position: absolute; z-index: -1; width: 300px; height: 300px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent); transform: rotateX(35deg) rotateY(-25deg); box-shadow: 0 0 0 25px #ffffff03, 0 0 0 60px #ffffff02; }
 .project-studio-preview-label { position: absolute; bottom: .8rem; font: .6rem var(--font-mono); color: var(--color-text); letter-spacing: .12em; text-transform: uppercase; }
 .project-studio-monogram { font: 700 clamp(7rem, 16vw, 14rem)/1 var(--font-display); color: color-mix(in srgb, var(--color-accent) 30%, var(--color-ink)); text-align: center; letter-spacing: -.08em; }
+/* Measured readout: the no-screenshot hero. Amber is the measured value (CAL-1 channel A), labels are
+   mono stencil text, rows are hairline-separated like an instrument panel. */
+.project-studio-readout { margin: 0; border: var(--stroke-hair) solid var(--color-line); border-radius: var(--radius-2xl); background: var(--color-card); padding: .5rem 1.5rem; }
+.project-studio-readout-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+.project-studio-readout-row + .project-studio-readout-row { border-top: var(--stroke-hair) solid var(--color-line); }
+.project-studio-readout dt { font: .6875rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); }
+.project-studio-readout dd { margin: 0; font: 600 var(--text-metric)/1.1 var(--font-display); color: var(--color-accent); font-variant-numeric: tabular-nums; text-align: right; }
 .project-studio-brief { padding-top: 2rem; border-top: 1px solid var(--color-line); }
 @media (max-width: 639px) { .project-studio-preview { min-height: 310px; } .project-studio-preview img { max-height: 250px; } }
 @media (prefers-reduced-motion: reduce) { .project-studio-preview img { transition: none; transform: none; } .project-studio-preview:hover img { transform: none; } }
@@ -238,3 +245,6 @@
 .project-resource-link:hover { border-color: var(--color-accent); }
 .project-resource-link > span + span { display: block; margin-top: .5rem; font-weight: 600; }
 @media print { .project-chapters { display: none; } }
+
+/* A project card is a div[role=link]; give it the same visible focus ring as every other control. */
+.panel[role="link"]:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }

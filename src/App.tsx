@@ -830,7 +830,7 @@ function Projects() {
                         <span
                           key={label}
                           title={label}
-                          className="flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-1 text-[10px] font-medium text-zinc-400"
+                          className="flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-1 text-[10px] font-medium text-muted"
                         >
                           <Icon size={11} />
                           {label}

@@ -71,7 +71,7 @@ swap, so edit them by hand. Prefer tonal grounds and 1px lines to more shadow.
 Hairline `--stroke-hair` (1px) for idle borders and dividers, `--stroke-rule` (1.5px) for a rule
 that carries meaning. No third weight. Brand marks use a 48 grid with two stroke weights (4 and 2),
 one filled dot, and a "ghost step" repeat one unit off; the rules are in the brand system, not
-restated here. Corner radii: TBD (see `src/index.css`; no radius token is declared in `@theme`).
+restated here. Corner radii: `--radius-sm` to `--radius-2xl` plus `--radius-pill`, declared in `@theme` (values equal Tailwind's defaults). Cards use `.panel` (2xl), nested cards `.panel-sm` (xl), chips lg, pills `--radius-pill`.
 
 ## Components
 
@@ -83,8 +83,10 @@ through data, not a one-off stylesheet. The labs (`src/labs/ThemeLab.tsx`) show 
 ## Motion
 
 Define once, apply to prominent interactions: `--ease-out-expo` (reveals), `--ease-out-quart`
-(hover and press), `--ease-spring` (rare overshoot); `--dur-fast`, `--dur-base`, `--dur-slow`.
-No bespoke durations. Reduced motion always wins globally, and 3D has a static fallback.
+(hover and press), `--ease-spring` (rare overshoot); `--dur-fast` 120 ms (hover, focus), `--dur-base` 220 ms (panels, entrances), `--dur-slow` 420 ms (the one settle),
+the same three steps as SINC-P. No bespoke durations. JS and R3F code reads them through `src/design/motion.ts`
+(`readDurationMs`, `motionMs`), so 2D and 3D share one source. Reduced motion collapses every animation and
+transition to `--dur-instant` (0.01 ms) in one global rule in `src/index.css`; 3D has a static fallback.
 
 ## Do's and Don'ts
 
@@ -104,18 +106,18 @@ No bespoke durations. Reduced motion always wins globally, and 3D has a static f
   that matter here are summarised in Shapes above. Do not paste private plan text into this repo.
 - Gate for UI changes: see README `## Gates` (`npm test`, `npm run lint`, `npm run test:e2e`,
   `npm run sentinel`). The unit gate proves the build, not that the page looks right; look at it.
-- Known gaps: radius scale (TBD), a light theme for the main site (only resume print and ink
+- Known gaps: a light theme for the main site (only resume print and ink
   world are light), and any component catalogue beyond the file listing.
 
 ## Changelog
 
 | Date | Change | Why | Source |
 |---|---|---|---|
+| 2026-12-09 | Radius scale declared; motion steps set to 120/220/420 ms; global reduced-motion collapse; `src/design/motion.ts` for JS and 3D | Design overhaul slice (a): one token source for 2D and 3D, parity with SINC-P | cv-design-1209 |
 | 2026-10-09 | Initial version, distilled from the code token files and existing design docs | Establish design direction for contributors | DESIGN.md rollout |
 
 ## Open questions
 
-- TBD: corner radii (no radius token declared in @theme).
 - Known gap: a light theme for the main site (only resume print and ink world are light).
 - Known gap: any component catalogue beyond the file listing.
 
