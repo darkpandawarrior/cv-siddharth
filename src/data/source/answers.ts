@@ -54,7 +54,7 @@ export interface Answer {
 }
 
 const dice = experience.find((e) => e.company === "Dice.tech")!;
-const neev = experience.find((e) => e.company === "Neev Consulting")!;
+const neev = experience.find((e) => e.company === "Neev Technologies")!;
 const doori = projectCards.find((p) => p.slug === "doori")!;
 const gaddi = projectCards.find((p) => p.slug === "gaddi")!;
 const paymentsLab = projectCards.find((p) => p.slug === "paymentslab-kmp")!;
@@ -99,7 +99,7 @@ export const ANSWERS: Answer[] = [
   },
   {
     id: "neev-role",
-    question: "What is the Neev Consulting role?",
+    question: "What is the Neev Technologies role?",
     keywords: ["agentic", "erp", "llm"],
     answer: `${neev.role} at ${neev.company} (${neev.period}). ${neev.points[0].text}`,
     anchor: "/#experience",

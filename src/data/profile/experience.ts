@@ -27,17 +27,17 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    company: "Neev Consulting",
+    company: "Neev Technologies",
     role: "Founding Engineer, Tech Lead",
     period: "April 2026 - Present",
     location: "India",
     points: [
       {
         // Neev now shows on both send cuts (owner ruling 2026-11-04): the work is
-        // a platform, an AI layer and business systems, and the evidence is 488 of
-        // 647 merged PRs. Tier 1 survives into the one-pager and the two-pager.
+        // a platform, an AI layer and business systems, and the evidence is 502 of
+        // 857 merged PRs (re-measured 2026-12-09 across the six org repos that have merged PRs). Tier 1 survives into the one-pager and the two-pager.
         tier: 1,
-        text: "Tech lead of ERP systems for project based firms, built on one ERPNext and Frappe platform forked per client. Wrote 488 of the 647 merged PRs across six repositories, under Jira and PR review. Wrote the AI assistant layer: business context resolution, a capability registry and role gating, where every capability ships off by default with a test that proves it. Deployed, not live.",
+        text: "Tech lead of ERP systems for project based firms, built on one ERPNext and Frappe platform forked per client. The first client went live on 2 December 2026. Wrote 502 of the 857 merged PRs across six repositories. Wrote the AI assistant layer: business context resolution, a capability registry and role gating, where every capability ships off by default with a test that proves it.",
       },
       {
         tier: 2,

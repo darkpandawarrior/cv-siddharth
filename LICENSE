@@ -1,3 +1,20 @@
+This repository carries two sets of terms.
+
+SOFTWARE is MIT-licensed. This covers src/, scripts/, api/, e2e/, middleware.js,
+build and configuration files, and any other code in this repository.
+
+PERSONAL CONTENT is NOT covered by the MIT license below. All rights reserved.
+This covers the CV and resume text, photos, project write-ups, case studies,
+writing, and personal branding (name, likeness, logos and site identity),
+wherever they sit in the repository, including the data files under
+src/data/ and the copies in public/. You may read it. You may quote it with
+attribution and a link. You may not republish, redistribute, adapt or train
+on it without written permission.
+
+The MIT license below applies to the SOFTWARE only.
+
+-----------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2024-2026 Siddharth Pandalai
