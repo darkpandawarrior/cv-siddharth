@@ -5,13 +5,13 @@
 export const perimeter = [
   {
     "file": "anthology.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 21,
     "generator": "npm run gen:anthology"
   },
   {
     "file": "archiveText.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 45,
     "generator": "npm run gen:archive-text"
   },
@@ -23,19 +23,19 @@ export const perimeter = [
   },
   {
     "file": "chessDeep.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 21,
     "generator": "npm run gen:chess-deep"
   },
   {
     "file": "history.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 21,
     "generator": "npm run gen:history"
   },
   {
     "file": "kmpGraph.ts",
-    "generatedAt": "2026-11-16",
+    "generatedAt": "2026-12-09",
     "slaDays": 45,
     "generator": "npm run gen:stats"
   },
@@ -47,7 +47,7 @@ export const perimeter = [
   },
   {
     "file": "loopdownArt.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 45,
     "generator": "npm run gen:loopdown-art"
   },
@@ -59,7 +59,7 @@ export const perimeter = [
   },
   {
     "file": "providers.ts",
-    "generatedAt": "2026-11-06",
+    "generatedAt": "2026-09-20",
     "slaDays": 45,
     "generator": "npm run gen:providers"
   },
@@ -77,7 +77,7 @@ export const perimeter = [
   },
   {
     "file": "systemGraph.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 30,
     "generator": "npm run gen:system-graph"
   },
@@ -101,7 +101,7 @@ export const perimeter = [
   },
   {
     "file": "writing.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 21,
     "generator": "npm run gen:loopdown"
   }
@@ -128,7 +128,7 @@ export const leverage = [
   },
   {
     "id": "shared.android.library",
-    "modules": 12,
+    "modules": 14,
     "repos": [
       "kmp-toolkit"
     ]
@@ -225,6 +225,20 @@ export const leverage = [
 
 export type Drift = { repo: string; upstream: string; pin: string; behind: number | null; pinnedAt: string | null };
 export const drift: Drift[] = [
+  {
+    "repo": "Doori",
+    "upstream": "kmp-build-logic",
+    "pin": "1ccb6bc",
+    "behind": 0,
+    "pinnedAt": "2026-11-06"
+  },
+  {
+    "repo": "Doori",
+    "upstream": "kmp-toolkit",
+    "pin": "d4d0222",
+    "behind": 0,
+    "pinnedAt": "2026-11-06"
+  },
   {
     "repo": "Gaddi",
     "upstream": "kmp-build-logic",

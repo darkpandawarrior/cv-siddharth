@@ -75,9 +75,13 @@ const perimeter = readdirSync(dataDir)
 const sourceRoot = process.env.CV_REPOS_ROOT ?? join(root, "..", "..");
 const KMP = join(sourceRoot, "KMP");
 const ANDROID = join(sourceRoot, "Android");
+/** The local checkout dir for Doori differs by machine, so take whichever exists. */
+function firstExisting(...paths) {
+  return paths.find((p) => existsSync(p)) ?? paths[0];
+}
 const BUILD_LOGIC = join(KMP, "kmp-build-logic", "convention", "build.gradle.kts");
 const CONSUMERS = [
-  ["Doori", join(ANDROID, "Mileway")],
+  ["Doori", firstExisting(join(ANDROID, "Mileway"), join(ANDROID, "Doori"))],
   ["Gaddi", join(ANDROID, "Kursi")],
   ["PaymentsLab-KMP", join(ANDROID, "PaymentsLab")],
   ["kmp-toolkit", join(KMP, "kmp-toolkit")],

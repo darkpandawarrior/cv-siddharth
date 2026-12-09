@@ -114,10 +114,10 @@ export const historyMonths: HistoryMonth[] = [
   },
   {
     "ym": "2026-11",
-    "commits": 35,
-    "insertions": 3178,
-    "deletions": 2562,
-    "filesChanged": 252,
+    "commits": 51,
+    "insertions": 3630,
+    "deletions": 3002,
+    "filesChanged": 327,
     "subjects": [
       "fix(assets): heavy() URL joins in generators, dedupe globe thumbnails (#222)",
       "feat(profile): show the true extent of the work, fix stale claims",
@@ -127,13 +127,28 @@ export const historyMonths: HistoryMonth[] = [
       "fix(app-pages): preserve zoom and announce slow loading"
     ],
     "cumulative": {
-      "commits": 1330,
-      "insertions": 320582,
-      "deletions": 67728
+      "commits": 1346,
+      "insertions": 321034,
+      "deletions": 68168
+    }
+  },
+  {
+    "ym": "2026-12",
+    "commits": 10,
+    "insertions": 186,
+    "deletions": 147,
+    "filesChanged": 42,
+    "subjects": [
+      "feat(resume): refresh to Neev Technologies, re-measured counts, split license (#319)"
+    ],
+    "cumulative": {
+      "commits": 1356,
+      "insertions": 321220,
+      "deletions": 68315
     }
   }
 ] as const;
-export const historyGeneratedAt = "2026-11-20";
+export const historyGeneratedAt = "2026-12-09";
 export const historyFrom = "2026-06";
-export const historyTo = "2026-11";
-export const totalCommits = 1330;
+export const historyTo = "2026-12";
+export const totalCommits = 1356;

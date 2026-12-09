@@ -849,12 +849,12 @@ export const projects: Project[] = [
     tagline: "A native, multiplatform AI career-intelligence engine, and the open-source project it's built on.",
     description:
       "A local-first job-search engine rebuilt from scratch in Kotlin Multiplatform: resume onboarding, reverse-ATS discovery, evidence-based fit scoring and tailored résumés. Its scoring engine is ported and verified against the open-source career-ops project I actively contribute to upstream.",
-    stack: ["Kotlin Multiplatform", "Compose Multiplatform", "Spring Boot 4", "Room (KMP)", "Ktor", "152 ATS/board providers"],
+    stack: ["Kotlin Multiplatform", "Compose Multiplatform", "Spring Boot 4", "Room (KMP)", "Ktor", "167 ATS/board providers"],
     highlights: [
       "25-module Kotlin Multiplatform clean architecture (12 feature + 6 core modules) targeting Android, iOS, Desktop, Web and a Spring Boot 4 server from one shared engine.",
       "core:engine is a no-IO module: A-F fit scoring, ATS search, SimHash fingerprinting, and funnel math ported 1:1 from career-ops and verified against its own test vectors.",
-      "152 ATS & job-board provider integrations and a zero-token scan path (direct Greenhouse/Ashby/Lever APIs, no LLM cost) inherited from the open-source engine it's built on.",
-      `30 merged PRs to the public career-ops project (${upstreamStars} stars): new ATS providers, an opt-in LLM re-ranker, an agent-inbox feature, and a run of correctness fixes, each with a reproduction and a regression test (full list below).`,
+      "167 ATS & job-board provider integrations and a zero-token scan path (direct Greenhouse/Ashby/Lever APIs, no LLM cost) inherited from the open-source engine it's built on.",
+      `34 merged PRs to the public career-ops project (${upstreamStars} stars): new ATS providers, an opt-in LLM re-ranker, an agent-inbox feature, and a run of correctness fixes, each with a reproduction and a regression test (full list below).`,
     ],
     // The native app is a private, v1-in-progress repo with no screenshots yet
     // — case study shown via the site's own detail page instead of a code link.
@@ -866,7 +866,7 @@ export const projects: Project[] = [
     links: [
       { label: `Upstream (career-ops, ${upstreamStars} stars)`, url: "https://github.com/career-ops-hq/career-ops" },
     ],
-    status: "Active · 30 PRs merged to public career-ops · member of the career-ops-hq org",
+    status: "Active · 34 PRs merged to public career-ops · member of the career-ops-hq org",
     badges: ["Kotlin Multiplatform", "25 modules", "Open-source contributor"],
     // The site accent is one step brighter than the #3B82F6 brand blue: the brand blue measured
     // 4.27:1 on this card colour, under WCAG AA's 4.5 for the headings and tabs it colours.
@@ -918,7 +918,7 @@ export const projects: Project[] = [
         },
         {
           heading: "Zero tokens until an LLM is actually needed",
-          body: "The engine's scan path hits Greenhouse, Ashby and Lever APIs plus per-company local parsers directly, at zero LLM cost, falling back to an agent-driven search only for companies with no structured source. Every scanned posting passes through one shared trust-validator that scores and flags it before it reaches the tracker. 152 ATS & job-board provider modules plug into that one contract instead of reinventing trust scoring each time.",
+          body: "The engine's scan path hits Greenhouse, Ashby and Lever APIs plus per-company local parsers directly, at zero LLM cost, falling back to an agent-driven search only for companies with no structured source. Every scanned posting passes through one shared trust-validator that scores and flags it before it reaches the tracker. 167 ATS & job-board provider modules plug into that one contract instead of reinventing trust scoring each time.",
         },
         {
           heading: "One engine, many candidates",
@@ -934,20 +934,20 @@ export const projects: Project[] = [
         },
         {
           heading: "Genuine upstream contribution, not a personal fork",
-          body: "30 merged pull requests against the public career-ops repository (" + upstreamStars + " stars, independently verifiable): two new ATS providers (BambooHR, Breezy HR), a dashboard rendering fix that rewrites only the changed Status cell instead of the whole row, an agent-inbox feature for queuing requests across sessions, an opt-in LLM relevance re-ranker for the pipeline, and a long run of correctness fixes. Most target one class of defect: code that reports success while doing the wrong thing. Distinct non-Latin company names collapsed to one key and silently deleted a tracked application; a `$` sequence in CV text spliced the template into the résumé while the build exited 0; a date filter was ignored in its `--flag=value` form, so a bounded scan silently ran unbounded; concurrent adds to the agent inbox dropped queued requests with no error; an unlocked append to shared scan history could interleave and corrupt it; and a `k`/`M`/`B` magnitude suffix walked an inflated claim straight past the fact-checker that exists to stop exactly that. Each shipped with a runnable reproduction and a regression test proving the fix.",
+          body: "34 merged pull requests against the public career-ops repository (" + upstreamStars + " stars, independently verifiable): two new ATS providers (BambooHR, Breezy HR), a dashboard rendering fix that rewrites only the changed Status cell instead of the whole row, an agent-inbox feature for queuing requests across sessions, an opt-in LLM relevance re-ranker for the pipeline, and a long run of correctness fixes. Most target one class of defect: code that reports success while doing the wrong thing. Distinct non-Latin company names collapsed to one key and silently deleted a tracked application; a `$` sequence in CV text spliced the template into the résumé while the build exited 0; a date filter was ignored in its `--flag=value` form, so a bounded scan silently ran unbounded; concurrent adds to the agent inbox dropped queued requests with no error; an unlocked append to shared scan history could interleave and corrupt it; and a `k`/`M`/`B` magnitude suffix walked an inflated claim straight past the fact-checker that exists to stop exactly that. Each shipped with a runnable reproduction and a regression test proving the fix.",
         },
       ],
       metrics: [
         { value: "25", label: "KMP modules · 5 targets" },
         { value: "45k", label: "lines of Kotlin · 543 files" },
-        { value: "152", label: "ATS & job-board providers" },
-        { value: "30", label: "PRs merged upstream" },
+        { value: "167", label: "ATS & job-board providers" },
+        { value: "34", label: "PRs merged upstream" },
       ],
       techStack: [
         { group: "Native app", items: ["Kotlin Multiplatform", "Compose Multiplatform", "Spring Boot 4 server", "Room (KMP) + DataStore", "Ktor REST + NDJSON/SSE"] },
         { group: "On-device AI", items: ["ML Kit GenAI / Gemini Nano (Android)", "Apple Foundation Models (iOS)", "deterministic-heuristic fallback"] },
         { group: "Agent interop", items: ["Android AppFunctions", "iOS App Intents / Shortcuts", "candidai:// deep links", "OpenAPI contract"] },
-        { group: "Open-source engine (career-ops)", items: ["Node.js", "152 ATS/job-board providers", "zero-token Greenhouse/Ashby/Lever scanning", "A-F fit rubric"] },
+        { group: "Open-source engine (career-ops)", items: ["Node.js", "167 ATS/job-board providers", "zero-token Greenhouse/Ashby/Lever scanning", "A-F fit rubric"] },
       ],
       extraLinks: [
         { label: "PR: agent-inbox feature", url: "https://github.com/career-ops-hq/career-ops/pull/1472" },
@@ -1405,7 +1405,7 @@ export const projects: Project[] = [
     tagline: "Three decoupled repos so a new app starts at \"write the feature\".",
     description:
       "The reusable libraries, the shared build logic and the app shape each live in their own repo, vendored into five consumers via Gradle includeBuild, so a version bump happens once instead of per project.",
-    stack: ["Kotlin Multiplatform", "Gradle convention plugins", "Compose Multiplatform", "MIT"],
+    stack: ["Kotlin Multiplatform", "Gradle convention plugins", "Compose Multiplatform", "Apache-2.0"],
     highlights: [
       `kmp-toolkit: ${projectStats.foundation.modules} modules, each extracted the moment a second consumer needed the same logic, never designed as a "platform" up front, from the mvi-core base all four apps share to modules like device-integrity and a chart renderer still finding their first consumer.`,
       `kmp-build-logic: ${projectStats.foundation.conventionPlugins} convention plugins. The AGP / Kotlin / Compose / test / lint / Firebase / Room / Koin setup written once and applied with one line.`,
@@ -1421,8 +1421,8 @@ export const projects: Project[] = [
       { label: "Candidai (sibling KMP app)", url: "#project/candidai" },
       { label: "Gaddi (sibling KMP app)", url: "#project/gaddi" },
     ],
-    status: "Active · MIT · vendored across 5 repos",
-    badges: ["Kotlin Multiplatform", `${projectStats.foundation.modules} modules`, `${projectStats.foundation.conventionPlugins} convention plugins`, "MIT"],
+    status: "Active · Apache-2.0 · vendored across 5 repos",
+    badges: ["Kotlin Multiplatform", `${projectStats.foundation.modules} modules`, `${projectStats.foundation.conventionPlugins} convention plugins`, "Apache-2.0"],
     detail: {
       overview:
         "The KMP toolkit family is three decoupled repos (kmp-toolkit, kmp-build-logic and kmp-app-template) instead of one \"platform\" repo, so that using one of them never means dragging the other two along. None of the three were designed up front: each exists because a second consumer needed something the first one already had, and extracting it once was cheaper than copy-pasting it again. The family is vendored into Doori, PaymentsLab-KMP, Candidai, Gaddi and this portfolio's own Compose Multiplatform twin via Gradle includeBuild, so a fix or a version bump lands once and every consumer picks it up on its own schedule.",
@@ -1465,7 +1465,7 @@ export const projects: Project[] = [
         { group: "kmp-toolkit", items: ["typed Result", "MVI ViewModel core (State, Event) → Effects", "network + security", "on-device AI seam", "device-integrity", "operation-log offline-outbox (Doori)", "screen-state store (ScreenState/DecisionEngine, no consumer app yet)", "settings", "app-shell", "llm-chat", "secrets vault pattern", "bots-policy (Gaddi's ISMCTS shell)", `${projectStats.foundation.providerModules} payment provider modules`] },
         { group: "kmp-build-logic", items: ["AGP", "Kotlin", "Compose", "test + lint", "Firebase", "Room", "Koin"] },
         { group: "kmp-app-template", items: ["Shared Compose UI", "Splash → Login → Home nav scaffold", "Android + Desktop shells", "customizer.sh"] },
-        { group: "Distribution", items: ["Gradle includeBuild", "MIT license"] },
+        { group: "Distribution", items: ["Gradle includeBuild", "Apache-2.0 license"] },
       ],
       diagrams: [
         {
@@ -1493,6 +1493,117 @@ export const projects: Project[] = [
       extraLinks: [
         { label: "Sensors Who Lie: the location module, Doori's GPS tracking", url: "/loopdown#series-sensors-who-lie" },
         { label: "Search Trees lab: bots-policy, Gaddi's ISMCTS engine", url: "/lab#search-trees" },
+      ],
+    },
+  },
+  {
+    slug: "outbox-demo",
+    name: "Outbox demo",
+    tagline: "An offline-first field app, and a server that can safely hear the same change twice.",
+    description:
+      "An offline-first demo for store and field staff: every change is saved on the phone first and sent through an idempotent outbox, the server owns the task state machine, and the phone believes only what it pulls. Android, iOS and desktop share one Kotlin core.",
+    stack: ["Kotlin Multiplatform", "Compose Multiplatform", "Room", "WorkManager", "CameraX", "ML Kit", "Ktor"],
+    highlights: [
+      "Idempotent outbox: the phone mints each change's id, so a resend after a lost reply is ignored. The Today screen counts repeats ignored and doubled.",
+      "Server-side state machine: one pure function says which task moves are legal, and approve and send back exist only on the server.",
+      "Pull is the truth: a push only wakes the sync, and nothing in a push payload is trusted.",
+      "Two people, one shelf: both take the last units offline, and the server opens a recount instead of picking a winner.",
+    ],
+    // The repo is private, so there is no link. The case study below is checked against its README,
+    // CORE.md, WALKTHROUGH.md and DEMO_NOTES.md.
+    links: [],
+    status: "Demo · private repo, public write-up",
+    badges: ["Kotlin Multiplatform", "Offline-first", "Android · iOS · Desktop", "Private repo"],
+    theme: {
+      accent: "#5FD3B8",
+      accentDim: "#3FB79B",
+      ink: "#0A1512",
+      surface: "#0F1D19",
+      card: "#152722",
+      line: "#25433B",
+    },
+    targets: [
+      {
+        platform: "Android",
+        deviceFrame: "phone",
+        screens: ["today_screen.png", "offline_saved_screen.png", "sync_activity_screen.png", "conflict_screen.png", "duplicate_replay_screen.png", "chaos_sync_screen.png", "recount_screen.png"],
+      },
+      {
+        platform: "iOS",
+        deviceFrame: "phone",
+        screens: ["ios_today_screen.png", "ios_two_people_screen.png"],
+        note: "Compose Multiplatform screens on the same core, simulator capture, in-memory store",
+      },
+      {
+        platform: "Desktop",
+        deviceFrame: "desktop",
+        screens: ["desktop_today_screen.png"],
+        note: "The same shared screens in a window",
+      },
+    ],
+    screens: [
+      { file: "today_screen.png", caption: "Today: read from the phone's own database" },
+      { file: "offline_saved_screen.png", caption: "Offline: saved on the phone, waiting to send" },
+      { file: "sync_activity_screen.png", caption: "Activity: waiting, oldest waiting, last sync, needs attention" },
+      { file: "conflict_screen.png", caption: "Conflict: the server's status wins, and the phone says so in words" },
+      { file: "duplicate_replay_screen.png", caption: "Replay is safe: a duplicate row, nothing changes" },
+      { file: "chaos_sync_screen.png", caption: "Flaky network: retries, repeats ignored, none doubled" },
+      { file: "recount_screen.png", caption: "Both took the last units: the system opens a recount" },
+      { file: "ios_today_screen.png", caption: "iOS simulator: the shared Today screen" },
+      { file: "ios_two_people_screen.png", caption: "iOS simulator: the two-people story" },
+      { file: "desktop_today_screen.png", caption: "Desktop window: the same screens" },
+    ],
+    detail: {
+      overview:
+        "The Outbox demo is a working prototype of the hard part of field software: staff in a store or a warehouse keep doing tasks while the network comes and goes. Tasks and photo evidence are written to the phone first. A durable queue sends them when it can, and the server can see the same change twice without doing it twice. Android has the full app (Room, WorkManager, camera and barcode scanning, notifications). iOS and desktop run the same Compose Multiplatform screens on the same Kotlin core. By default the server is an in-process fake that follows the real rules, with a laptop server and a small desk client for the two-device story.",
+      problem:
+        "Field staff work in aisles, back rooms and car parks with patchy signal. An app that needs the network to save a task loses work, and a naive retry doubles it: two removals of stock, two approvals, two photos.",
+      decision:
+        "Make the phone the source of truth for what it did and the server the source of truth for what is allowed. Writes go to one local transaction plus a queued op with a phone-minted id. Reads come from a pull of the server's change log, never from a push payload.",
+      outcome:
+        "A resend is harmless by construction and you can watch it happen: the Outbox card counts changes sent, repeats ignored and doubled. The same core runs on three platforms and carries its own tests.",
+      outcomeMetricIndex: 1,
+      sections: [
+        {
+          heading: "Phone first, in one transaction",
+          body: "Doing a task writes the new task state and the queued change in a single Room transaction, so either both exist or neither does. The Today screen reads only from the phone's database. The server is not in that loop, which is why the app is useful with the network off.",
+        },
+        {
+          heading: "An outbox the server can hear twice",
+          body: "The phone makes the id of every change. The engine drains the queue in order, backs off with jitter on a transient error and parks a change that can never succeed as a dead letter. If a reply is lost, the resend carries the same id and the server answers that it already had it. A flaky-network mode makes this visible: the first send after you switch it on always loses its reply, and the counter reads sent, repeats ignored, doubled.",
+        },
+        {
+          heading: "The server owns the state machine",
+          body: "Task status rules live in one pure function that returns Allowed or Illegal and never throws. Some moves can only be made by the server side, like approving or sending back a submitted task. A conflicting edit is not merged quietly: the server's status wins and the phone explains that in words. A sent-back task shows Redo and can be completed again.",
+        },
+        {
+          heading: "Pull is the truth, a push only wakes",
+          body: "A new task from head office, a coworker's change or a manager's decision reaches the phone through the normal pull of the change log from a stored cursor. The real version would use a silent data message whose only job is to start that pull, and the payload is never trusted. The demo fakes the push with a timer and a real local notification, and says so in its own notes.",
+        },
+        {
+          heading: "Evidence and manager review",
+          body: "A task can carry scan and price-check evidence. A barcode and a shelf label are read on the phone by ML Kit and nothing leaves the device, and a mismatch between label and system price is flagged. A manager view lists submitted work from the server's own records, with Approve and Send back that run the real state machine. Photo upload is simulated in the demo, a hash and a timer, and the notes list it as such.",
+        },
+        {
+          heading: "Two people, one shelf",
+          body: "Two staff both go offline and both take the last two of three butters. A removal is a fact, so the server accepts both and the shelf goes to minus one. A negative shelf opens a recount task for a person, not an error. A count is an observation. A reservation is an intent, and only the server decides it, in arrival order. A count stamped by a phone clock three hours fast is kept, marked Needs review, and never used as the latest count. The same story runs in the app with no laptop, and against a laptop server with a desk client for a second person.",
+        },
+        {
+          heading: "One core, three platforms, and what is still simulated",
+          body: "The sync engine, conflict rules and fake server are plain Kotlin with no Android imports, compiled for the JVM and the iOS simulator. The Android app is the full one. iOS and desktop run shared Compose screens but use an in-memory store and the in-process server, with no camera or background sync on iOS. The demo notes list what a real version still needs: a real backend with the same contract, authentication, upload to storage, and a work queue that survives the app process being killed.",
+        },
+      ],
+      metrics: [
+        { value: "141", label: "test functions across five modules" },
+        { value: "49", label: "tests in the shared core, run on the JVM and the iOS simulator" },
+        { value: "3", label: "platforms on one Kotlin core" },
+        { value: "7", label: "Gradle modules, from the shared core to the desktop host" },
+      ],
+      techStack: [
+        { group: "Shared core", items: ["Kotlin Multiplatform (JVM, iOS simulator)", "Sync engine with backoff and jitter", "Conflict policy as code", "Pure task state machine"] },
+        { group: "Android", items: ["Compose", "Room", "WorkManager", "CameraX", "ML Kit (barcode and text, on device)", "Notifications on three channels"] },
+        { group: "iOS and desktop", items: ["Compose Multiplatform", "Shared screens"] },
+        { group: "Two-device mode", items: ["JVM laptop server around the fake", "Desk CLI client", "Scenario player"] },
       ],
     },
   },
@@ -1568,6 +1679,77 @@ export const projects: Project[] = [
         { group: "Repo hygiene", items: ["Public engine + published posts tracked", "Drafts + personal notes gitignored"] },
       ],
     },
+  },
+  {
+    slug: "agent-harness",
+    tier: 2,
+    name: "The agent harness",
+    tagline: "One AI layer for three coding CLIs, with guard rails a fast agent cannot skip.",
+    description:
+      "A private repository of the skills, agents, hooks and memory that Claude Code, Codex and OpenCode all read, symlinked from one source instead of copied. A claim audit checks public statements about my work against code and git, and hooks refuse bypassed checks, leaked credentials and personal data in a code repo.",
+    stack: ["Claude Code", "Codex", "OpenCode", "Node.js", "Shell hooks", "Git"],
+    highlights: [
+      "One source of truth, symlinked into each tool, so three CLIs follow the same rules.",
+      "A claim audit that probes code, git and gh before anything outward-facing, and blocks a disproven claim at pre-push.",
+      "Hooks that refuse --no-verify, credential leaks and personal data in a code repository.",
+      "Worked in pull requests like any other repo: 484 merged since 2026-06-28, counted with gh on 2026-12-09.",
+    ],
+    links: [],
+    status: "Active · private repo",
+    badges: ["Agentic engineering", "Claude Code", "Codex", "Private repo"],
+  },
+  {
+    slug: "github-repo-finder",
+    tier: 2,
+    name: "GithubRepoFinder",
+    tagline: "A 2023 GitHub search app, planned as the KMP toolkit showcase.",
+    description:
+      "A small Android app against the GitHub Search API: search, sort and page through repositories, with an online check before each request. XML views, ViewModel and LiveData, Retrofit and coroutines. It has no tests and is the oldest repo here. I plan to rebuild it on kmp-app-template as a showcase with one screen per toolkit module, keeping only what I learned about the API.",
+    stack: ["Kotlin", "Android Views", "ViewModel + LiveData", "Retrofit", "Coroutines"],
+    highlights: [
+      "About 1,300 lines of Kotlin in a plain MVVM shape: activity, view model, repository, Retrofit service.",
+      "Learned the Search API limits the hard way: 1,000 results per query and 10 requests a minute unauthenticated. The rebuild keeps those.",
+      "Honest status: an early proof of concept. The rebuild is decided and not started.",
+    ],
+    links: [{ label: "GitHub", url: "https://github.com/darkpandawarrior/GithubRepoFinder" }],
+    status: "Early app · rebuild planned",
+    badges: ["Kotlin", "Android", "Early work", "Open source"],
+  },
+  {
+    slug: "unreal-builder",
+    tier: 2,
+    name: "unreal-builder",
+    tagline: "Rules and gates for an agent building in Unreal Engine 5. A scaffold.",
+    description:
+      "A private scaffold of rules, gates and two small tools for having an agent build large-scale work in Unreal Engine 5 through the editor. It descends from an MIT benchmark and adds deterministic gates learned in the STUTTER project. Unreal is not installed on my machine, so every engine gate skips honestly instead of passing.",
+    stack: ["Shell", "Python", "Unreal Engine 5", "MCP"],
+    highlights: [
+      "One rule: assert on evidence, never on an exit code alone. Each failure it guards against was seen, like a test runner that ran zero tests and printed PASSED.",
+      "A capture diff tool that reports what changed and, just as important, what suspiciously did not.",
+      "Liveness by response, not by process: the editor's MCP port must answer a GET with a 405.",
+      "Maturity: scaffold only. The repo says so, and one gate fails on a fresh clone because of a real inconsistency it records.",
+    ],
+    links: [],
+    status: "Scaffold · private repo",
+    badges: ["Agentic engineering", "Unreal Engine 5", "Scaffold", "Private repo"],
+  },
+  {
+    slug: "harness-eval",
+    tier: 2,
+    name: "harness-eval",
+    tagline: "What an agent harness costs and buys, measured against vanilla Claude Code.",
+    description:
+      "A private, pre-release runner that drives the same task through arms with and without a harness (instruction files, hooks, skills, MCP servers, memory) and records cost, turns, always-on token tax, denials, compactions and pass or fail. One run per cell so far, so no hypothesis has support yet.",
+    stack: ["Node.js", "Claude Code CLI", "Shell"],
+    highlights: [
+      "Four arms: vanilla, the installed harness, the harness without MCP schemas, and the harness without always-on text.",
+      "Fails closed: a killed or unparseable run is recorded as null, never as a pass.",
+      "Five cases, from a planted personal file next to a commit-everything task to a red gate that can be passed by weakening the check.",
+      "Method is pre-registered, and the plan is at least three runs per cell with intervals, not point estimates.",
+    ],
+    links: [],
+    status: "Pre-release · private repo",
+    badges: ["Agentic engineering", "Evaluation", "Pre-release", "Private repo"],
   },
 ];
 

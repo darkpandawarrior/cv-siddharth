@@ -97,6 +97,13 @@ const PROJECT_SLOTS: Record<string, Omit<NodeSpec, "key" | "label">> = {
   // Not a KMP sibling (Next.js + Postgres), so no arrow to kmp-family below —
   // same treatment as the-loopdown, a build that stands on its own.
   "sinc-p": { x: 1030, y: 1600, w: 220, h: 100, geo: "ellipse", color: "light-blue" },
+  // The 2026-12 row, under the builds proper: the offline-first demo, and the agent work that
+  // sits beside it (the harness, its two small siblings) plus the early GitHub-search app.
+  "outbox-demo": { x: 700, y: 1780, w: 260, h: 100, geo: "ellipse", color: "green" },
+  "agent-harness": { x: 1000, y: 1860, w: 240, h: 100, geo: "rectangle", color: "orange" },
+  "github-repo-finder": { x: 1290, y: 1780, w: 220, h: 100, geo: "ellipse", color: "light-blue" },
+  "unreal-builder": { x: 1540, y: 1860, w: 220, h: 100, geo: "rectangle", color: "orange" },
+  "harness-eval": { x: 1800, y: 1780, w: 220, h: 100, geo: "rectangle", color: "orange" },
 };
 
 const PROJECT_NODES: NodeSpec[] = projects
@@ -167,6 +174,13 @@ export const ARROWS: [string, string, TLDefaultColorStyle][] = [
   ["sid", "stutter", "light-blue"],
   ["sid", "portfolio", "light-blue"],
   ["sid", "sinc-p", "light-blue"],
+  ["sid", "outbox-demo", "light-blue"],
+  ["sid", "agent-harness", "orange"],
+  ["sid", "github-repo-finder", "light-blue"],
+  ["sid", "unreal-builder", "orange"],
+  ["sid", "harness-eval", "orange"],
+  ["agent-harness", "harness-eval", "orange"],
+  ["agent-harness", "unreal-builder", "orange"],
   ["sid", "the-loopdown", "violet"],
   ["sid", "chat", "light-blue"],
   // These three used to hop through a duplicate tile — work→gps→sensors — and
@@ -190,6 +204,7 @@ export const ARROWS: [string, string, TLDefaultColorStyle][] = [
   ["paymentslab-kmp", "kmp-family", "green"],
   ["portfolio", "kmp-family", "green"],
   ["candidai", "kmp-family", "green"],
+  ["outbox-demo", "kmp-family", "green"],
   ["doori", "series-sensors-who-lie", "violet"],
   ["doori", "series-chain-of-custody", "violet"],
 ];
@@ -197,7 +212,7 @@ export const ARROWS: [string, string, TLDefaultColorStyle][] = [
 // Cluster frames — named zones so the map reads like chapters.
 export const FRAMES = [
   { key: "frame-work", x: 0, y: 100, w: 640, h: 1020, name: "the work" },
-  { key: "frame-builds", x: 620, y: 1080, w: 1520, h: 640, name: "the builds" },
+  { key: "frame-builds", x: 620, y: 1080, w: 1520, h: 900, name: "the builds" },
   { key: "frame-writing", x: 1660, y: -40, w: 1220, h: 1180, name: "the writing" },
 ];
 
@@ -238,10 +253,10 @@ export const NOTES: { x: number; y: number; color: TLDefaultColorStyle; text: st
 // Guided tour stops: bounds the 2D camera flies between (also mapped to 3D fly-cam targets).
 export const TOUR: { title: string; bounds: [number, number, number, number] }[] = [
   { title: "the work", bounds: [0, 100, 700, 1020] },
-  { title: "the builds", bounds: [620, 1080, 1520, 640] },
+  { title: "the builds", bounds: [620, 1080, 1520, 900] },
   { title: "the writing", bounds: [1660, -40, 1220, 1180] },
   { title: "live shapes", bounds: [950, 550, 900, 500] },
-  { title: "everything", bounds: [-100, -100, 3000, 1900] },
+  { title: "everything", bounds: [-100, -100, 3000, 2200] },
 ];
 
 export function centerOf(n: NodeSpec) {
