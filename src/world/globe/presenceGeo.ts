@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { usePresence } from "@playhtml/react";
+import { usePresenceFlat } from "../../lib/presenceView.ts";
 
 /**
  * GLOBE's live-presence read (S14, living-ledger-spec.md#9.1 and §6.3's
@@ -56,7 +56,7 @@ export function countByCountry(presences: ReadonlyMap<string, Partial<GeoPresenc
  *  `geo-v1` once known, and returns the live per-country counts across every
  *  tab on the channel right now. */
 export function usePresenceGeo(): Record<string, number> {
-  const { presences, setMyPresence } = usePresence<GeoPresence>(GEO_CHANNEL);
+  const { presences, setMyPresence } = usePresenceFlat<GeoPresence>(GEO_CHANNEL);
   const [cc, setCc] = useState<string | null>(null);
 
   useEffect(() => {

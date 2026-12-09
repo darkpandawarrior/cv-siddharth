@@ -281,3 +281,16 @@
 .disclose-hint { font: .6875rem var(--font-mono); color: var(--color-muted); }
 .disclose summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .disclose-body { padding-bottom: 1.5rem; }
+
+/* Project index: one hairline row per project below the featured cards. */
+.project-index { list-style: none; margin: 2rem 0 0; padding: 0; border-top: var(--stroke-hair) solid var(--color-line); }
+.project-index li { border-bottom: var(--stroke-hair) solid var(--color-line); }
+.project-index-row { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; align-items: baseline; padding: .85rem .25rem; min-height: 44px; transition: background-color var(--dur-fast); }
+@media (min-width: 768px) { .project-index-row { grid-template-columns: 12rem 1fr; } }
+.project-index-row:hover { background: color-mix(in srgb, var(--color-card) 70%, transparent); }
+.project-index-row:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.project-index-name { font: 700 1.05rem var(--font-display); color: var(--color-text); }
+.project-index-row:hover .project-index-name { color: var(--color-accent); }
+.project-index-tag { grid-column: 1 / -1; font-size: .875rem; color: var(--color-text-dim); }
+.project-index-status { font: .6875rem var(--font-mono); letter-spacing: .08em; color: var(--color-muted); grid-row: 1; grid-column: 2; text-align: right; }
+@media (min-width: 768px) { .project-index-tag { grid-column: 2; } .project-index-status { grid-row: 2; grid-column: 2; text-align: left; } }
