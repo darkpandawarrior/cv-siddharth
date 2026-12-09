@@ -26,6 +26,8 @@ import { projectStats, projectStatsGeneratedAt } from "./data/projectStats.ts";
 import { EvidenceChip } from "./EvidenceChip.tsx";
 import { CiStrip } from "./CiStrip.tsx";
 import { KmpAdoption } from "./KmpAdoption.tsx";
+import { ForceGraph } from "./ForceGraph.tsx";
+import { kmpForceGraph } from "./data/forceGraphData.ts";
 import { GatewayCompare } from "./GatewayCompare.tsx";
 import { RAILS_MERMAID } from "./data/rails.ts";
 import { kmpGraph } from "./data/kmpGraph.ts";
@@ -45,15 +47,9 @@ const FILM_PROJECTS = new Set(projects.filter((p) => p.showcase).map((p) => p.sl
 // cite a source none of the numbers on screen actually came from.
 const PROJECT_STATS_METRICS = new Set(["doori", "paymentslab-kmp", "kmp-family"]);
 
-// kmp-family: one isolated node per catalog module, no edges — a plainer
-// companion to the "How it works" section's own full dependency diagram
-// (mermaidFromGraph, which also draws the includeBuild spine and so has more
-// nodes than modules.length). This one exists purely so the adoption matrix
-// above it has a node-per-module visual right next to it.
-const KMP_MODULES_MERMAID = [
-  "graph LR",
-  ...kmpGraph.modules.map((m) => `  m_${m.id.replace(/[^a-zA-Z0-9_]/g, "_")}["${m.id}"]`),
-].join("\n");
+// kmp-family: the module graph is a 3D force graph (ForceGraph), fed by the same generated
+// kmpGraph the adoption matrix above it reads, so the two can never disagree.
+const KMP_FORCE_GRAPH = kmpForceGraph();
 
 // Project → its Lab Bench experiment.
 const LAB_OF: Record<string, LabKey> = {
@@ -872,8 +868,12 @@ export function ProjectDetail({ slug }: { slug: string }) {
               <KmpAdoption />
             </div>
             <div className="reveal panel card-elevated mt-8 p-5">
-              <h3 className="mb-4 text-sm font-semibold text-zinc-200">Every catalog module, one node each</h3>
-              <Mermaid code={KMP_MODULES_MERMAID} id={`mmd-${slug}-modules`} accent={t?.accent} card={t?.card} />
+              <h3 className="mb-4 text-sm font-semibold text-zinc-200">Every catalog module, and the apps that use it</h3>
+              <ForceGraph
+                data={KMP_FORCE_GRAPH}
+                title="kmp-toolkit module graph"
+                summary={`${kmpGraph.modules.length} modules of kmp-toolkit, the two shared libraries, and the ${kmpGraph.consumers.length} apps that substitute them. Drag to orbit.`}
+              />
             </div>
           </div>
         </section>

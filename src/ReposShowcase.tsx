@@ -1,3 +1,5 @@
+import { ForceGraph } from "./ForceGraph.tsx";
+import { systemForceGraph } from "./data/forceGraphData.ts";
 import { Disclose } from "./Disclose.tsx";
 import { lazy, Suspense, type ReactNode } from "react";
 import { GitBranch, Star, ArrowUpRight, GitPullRequestArrow } from "lucide-react";
@@ -6,6 +8,8 @@ import { FoundationGraph } from "./FoundationGraph.tsx";
 import { openSource, sharedFoundation, upstreamStars, type Contribution } from "./data/profile.ts";
 import { mifosMergedPRs } from "./data/careerOpsUpstream.ts";
 import { LOOPDOWN_REPO } from "./data/writingMeta.ts";
+
+const SYSTEM_FORCE_GRAPH = systemForceGraph();
 const ResourceDirectory = lazy(() => import("./ResourceDirectory.tsx").then(module => ({ default: module.ResourceDirectory })));
 
 /**
@@ -217,6 +221,14 @@ export function ReposShowcase() {
               </div>
             }
           />
+          <Disclose label="The whole system, as a graph" hint="repos, employers, series, rooms and channels, and how they connect">
+            <ForceGraph
+              data={SYSTEM_FORCE_GRAPH}
+              title="System graph"
+              summary="Every repo, employer, writing series, room and distribution channel on this site, with the links between them. Drag to orbit."
+            />
+          </Disclose>
+
           <Disclose label="Tooling and writing repos" hint={`${TOOLING.length} more, the surrounding surface`}>
             <RepoGroup label="Tooling & writing" hint="the surrounding surface" repos={TOOLING} />
           </Disclose>
