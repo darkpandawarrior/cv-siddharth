@@ -66,7 +66,8 @@ const INFRA_LABELS = { darkpandawarrior: "GitHub profile README" };
 
 const repoNodes = [
   ...projects.map((p) => ({ id: p.slug, kind: "repo", label: p.name ?? p.slug })),
-  ...INFRA_REPOS.map((id) => ({ id, kind: "repo", label: INFRA_LABELS[id] ?? id })),
+  // An infra repo that is also a registry project (agent-harness since 2026-12-09) is one node, labelled by the project.
+  ...INFRA_REPOS.filter((id) => !projects.some((p) => p.slug === id)).map((id) => ({ id, kind: "repo", label: INFRA_LABELS[id] ?? id })),
 ];
 const repoIds = new Set(repoNodes.map((n) => n.id));
 

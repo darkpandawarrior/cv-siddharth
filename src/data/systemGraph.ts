@@ -106,11 +106,6 @@ export const systemGraph: SystemGraph = {
       "label": "career-ops"
     },
     {
-      "id": "agent-harness",
-      "kind": "repo",
-      "label": "agent-harness"
-    },
-    {
       "id": "darkpandawarrior",
       "kind": "repo",
       "label": "GitHub profile README"
