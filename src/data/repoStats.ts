@@ -3,7 +3,7 @@
 // Run `npm run gen:repo-stats` to refresh.
 export const repoStats = {
   "generatedAt": "2026-11-22",
-  "tests": 3397,
+  "tests": 3418,
   "testFiles": 356,
   "kotlinLines": 35854,
   "kotlinFiles": 77,
