@@ -17,6 +17,7 @@
   "src/FloatingChat.tsx": 8,
   "src/FoundationGraph.tsx": 2,
   "src/FoundationGraphScene.tsx": 4,
+  "src/ForceGraphScene.tsx": 2,
   "src/LabBench.tsx": 4,
   "src/Lanes.tsx": 7,
   "src/PipelineShowcase.tsx": 9,

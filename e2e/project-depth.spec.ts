@@ -30,32 +30,19 @@ test.describe("CiStrip — reality-spec.md §6 + live-data-spec.md §3", () => {
 });
 
 test.describe("KmpAdoption matrix — /project/kmp-family", () => {
-  test("renders modules x 5 cells and a Mermaid SVG with one node per module", async ({ page }) => {
+  test("renders modules x 5 cells and a module list with one button per module", async ({ page }) => {
     await page.goto("/project/kmp-family");
     const rows = page.locator("table tbody tr");
     await expect(rows).toHaveCount(kmpGraph.modules.length);
     // 5 known consumers (idea-atlas.md#I2): doori, gaddi, paymentslab-kmp, candidai, portfolio.
     await expect(rows.first().locator("td")).toHaveCount(5);
 
-    const heading = page.getByRole("heading", { name: "Every catalog module, one node each" });
+    // The module diagram is the 3D ForceGraph now; its list is the always-present twin,
+    // one button per catalog module (plus two shared libraries and five apps).
+    const heading = page.getByRole("heading", { name: "Every catalog module, and the apps that use it" });
     await heading.scrollIntoViewIfNeeded();
-    // By id (Mermaid's own `id={\`mmd-${slug}-modules\`}`), not `.mermaid-wrap
-    // svg last()`: this page also renders the "architecture" diagrams
-    // (d.diagrams, e.g. "Three repos, one seam each") from an EARLIER
-    // section, each its own async Mermaid render. `.last()` re-queries the
-    // DOM on every poll, so `toBeVisible()` was satisfied by whichever
-    // <mermaid-wrap svg> happened to exist LAST *so far* the moment it
-    // polled — usually this one, but under load the architecture diagram
-    // above it (50 nodes) sometimes finishes rendering after this one and
-    // becomes the new last(), and the very next line's `.count()` call
-    // re-resolves `.last()` and reads ITS count instead
-    // (e2e/project-depth.spec.ts: flaky, exact under isolation, inflated by
-    // the other diagram's node count under the full suite). Targeting this
-    // diagram's own id is unambiguous regardless of render order.
-    const svg = page.locator("svg#mmd-kmp-family-modules");
-    await expect(svg).toBeVisible({ timeout: 15_000 });
-    const nodeCount = await svg.locator(".node").count();
-    expect(nodeCount).toBe(kmpGraph.modules.length);
+    const moduleButtons = page.locator(".force-graph-list div", { has: page.getByRole("heading", { name: "module", exact: true }) }).getByRole("button");
+    await expect(moduleButtons).toHaveCount(kmpGraph.modules.length);
   });
 });
 
@@ -107,4 +94,35 @@ test.describe("Earned density — idea-atlas.md#PATH-2", () => {
     expect(html).toContain("data-density=\"FOCUS\"");
     expect(html).toMatch(/Analyst view: .*?draws on .*? stack entries/);
   });
+});
+
+// --- 3D force graph (ForceGraph) on /project/kmp-family ---
+test("kmp-family module graph: the list and the readout agree, and a 3D canvas mounts", async ({ page }) => {
+  await page.goto("/project/kmp-family");
+  const graph = page.locator(".force-graph").first();
+  await graph.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const b = document.querySelector(".force-graph-list button");
+    return b && Object.keys(b).some((key) => key.startsWith("__react"));
+  });
+  await graph.getByRole("button", { name: "Gaddi", exact: true }).click();
+  await expect(graph.locator(".force-graph-readout")).toContainText("Gaddi connects to");
+  await expect(graph.getByRole("button", { name: "Gaddi", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await graph.getByRole("button", { name: "Clear" }).click();
+  await expect(graph.locator(".force-graph-readout")).toContainText("Select a node");
+});
+
+test("force graph keeps its list when WebGL is unavailable (reduced capability path)", async ({ page }) => {
+  await page.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (type === "webgl" || type === "webgl2") return null;
+      return (orig as (...a: unknown[]) => unknown).call(this, type, ...rest);
+    } as typeof orig;
+  });
+  await page.goto("/project/kmp-family");
+  const graph = page.locator(".force-graph").first();
+  await graph.scrollIntoViewIfNeeded();
+  await expect(graph.locator("canvas")).toHaveCount(0);
+  await expect(graph.getByRole("button", { name: "kmp-toolkit", exact: true })).toBeVisible();
 });

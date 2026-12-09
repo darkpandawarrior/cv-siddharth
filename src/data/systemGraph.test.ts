@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { systemGraph, includeBuildPairs } from "./systemGraph.ts";
+import { kmpForceGraph, systemForceGraph } from "./forceGraphData.ts";
+import { forceLayout3d, neighbourhood, type ForceNode, type ForceEdge } from "../lib/forceLayout3d.ts";
 import { RELATED_SERIES } from "./connections.ts";
 import { projects, caseStudies } from "./profile.ts";
 import { writing } from "./writing.ts";
@@ -82,4 +84,55 @@ describe("systemGraph: the registry every repo/employer/series/surface/channel c
     expect(operatesEdges.length).toBeGreaterThan(0);
     for (const e of operatesEdges) expect(ids.has(e.to), `operates edge targets "${e.to}", which has no node`).toBe(true);
   });
+});
+
+// --- 3D force graph: layout and adapters ---
+
+const nodes: ForceNode[] = ["a", "b", "c", "d", "e", "f"].map((id) => ({ id, group: "g", label: id }));
+const edges: ForceEdge[] = [
+  { from: "a", to: "b" }, { from: "b", to: "c" }, { from: "a", to: "c" }, // a triangle
+  { from: "d", to: "e" }, // a separate pair; f is isolated
+];
+const dist = (p: number[], q: number[]) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+
+describe("forceLayout3d (src/lib/forceLayout3d.ts)", () => {
+  it("is deterministic: same input, same picture", () => {
+    expect(forceLayout3d(nodes, edges)).toEqual(forceLayout3d(nodes, edges));
+  });
+  it("returns finite positions inside the radius", () => {
+    const l = forceLayout3d(nodes, edges, { radius: 2 });
+    for (const id of Object.keys(l)) {
+      expect(l[id].every(Number.isFinite)).toBe(true);
+      expect(Math.hypot(...l[id])).toBeLessThanOrEqual(2 + 1e-9);
+    }
+  });
+  it("pulls linked nodes closer than unlinked ones", () => {
+    const l = forceLayout3d(nodes, edges);
+    expect(dist(l.a, l.b)).toBeLessThan(dist(l.a, l.f));
+    expect(dist(l.d, l.e)).toBeLessThan(dist(l.a, l.d));
+  });
+  it("ignores edges to unknown ids and handles an empty graph", () => {
+    expect(() => forceLayout3d(nodes, [{ from: "a", to: "zzz" }])).not.toThrow();
+    expect(forceLayout3d([], [])).toEqual({});
+  });
+  it("neighbourhood includes the node and its neighbours only", () => {
+    expect([...neighbourhood("a", edges)].sort()).toEqual(["a", "b", "c"]);
+    expect([...neighbourhood("f", edges)]).toEqual(["f"]);
+  });
+});
+
+describe("force graph adapters", () => {
+  for (const [name, g] of [["kmp", kmpForceGraph()], ["system", systemForceGraph()]] as const) {
+    it(`${name}: ids are unique and every edge lands on a node`, () => {
+      const ids = new Set(g.nodes.map((n) => n.id));
+      expect(ids.size).toBe(g.nodes.length);
+      for (const e of g.edges) {
+        expect(ids.has(e.from), `${e.from}`).toBe(true);
+        expect(ids.has(e.to), `${e.to}`).toBe(true);
+      }
+    });
+    it(`${name}: every node group has a colour`, () => {
+      for (const n of g.nodes) expect(g.groups[n.group], n.group).toBeDefined();
+    });
+  }
 });
