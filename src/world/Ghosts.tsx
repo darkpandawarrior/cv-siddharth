@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { Billboard } from "@react-three/drei";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { usePresence } from "@playhtml/react";
+import { usePresenceFlat } from "../lib/presenceView.ts";
 import { heightAt } from "./heightfield.ts";
 import { CHASSIS_RESTING_HEIGHT } from "./craftPhysics.ts";
 import { telemetry } from "./telemetry.ts";
@@ -135,7 +135,7 @@ function GhostIdBillboard({ peerKey, x, z }: { peerKey: string; x: number; z: nu
  *  k.ghost"). Defaults to 1 (today's fixed intensity) so every existing
  *  caller/test that never passed this keeps rendering exactly as before. */
 export function Ghosts({ ghostFactor = 1 }: { ghostFactor?: number } = {}): JSX.Element {
-  const { presences, setMyPresence } = usePresence<GhostPresence>(GHOST_CHANNEL);
+  const { presences, setMyPresence } = usePresenceFlat<GhostPresence>(GHOST_CHANNEL);
   const cartRef = useRef<THREE.InstancedMesh>(null);
   const tailRef = useRef<THREE.InstancedMesh>(null);
   const lastPublish = useRef(0);
@@ -161,7 +161,7 @@ export function Ghosts({ ghostFactor = 1 }: { ghostFactor?: number } = {}): JSX.
     () =>
       Array.from(presences.entries())
         .filter(([, p]) => !p.isMe && typeof p.x === "number" && typeof p.z === "number" && typeof p.heading === "number")
-        .slice(0, MAX_GHOSTS),
+        .slice(0, MAX_GHOSTS) as [string, GhostPresence & { isMe: boolean }][],
     [presences],
   );
 

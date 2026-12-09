@@ -21,7 +21,7 @@
  * lane's own acceptance line).
  */
 import { useMemo } from "react";
-import { usePresence } from "@playhtml/react";
+import { usePresenceFlat } from "../../lib/presenceView.ts";
 import { useSky, useWeather } from "../../lib/useSky.ts";
 import { useLiveSignal } from "../../lib/useLiveSignal.ts";
 import { useSignals } from "../../lib/useLive.ts";
@@ -117,7 +117,7 @@ export function useNowModel(previewAt?: Date | null): NowModel | null {
   const { data: aircraft } = useLiveSignal<AircraftResponse>("/api/aircraft", OVERHEAD_POLL_MS);
   const { data: tle } = useLiveSignal<TleEnvelope>("/api/tle", TLE_POLL_MS);
   const { data: radio } = useLiveSignal<SpotifyNow>("/api/spotify");
-  const { presences } = usePresence<GhostPresence>(GHOST_CHANNEL);
+  const { presences } = usePresenceFlat<GhostPresence>(GHOST_CHANNEL);
 
   const presenceCount = useMemo(
     () => Array.from(presences.values()).filter((p) => !(p as { isMe?: boolean }).isMe).length + 1,
