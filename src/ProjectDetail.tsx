@@ -767,16 +767,19 @@ export function ProjectDetail({ slug }: { slug: string }) {
       {d?.sections && d.sections.length > 0 && (
         <section className="section-y mx-auto max-w-5xl px-6">
           <SectionHeader eyebrow="design notes" title="How it works" />
-          <div className="grid gap-6 sm:grid-cols-2">
+          {/* Progressive disclosure: an indexed list of native <details> rows, the
+              first one open. It reads as a table of contents instead of eight
+              identical cards, and the page is shorter until a row is wanted.
+              Native <details> keeps keyboard and screen-reader behaviour free. */}
+          <div className="design-notes reveal">
             {d.sections.map((s, i) => (
-              <div key={s.heading} className="reveal h-full" style={{ transitionDelay: `${(i % 2) * 100}ms` }}>
-                <TiltCard>
-                  <article className="panel card-elevated h-full p-6 transition hover:border-accent/50">
-                    <h3 className="font-display text-lg font-bold text-accent">{s.heading}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-300">{s.body}</p>
-                  </article>
-                </TiltCard>
-              </div>
+              <details key={s.heading} name={`notes-${slug}`} open={i === 0} className="design-note">
+                <summary>
+                  <span className="design-note-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="design-note-title">{s.heading}</span>
+                </summary>
+                <p className="design-note-body">{s.body}</p>
+              </details>
             ))}
           </div>
         </section>
@@ -839,21 +842,18 @@ export function ProjectDetail({ slug }: { slug: string }) {
         <section className="border-t border-line bg-surface">
           <div className="section-y mx-auto max-w-5xl px-6">
             <SectionHeader eyebrow="under the hood" title="Tech stack" />
-            <div className="panel card-elevated grid gap-x-6 gap-y-8 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
+            <dl className="tech-rows reveal">
               {d.techStack.map((ts) => (
-                <div key={ts.group} className="reveal">
-                  <h3 className="mb-2 text-sm font-semibold text-accent">{ts.group}</h3>
-                  <ul className="space-y-1 text-sm text-zinc-300">
+                <div key={ts.group} className="tech-row">
+                  <dt>{ts.group}</dt>
+                  <dd>
                     {ts.items.map((it) => (
-                      <li key={it} className="flex gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent/60" />
-                        {it}
-                      </li>
+                      <span key={it}>{it}</span>
                     ))}
-                  </ul>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
       )}

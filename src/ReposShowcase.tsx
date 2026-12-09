@@ -1,3 +1,4 @@
+import { Disclose } from "./Disclose.tsx";
 import { lazy, Suspense, type ReactNode } from "react";
 import { GitBranch, Star, ArrowUpRight, GitPullRequestArrow } from "lucide-react";
 import { Reveal } from "./Reveal.tsx";
@@ -216,13 +217,15 @@ export function ReposShowcase() {
               </div>
             }
           />
-          <RepoGroup label="Tooling & writing" hint="the surrounding surface" repos={TOOLING} />
+          <Disclose label="Tooling and writing repos" hint={`${TOOLING.length} more, the surrounding surface`}>
+            <RepoGroup label="Tooling & writing" hint="the surrounding surface" repos={TOOLING} />
+          </Disclose>
 
-          <div id="resources" className="mt-12 scroll-mt-24">
+          <Disclose id="resources" label="Project directory" hint="every repo and live link in one table">
             <Suspense fallback={<p className="mt-8 text-sm text-muted">Loading the project directory…</p>}>
               <ResourceDirectory />
             </Suspense>
-          </div>
+          </Disclose>
 
           {/* id="open-source": the anchor /map's constellation ("oss" node)
               and /#open-source links on the site target — a second id on the
