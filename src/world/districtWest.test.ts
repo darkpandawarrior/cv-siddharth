@@ -41,7 +41,7 @@ describe("employer blocks", () => {
 describe("case studies", () => {
   it("gives exactly one monument per case study, every one mapped to a real employer span", () => {
     const monuments = caseStudyMonuments();
-    expect(monuments).toHaveLength(5);
+    expect(monuments).toHaveLength(6);
     // Every z must land inside SOME employer's [zStart, zEnd] range — the
     // "parent employer's mid-span" rule — never off on its own.
     const blocks = employerBlocks();
@@ -115,7 +115,7 @@ describe("the whole west flank stays off the approach apron", () => {
   });
 
   it("gives gps.ts one TallStructure per employer block, case study and tower", () => {
-    expect(westStructures()).toHaveLength(4 + 5 + 14); // 4 employer blocks + 5 case studies + 14 towers
+    expect(westStructures()).toHaveLength(4 + 6 + 14); // 4 employer blocks + 6 case studies + 14 towers
   });
 });
 

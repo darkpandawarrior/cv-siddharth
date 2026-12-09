@@ -94,5 +94,19 @@ export const caseStudies: CaseStudy[] = [
     outcome: "858 white-label-named branches across two Android repos carry my commits (459 autos, 399 driver, a subset of the 1,179 total) spanning 150+ client codebases, with delivery time cut 80% versus manual per-client builds.",
     tags: ["Build systems", "Multi-tenant", "Automation"],
   },
+  {
+    slug: "agent-harness",
+    title: "The agent harness: one AI layer for three coding CLIs",
+    metric: "486 pull requests · 3 CLIs",
+    summary: "A private repository of the skills, agents and hooks that Claude Code, Codex and OpenCode all read. The code stays private.",
+    problem: "Three tools kept three sets of rules, and an agent that writes fast also publishes fast.",
+    approach: [
+      "One source of truth, symlinked rather than copied.",
+      "A claim audit that checks every public statement about my work against code and git, and blocks a disproven claim at pre-push.",
+      "Hooks that refuse --no-verify, credential leaks and personal data in a code repository.",
+    ],
+    outcome: "486 pull requests merged in about five months, counted with gh on 2026-12-09. The same guard rails run the agent layer at Neev Technologies.",
+    tags: ["Agentic engineering", "Claude Code", "Codex", "Claim audit"],
+  },
 ];
 
