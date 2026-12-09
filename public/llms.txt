@@ -20,6 +20,7 @@ Written up in full, with problem, approach and outcome, in /llms-full.txt. They 
 - Systematic crash triage at 50k-MAU scale (-85% crashes)
 - The theme platform behind a ~964k-LOC Compose migration (~87% UI-layer Compose)
 - Configuration-driven pipeline for multi-tenant Android (858 branches · 80% faster delivery)
+- The agent harness: one AI layer for three coding CLIs (486 pull requests · 3 CLIs)
 
 ## Site map
 

@@ -129,6 +129,9 @@ const CASE_STUDY_EMPLOYER: Record<string, string> = {
   "compose-migration": "Dice.tech",
   "white-label": "Jugnoo / Tookan / Jungleworks",
   doori: "Dice.tech",
+  // Not an employer bullet either: a personal repo that began 2026-06-28, inside the Neev Technologies
+  // span, and the same guard rails are what runs the agent layer there.
+  "agent-harness": "Neev Technologies",
 };
 
 export interface CaseStudyMonument {

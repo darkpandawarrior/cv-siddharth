@@ -133,6 +133,19 @@ Approach:
 
 Outcome: 858 white-label-named branches across two Android repos carry my commits (459 autos, 399 driver, a subset of the 1,179 total) spanning 150+ client codebases, with delivery time cut 80% versus manual per-client builds.
 
+### The agent harness: one AI layer for three coding CLIs (486 pull requests · 3 CLIs)
+
+A private repository of the skills, agents and hooks that Claude Code, Codex and OpenCode all read. The code stays private.
+
+Problem: Three tools kept three sets of rules, and an agent that writes fast also publishes fast.
+
+Approach:
+- One source of truth, symlinked rather than copied.
+- A claim audit that checks every public statement about my work against code and git, and blocks a disproven claim at pre-push.
+- Hooks that refuse --no-verify, credential leaks and personal data in a code repository.
+
+Outcome: 486 pull requests merged in about five months, counted with gh on 2026-12-09. The same guard rails run the agent layer at Neev Technologies.
+
 ## Projects and open source (built outside employer work)
 
 - Gaddi. A Hinglish social-deduction bluffing game of power, satire & second chances. Gaddi ke liye kuch bhi karega. Deterministic Kotlin Multiplatform social-deduction game with ISMCTS bot AI, shipped across Android, iOS, Desktop, and Web. Pure (GameState, Intent) → GameState reducer drives the AI, UI, and a future server. ISMCTS AI with 10 bot personas plus a DARBAR social layer for bluffing and alliances. (src: https://github.com/darkpandawarrior/Gaddi)
@@ -167,7 +180,7 @@ Outcome: 858 white-label-named branches across two Android repos carry my commit
 - kmp-toolkit: a shared UX standards layer (Oct 2026): Reduced-motion, haptics, touch-target, skeleton and money-formatting primitives plus M3 motion tokens, fixed once in kmp-toolkit instead of per app. Doori, PaymentsLab-KMP and Gaddi adopted it by pin bump; kmp-app-template carries the same baseline.
 - Candidai: five tabs, adaptive list-detail, swipe triage (Oct 2026): Navigation reworked to five tabs plus a More sheet. Board and Pipeline use a list-detail layout that goes side by side on wide windows. Inbox rows swipe to keep or discard, with undo and TalkBack custom actions.
 - Accessibility pass across ten repos (Oct 2026): One audit-driven day (19 Oct) of mobile UI and accessibility fixes merged in Doori, PaymentsLab-KMP, Gaddi, Candidai, Stutter, Ghar, SINC-P, the-loopdown, cv-siddharth and cv-siddharth-kmp: contrast, screen-reader semantics, touch targets, reduced motion, form state.
-- Orca: two upstream pull requests (Nov 2026): Per-bot accounts for automations, and a fix so skipped prechecks no longer evict run history. Both are open with the Orca maintainers (stablyai), none merged yet.
+- Orca: three upstream pull requests (Nov 2026): Per-bot accounts for automations, a fix so skipped prechecks no longer evict run history, and one that folds bursts of security alerts into a single run. All are open with the Orca maintainers (stablyai), none merged yet.
 
 ## Skills
 

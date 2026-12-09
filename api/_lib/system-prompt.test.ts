@@ -87,6 +87,8 @@ describe("SYSTEM_PROMPT stays inside the Groq budget", () => {
     // the old 26,934. The chat budget did not move: the chat prompt renders tier-2 projects as one
     // line, a project with no case study as one line, and keeps two growth entries instead of
     // three (gen-system-prompt.mjs), and landed at 28,365, still under 28,500.
+    // The agent-harness case study (R-1118-07, reviewed separately) then took the JD prompt from 27,927 to
+    // 28,292, about 365 chars, kept as short as the claim allows. This ceiling did not move again.
     //
     // Unlike CHAT_PROMPT_BUDGET_CHARS above, this pin guards nothing real. The
     // comment directly above says it: mode "jd" always routes ROOMY_FIRST, so
