@@ -180,7 +180,7 @@ Outcome: 486 pull requests merged in about five months, counted with gh on 2026-
 - kmp-toolkit: a shared UX standards layer (Oct 2026): Reduced-motion, haptics, touch-target, skeleton and money-formatting primitives plus M3 motion tokens, fixed once in kmp-toolkit instead of per app. Doori, PaymentsLab-KMP and Gaddi adopted it by pin bump; kmp-app-template carries the same baseline.
 - Candidai: five tabs, adaptive list-detail, swipe triage (Oct 2026): Navigation reworked to five tabs plus a More sheet. Board and Pipeline use a list-detail layout that goes side by side on wide windows. Inbox rows swipe to keep or discard, with undo and TalkBack custom actions.
 - Accessibility pass across ten repos (Oct 2026): One audit-driven day (19 Oct) of mobile UI and accessibility fixes merged in Doori, PaymentsLab-KMP, Gaddi, Candidai, Stutter, Ghar, SINC-P, the-loopdown, cv-siddharth and cv-siddharth-kmp: contrast, screen-reader semantics, touch targets, reduced motion, form state.
-- Orca: two upstream pull requests (Nov 2026): Per-bot accounts for automations, and a fix so skipped prechecks no longer evict run history. Both are open with the Orca maintainers (stablyai), none merged yet.
+- Orca: three upstream pull requests (Nov 2026): Per-bot accounts for automations, a fix so skipped prechecks no longer evict run history, and one that folds bursts of security alerts into a single run. All are open with the Orca maintainers (stablyai), none merged yet.
 
 ## Skills
 
