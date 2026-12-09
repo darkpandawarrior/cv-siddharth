@@ -4,6 +4,8 @@ test("project directory filters real public resources", async ({ page }) => {
   await page.goto("/#source");
   const directory = page.locator("#resources");
   await directory.scrollIntoViewIfNeeded();
+  // The directory sits in a disclosure row (progressive disclosure on the long home page).
+  await directory.locator("summary").first().click();
   const search = directory.getByRole("searchbox", { name: "Search projects and resources" });
   await expect(search).toBeVisible();
   await page.waitForFunction(() => {
