@@ -8,6 +8,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { gzipSync } from "node:zlib";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
+import { transformSync } from "@babel/core";
 import { allRoutes } from "./src/data/routes.ts";
 
 loadEnv({ path: ".env.local" });
@@ -316,6 +317,52 @@ function cspPreviewPlugin(): Plugin {
 // @vitejs/plugin-react v6 moved its own JSX transform off Babel onto oxc.
 // @rolldown/plugin-babel declares itself `enforce: "pre"`, so it always runs
 // ahead of viteReact()'s oxc transform regardless of array position here.
+/**
+ * @tanstack/start-plugin-core 1.173 extracts every `<Hydrate split>` child into
+ * its own `?tss-hydrate=` chunk but leaves the parent module's now-unused
+ * `import` of that child's component in place. Our src modules are not marked
+ * side-effect-free, so rolldown keeps those imports, and the heavy modules
+ * (three.js scene, PlayRoom, tldraw) land in the client entry's static graph:
+ * eager JS on "/" grew from 1.15 MB to 3.7 MB. This drops the
+ * orphaned specifiers from our own src modules in the client build only. src is
+ * `noUnusedLocals`-clean, so an unused specifier here can only be one a
+ * transform orphaned.
+ */
+function dropOrphanedHydrateImports(): Plugin {
+  return {
+    name: "cv:drop-orphaned-hydrate-imports",
+    transform(code, id) {
+      if (this.environment?.name !== "client") return null;
+      // Route files are split into `?tsr-shared` / `?tsr-split` variants that do
+      // not carry the Hydrate text themselves but inherit its orphaned imports.
+      const file = id.split("?")[0];
+      if (!file.includes("/src/") || !/\.tsx?$/.test(file)) return null;
+      const result = transformSync(code, {
+        filename: file,
+        configFile: false,
+        babelrc: false,
+        sourceMaps: true,
+        parserOpts: { plugins: ["jsx", "typescript"] },
+        plugins: [
+          () => ({
+            visitor: {
+              ImportDeclaration(path) {
+                if (path.node.specifiers.length === 0 || path.node.importKind === "type") return;
+                for (const spec of path.get("specifiers")) {
+                  const binding = path.scope.getBinding(spec.node.local.name);
+                  if (binding && !binding.referenced) spec.remove();
+                }
+                if (path.node.specifiers.length === 0) path.remove();
+              },
+            },
+          }),
+        ],
+      });
+      return result?.code ? { code: result.code, map: result.map as never } : null;
+    },
+  };
+}
+
 export default defineConfig(async () => ({
   server: { port: 5173 },
   // Emits dist/client/.vite/manifest.json — the only way to know which chunks
@@ -496,6 +543,7 @@ export default defineConfig(async () => ({
         crawlLinks: false,
       },
     }),
+    dropOrphanedHydrateImports(),
     viteReact(),
     await babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
