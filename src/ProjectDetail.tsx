@@ -510,6 +510,19 @@ export function ProjectDetail({ slug }: { slug: string }) {
                 <img src={preview.src} alt={preview.caption || `${project.name} application`} decoding="async" />
                 <span className="project-studio-preview-label">Enlarge preview</span>
               </button>
+            ) : d?.metrics && d.metrics.length > 0 ? (
+              /* No captured screen for this project: show its measured numbers
+                 instead of a decorative monogram. Static final values, so it
+                 reads the same with JS off or motion reduced; the animated
+                 band below repeats them as the count-up. */
+              <dl className="project-studio-readout" aria-label={`${project.name}, measured`}>
+                {d.metrics.slice(0, 3).map((m) => (
+                  <div key={m.label} className="project-studio-readout-row">
+                    <dt>{m.label}</dt>
+                    <dd>{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
             ) : <div className="project-studio-monogram" aria-hidden="true">{project.name.slice(0, 2).toUpperCase()}</div>}
           </div>
           <div className="project-studio-brief mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
