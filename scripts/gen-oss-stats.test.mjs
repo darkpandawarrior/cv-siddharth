@@ -26,12 +26,15 @@ const KMP_TEMPLATE_PRS = [
 const PASSCODE_PRS = [{ number: 82, state: "OPEN" }];
 // openMF/mifos-x-actionhub: 1 open, nothing else.
 const ACTIONHUB_PRS = [{ number: 89, state: "OPEN" }];
+// stablyai/orca: 2 open, nothing merged.
+const ORCA_PRS = [{ number: 52592, state: "OPEN" }, { number: 48466, state: "OPEN" }];
 
 const FIXTURES = {
   "career-ops-hq/career-ops": CAREER_OPS_PRS,
   "openMF/kmp-project-template": KMP_TEMPLATE_PRS,
   "openMF/mifos-passcode-cmp": PASSCODE_PRS,
   "openMF/mifos-x-actionhub": ACTIONHUB_PRS,
+  "stablyai/orca": ORCA_PRS,
 };
 
 describe("countPrs", () => {
@@ -60,6 +63,7 @@ describe("buildStats", () => {
       { repo: "openMF/kmp-project-template", org: "openMF", merged: 2, open: 0, closedUnmerged: 1, measuredAt: "2026-09-24" },
       { repo: "openMF/mifos-passcode-cmp", org: "openMF", merged: 0, open: 1, closedUnmerged: 0, measuredAt: "2026-09-24" },
       { repo: "openMF/mifos-x-actionhub", org: "openMF", merged: 0, open: 1, closedUnmerged: 0, measuredAt: "2026-09-24" },
+      { repo: "stablyai/orca", org: "stablyai", merged: 0, open: 2, closedUnmerged: 0, measuredAt: "2026-09-24" },
     ]);
   });
 

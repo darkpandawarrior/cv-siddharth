@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { openSource, upstreamMergedPRs } from "./profile.ts";
-import { mifosMergedPRs } from "./careerOpsUpstream.ts";
+import { mifosMergedPRs, upstreamStats } from "./careerOpsUpstream.ts";
 
 /**
  * openSource now carries TWO unrelated upstreams (career-ops-hq/career-ops
@@ -36,8 +36,16 @@ describe("openSource rows agree with the measured upstream totals", () => {
     expect(byUrl["https://github.com/openMF/mifos-x-actionhub/pull/89"]).toBe("open");
   });
 
+  it("lists the Orca rows as open, matching the measured upstreamStats", () => {
+    const orcaRows = openSource.filter((c) => c.org === "stablyai");
+    const orca = upstreamStats.find((s) => s.org === "stablyai");
+    expect(orca).toBeDefined();
+    expect(orcaRows.filter((c) => c.status === "open")).toHaveLength(orca!.open);
+    expect(orcaRows.filter((c) => c.status === "merged")).toHaveLength(orca!.merged);
+  });
+
   it("resolves every PR url to the real upstream, never a fork", () => {
-    const bad = openSource.filter((c) => !/^https:\/\/github\.com\/(career-ops-hq|openMF)\/[^/]+\/pull\/\d+$/.test(c.url));
+    const bad = openSource.filter((c) => !/^https:\/\/github\.com\/(career-ops-hq|openMF|stablyai)\/[^/]+\/pull\/\d+$/.test(c.url));
     expect(bad.map((c) => c.url)).toEqual([]);
   });
 });

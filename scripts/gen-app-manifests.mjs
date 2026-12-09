@@ -42,7 +42,7 @@ const today = () => new Date().toISOString().slice(0, 10);
  *  Android checkouts' sibling `Games/` directory instead. */
 const APPS = [
   { dir: "gaddi-app", siblingRepo: join(root, "..", "..", "Android", "Kursi"), engine: "gradle-kmp" },
-  { dir: "doori-app", siblingRepo: join(root, "..", "..", "Android", "Mileway"), engine: "gradle-kmp" },
+  { dir: "doori-app", siblingRepo: [join(root, "..", "..", "Android", "Mileway"), join(root, "..", "..", "Android", "Doori")].find((p) => existsSync(p)) ?? join(root, "..", "..", "Android", "Mileway"), engine: "gradle-kmp" },
   { dir: "paymentslab-app", siblingRepo: join(root, "..", "..", "Android", "PaymentsLab"), engine: "gradle-kmp" },
   { dir: "portfolio-app", siblingRepo: join(root, "..", "cv-siddharth-kmp"), engine: "gradle-kmp" },
   { dir: "stutter-app", siblingRepo: join(root, "..", "..", "Games", "deadlock"), engine: "godot" },

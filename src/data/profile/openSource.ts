@@ -99,6 +99,10 @@ export const openSource: Contribution[] = [
   { repo: "openMF/kmp-project-template", title: "fix(ci): guard the empty successful_tasks expansion in ci-prepush.sh", url: "https://github.com/openMF/kmp-project-template/pull/299", status: "merged", date: "2026-09-18", org: "openMF" },
   { repo: "openMF/mifos-passcode-cmp", title: "fix(passcode): keep the chosen length when a 6-digit confirmation fails", url: "https://github.com/openMF/mifos-passcode-cmp/pull/82", status: "open", date: "2026-08-31", org: "openMF" },
   { repo: "openMF/mifos-x-actionhub", title: "fix(deployment-status): declare appstore_issuer_id as a secret", url: "https://github.com/openMF/mifos-x-actionhub/pull/89", status: "open", date: "2026-08-31", org: "openMF" },
+  // Orca (stablyai), an agent IDE: a third, unrelated upstream. Two open PRs, none merged; the counts
+  // on the page come from upstreamStats, and the site cites the org, not the numbers.
+  { repo: "stablyai/orca", title: "feat(accounts): account field on bots and automations, resolve hook", url: "https://github.com/stablyai/orca/pull/48466", status: "open", date: "2026-11-24", org: "stablyai" },
+  { repo: "stablyai/orca", title: "fix(automations): skipped prechecks no longer evict run history", url: "https://github.com/stablyai/orca/pull/52592", status: "open", date: "2026-11-29", org: "stablyai" },
 ];
 
 export interface GrowthItem {
@@ -110,7 +114,7 @@ export interface GrowthItem {
 // Recent shipping timeline — "what I've built in the last few weeks".
 export const recentGrowth: GrowthItem[] = [
   { date: "Jun 2026", title: "Gaddi (formerly Kursi) shipped", detail: "Full Kotlin Multiplatform social-deduction game across Android, iOS, desktop and web. Deterministic engine + ISMCTS AI." },
-  { date: "Jun - Aug 2026", title: "career-ops: public OSS contributions", detail: `30 merged PRs to the public career-ops project (${upstreamStars} stars): ATS providers (BambooHR, Breezy HR), an opt-in LLM relevance re-ranker, an agent-inbox feature, and a run of correctness fixes covering silent data loss on non-Latin company names, a $-pattern splicing the template into a generated CV, a date filter ignored in its =value form, a concurrency race that dropped queued requests, and an unlocked append to shared scan history.` },
+  { date: "Jun - Aug 2026", title: "career-ops: public OSS contributions", detail: `34 merged PRs to the public career-ops project (${upstreamStars} stars): ATS providers (BambooHR, Breezy HR), an opt-in LLM relevance re-ranker, an agent-inbox feature, and a run of correctness fixes covering silent data loss on non-Latin company names, a $-pattern splicing the template into a generated CV, a date filter ignored in its =value form, a concurrency race that dropped queued requests, and an unlocked append to shared scan history.` },
   { date: "Jun 2026", title: "Doori (formerly Mileway): five platforms", detail: "Android, iOS, Wear OS, watchOS and Compose Desktop from one shared codebase, plus Glance/WidgetKit widgets and an iOS Live Activity. 159 Roborazzi tests green." },
   { date: "Jul 2026", title: "Doori: offline AI + policy engine", detail: "Retrieval-grounded chat over local data with voice I/O, a reimbursement-rate policy engine and a durable submit-outbox, offline-first with a real backend opt-in." },
   { date: "Jul 2026", title: "PaymentsLab-KMP (formerly PaymentsLab): 5 rails + 66 gateways", detail: "44-module KMP payments lab: payouts, mandates, card vault, marketplace Connect and a double-entry wallet ledger beyond one-shot pay-in, all MOCK_MODE-honest." },
@@ -122,5 +126,6 @@ export const recentGrowth: GrowthItem[] = [
   { date: "Oct 2026", title: "kmp-toolkit: a shared UX standards layer", detail: "Reduced-motion, haptics, touch-target, skeleton and money-formatting primitives plus M3 motion tokens, fixed once in kmp-toolkit instead of per app. Doori, PaymentsLab-KMP and Gaddi adopted it by pin bump; kmp-app-template carries the same baseline." },
   { date: "Oct 2026", title: "Candidai: five tabs, adaptive list-detail, swipe triage", detail: "Navigation reworked to five tabs plus a More sheet. Board and Pipeline use a list-detail layout that goes side by side on wide windows. Inbox rows swipe to keep or discard, with undo and TalkBack custom actions." },
   { date: "Oct 2026", title: "Accessibility pass across ten repos", detail: "One audit-driven day (19 Oct) of mobile UI and accessibility fixes merged in Doori, PaymentsLab-KMP, Gaddi, Candidai, Stutter, Ghar, SINC-P, the-loopdown, cv-siddharth and cv-siddharth-kmp: contrast, screen-reader semantics, touch targets, reduced motion, form state." },
+  { date: "Nov 2026", title: "Orca: two upstream pull requests", detail: "Per-bot accounts for automations, and a fix so skipped prechecks no longer evict run history. Both are open with the Orca maintainers (stablyai), none merged yet." },
 ];
 

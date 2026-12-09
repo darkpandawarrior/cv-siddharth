@@ -4,7 +4,7 @@ import { GitBranch, Star, ArrowUpRight, GitPullRequestArrow } from "lucide-react
 import { Reveal } from "./Reveal.tsx";
 import { FoundationGraph } from "./FoundationGraph.tsx";
 import { openSource, sharedFoundation, upstreamStars, type Contribution } from "./data/profile.ts";
-import { mifosMergedPRs } from "./data/careerOpsUpstream.ts";
+import { mifosMergedPRs, upstreamStats } from "./data/careerOpsUpstream.ts";
 import { LOOPDOWN_REPO } from "./data/writingMeta.ts";
 const ResourceDirectory = lazy(() => import("./ResourceDirectory.tsx").then(module => ({ default: module.ResourceDirectory })));
 
@@ -180,6 +180,7 @@ function RepoGroup({ label, hint, repos, intro }: { label: string; hint: string;
  * screens) partly because this sub-section never got promoted out of it.
  */
 export function ReposShowcase() {
+  const orca = upstreamStats.find((s) => s.org === "stablyai");
   return (
     <section id="source" className="border-t border-line bg-surface">
       <div className="section-y mx-auto max-w-5xl px-6">
@@ -274,6 +275,16 @@ export function ReposShowcase() {
               </span>
             </div>
             <ContributionList items={openSource.filter((c) => c.org === "openMF")} />
+
+            {/* Third upstream: Orca, an agent IDE. Counts come from upstreamStats
+                (gh, per repo), so "merged" and "open" can never be typed by hand. */}
+            <div className="mb-3 mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h4 className="kicker-accent font-semibold">Orca</h4>
+              <span className="font-mono text-xs text-muted">
+                stablyai · {orca?.merged ?? 0} merged, {orca?.open ?? 0} open
+              </span>
+            </div>
+            <ContributionList items={openSource.filter((c) => c.org === "stablyai")} />
           </div>
         </Reveal>
       </div>

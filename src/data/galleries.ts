@@ -166,6 +166,18 @@ export const galleries: Record<string, string[]> = {
     "https://darkpandawarrior.github.io/cv/projects/gaddi/screenshots/tutorial_coup_phone.png",
     "https://darkpandawarrior.github.io/cv/projects/gaddi/screenshots/tutorial_intro.png"
   ],
+  "outbox-demo": [
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/chaos_sync_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/conflict_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/desktop_today_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/duplicate_replay_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/ios_today_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/ios_two_people_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/offline_saved_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/recount_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/sync_activity_screen.png",
+    "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/today_screen.png"
+  ],
   "paymentslab-kmp": [
     "https://darkpandawarrior.github.io/cv/projects/paymentslab-kmp/screenshots/activity_flow.gif",
     "https://darkpandawarrior.github.io/cv/projects/paymentslab-kmp/screenshots/animated_amount.png",
