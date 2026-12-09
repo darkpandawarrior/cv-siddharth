@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github, PenLine, Rss } from "lucide-react";
+import { ArrowUpRight, PenLine, Rss } from "lucide-react";
+import { Github } from "./lib/brandIcons";
 import { Link } from "@tanstack/react-router";
 import { writing, writingGeneratedAt } from "./data/writing.ts";
 import { Reveal } from "./Reveal.tsx";

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Eraser, LayoutGrid, Orbit as OrbitIcon, Play, Volume2, VolumeX, Hand, Sunrise } from "lucide-react";
-import { usePresence } from "@playhtml/react";
+import { usePresenceFlat } from "../lib/presenceView.ts";
 import {
   Gauges,
   Minimap,
@@ -375,7 +375,7 @@ function RealityLedger({
   const { air, river } = useWeather();
   const { data: activity } = useLiveSignal<GithubActivity>("/api/github-activity");
   const { data: ops } = useLiveSignal<Ops>("/api/ops");
-  const { presences } = usePresence<GhostPresence>(GHOST_CHANNEL);
+  const { presences } = usePresenceFlat<GhostPresence>(GHOST_CHANNEL);
   const touched = useTouched();
   // useSky.ts's own `useNow()` rather than a direct `Date.now()` read here
   // (a call to an impure function during render is a react-hooks/purity

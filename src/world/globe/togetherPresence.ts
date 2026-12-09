@@ -5,7 +5,7 @@
 // names the identical trap for Ghosts.tsx). Every rule this file wires up
 // already has a pure unit test in together.test.ts; Playwright
 // (e2e/globe-W15.spec.ts) covers the render path via the seam below.
-import { usePresence } from "@playhtml/react";
+import { usePresenceFlat } from "../../lib/presenceView.ts";
 import { selectOthers, TOGETHER_CHANNEL, type RawViewEntry, type ViewPresence } from "./together.ts";
 
 /**
@@ -48,7 +48,7 @@ export interface TogetherPresence {
  *  identical bus-reuse reasoning Ghosts.tsx's own GHOST_CHANNEL comment
  *  already gives for a second caller costing no second connection. */
 export function useTogetherPresence(): TogetherPresence {
-  const { presences, setMyPresence } = usePresence<ViewPresence>(TOGETHER_CHANNEL);
+  const { presences, setMyPresence } = usePresenceFlat<ViewPresence>(TOGETHER_CHANNEL);
   const testOverride = typeof window !== "undefined" ? window.__GLOBE_TOGETHER_TEST__ : undefined;
   const { rendered, total } = testOverride ? selectOthers(Object.entries(testOverride)) : selectOthers(presences.entries());
   return { rendered, total, publish: setMyPresence };

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, FileText, Mail, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
+import { Github, Linkedin } from "../lib/brandIcons";
 // core.ts/caseStudies.ts/projectCards.ts directly, not the ../data/profile.ts
 // barrel: that barrel statically re-exports profile/projects.ts and store.ts
 // too, and once ANY root-graph-reachable route imports it, rolldown pulls
