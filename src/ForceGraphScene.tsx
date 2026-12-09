@@ -32,6 +32,16 @@ function Graph({
     const g = data.groups[group];
     return readToken(g.token, g.fallback);
   };
+  // Labels: the busiest few nodes always, plus whatever is hovered or selected and its neighbours.
+  // Showing every weighted node piled labels on top of each other in the dense centre.
+  const hubs = useMemo(() => {
+    const deg = new Map<string, number>();
+    for (const e of data.edges) {
+      deg.set(e.from, (deg.get(e.from) ?? 0) + 1);
+      deg.set(e.to, (deg.get(e.to) ?? 0) + 1);
+    }
+    return new Set([...deg.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id));
+  }, [data.edges]);
   const lineColour = readToken("--color-line", "#262e2b");
   const litColour = readToken("--color-accent", "#f2a13d");
 
@@ -67,7 +77,7 @@ function Graph({
         const dim = !!near && !near.has(n.id);
         const r = R_BY_WEIGHT[n.weight ?? 1] ?? 0.07;
         const c = colour(n.group);
-        const showLabel = (n.weight ?? 1) > 1 || (!!near && near.has(n.id));
+        const showLabel = near ? near.has(n.id) : hubs.has(n.id);
         return (
           <group
             key={n.id}
