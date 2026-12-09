@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T19:41:26.917Z",
+  "generatedAt": "2026-12-09T14:53:48.736Z",
   "grid": 513,
   "metresPerTexel": 1.5,
   "extent": 768,
@@ -13,7 +13,7 @@
     "zMin": -344,
     "zMax": 424
   },
-  "min": -3.018604763001105,
+  "min": -3.01856742881904,
   "max": 102.22745005289713,
   "note": "real height = min + (pixel/255) * (max-min); 8-bit fallback, see this file's honesty note"
 }
