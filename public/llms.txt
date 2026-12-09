@@ -107,7 +107,7 @@ Each answer links the page that proves it, and it isn't restated anywhere else.
 - **How did he reduce production crashes?** 85% crash reduction: Crashlytics + structured concurrency fixes. (https://siddharth-pandalai.vercel.app/#work)
 - **How much of the app is Jetpack Compose?** ~87% of the UI layer: 455k of 523k UI-layer LOC, verified screen by screen against the legacy XML. (https://siddharth-pandalai.vercel.app/#skills)
 - **Where did he study?** B.Tech, Computer Science & Engineering, NIT Bhopal (MANIT) (2017 - 2021). (https://siddharth-pandalai.vercel.app/resume#main-content)
-- **What is the Neev Consulting role?** Founding Engineer, Tech Lead at Neev Consulting (April 2026 - Present). Tech lead of ERP systems for project based firms, built on one ERPNext and Frappe platform forked per client. Wrote 488 of the 647 merged PRs across six repositories, under Jira and PR review. Wrote the AI assistant layer: business context resolution, a capability registry and role gating, where every capability ships off by default with a test that proves it. Deployed, not live. (https://siddharth-pandalai.vercel.app/#experience)
+- **What is the Neev Technologies role?** Founding Engineer, Tech Lead at Neev Technologies (April 2026 - Present). Tech lead of ERP systems for project based firms, built on one ERPNext and Frappe platform forked per client. The first client went live on 2 December 2026. Wrote 502 of the 857 merged PRs across six repositories. Wrote the AI assistant layer: business context resolution, a capability registry and role gating, where every capability ships off by default with a test that proves it. (https://siddharth-pandalai.vercel.app/#experience)
 - **What is Doori?** Doori: Offline-first mileage, travel & expense tracker on one Kotlin codebase across Android, iOS, Wear OS, watchOS & Desktop. (https://siddharth-pandalai.vercel.app/project/doori#main-content)
 - **What is Gaddi?** Gaddi: A Hinglish social-deduction bluffing game of power, satire & second chances. Gaddi ke liye kuch bhi karega. (https://siddharth-pandalai.vercel.app/project/gaddi#main-content)
 - **What is PaymentsLab-KMP?** PaymentsLab-KMP: An Integration Lab for the Android payments ecosystem: every gateway behind one abstraction, with a live look at what actually happens on each transaction. (https://siddharth-pandalai.vercel.app/project/paymentslab-kmp#main-content)
@@ -138,7 +138,7 @@ Each answer links the page that proves it, and it isn't restated anywhere else.
 
 - kmp-build-logic: Gradle convention plugins: one place that configures every KMP module's targets, Compose, lint and test wiring. https://github.com/darkpandawarrior/kmp-build-logic
 - kmp-toolkit: A vendored KMP toolkit: the tiny (State, Event) → Effects mvi-core base (the reducer/store contract the payment state machine is built on), plus shared feedback/common modules. https://github.com/darkpandawarrior/kmp-toolkit
-- career-ops (upstream, open source at https://github.com/career-ops-hq/career-ops): 30 merged PRs. Most recent: fix(deps): make js-yaml imports work on both 4.x and 5.x; fix(scan): take the shared lock for scan-history.tsv appends; fix(agent-inbox): concurrent adds silently dropped queued requests.
+- career-ops (upstream, open source at https://github.com/career-ops-hq/career-ops): 34 merged PRs. Most recent: fix(deps): make js-yaml imports work on both 4.x and 5.x; fix(scan): take the shared lock for scan-history.tsv appends; fix(agent-inbox): concurrent adds silently dropped queued requests.
 
 ## Notes for agents
 

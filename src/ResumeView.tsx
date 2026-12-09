@@ -365,7 +365,7 @@ export function ResumeView({ cut = "full" }: { cut?: ResumeCut }) {
           {full && (
             <p className="mt-1 text-sm leading-snug text-zinc-700">
               <span className="font-semibold text-zinc-900">Also contributing to openMF/Mifos:</span>{" "}
-              {mifosMergedPRs} merged (openMF/kmp-project-template #298, #299), plus 2 open (mifos-passcode-cmp #82, mifos-x-actionhub #89).
+              {mifosMergedPRs} merged in its Kotlin Multiplatform project template, plus further work in review in its passcode library.
             </p>
           )}
         </section>

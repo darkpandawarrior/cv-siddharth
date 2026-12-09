@@ -46,10 +46,8 @@ describe("openSource rows agree with the measured upstream totals", () => {
  * Static proof for what the e2e suite would otherwise assert on the rendered
  * page (this vitest run is `environment: node`, so it never renders JSX):
  * ReposShowcase carries the two group headings career-ops and openMF render
- * from, and ResumeView's full-cut paragraph names both merged Mifos PR
- * numbers. Not e2e/smoke.spec.ts (not owned by this change) — a source-level
- * regex catches the same regression class (a heading renamed, a PR number
- * dropped) without needing a browser.
+ * from, and ResumeView's full-cut paragraph cites the Mifos work by org. Not e2e/smoke.spec.ts (not owned by this change) — a source-level
+ * regex catches the same regression class (a heading renamed, a heading dropped) without needing a browser.
  */
 describe("the source both headings and both PR numbers render from is present", () => {
   const reposShowcase = readFileSync(new URL("../ReposShowcase.tsx", import.meta.url), "utf8");
@@ -61,8 +59,9 @@ describe("the source both headings and both PR numbers render from is present", 
     expect(reposShowcase).toMatch(/<h4[^>]*>openMF<\/h4>/);
   });
 
-  it("ResumeView's full-cut names both merged kmp-project-template PR numbers", () => {
-    expect(resumeView).toContain("#298");
-    expect(resumeView).toContain("#299");
+  it("ResumeView's full-cut cites the Mifos work by org and never by PR number", () => {
+    expect(resumeView).toContain("openMF/Mifos");
+    expect(resumeView).toContain("mifosMergedPRs");
+    expect(resumeView).not.toMatch(/#29[89]|#82\b|#89\b/);
   });
 });

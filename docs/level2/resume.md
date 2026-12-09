@@ -161,7 +161,7 @@ containing "Present", the badge disappears on its own — nothing to remember to
 when the data changes.
 
 **Separately, not part of this diff — flag for the profile owner:** `profile.summary` (line 19–20)
-could get one clause bridging into the current Neev Consulting chapter so the Professional Summary
+could get one clause bridging into the current Neev Technologies chapter so the Professional Summary
 paragraph doesn't read as pre-Neev. Per `CLAUDE.md` rule 2, any new claim text about his own work
 must go through `node ~/Tools/DevTools/AgentHarness/skills/claim-audit/audit.mjs` before landing — not
 something to auto-generate here.

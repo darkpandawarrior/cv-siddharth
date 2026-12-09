@@ -19,7 +19,7 @@ export const profile = {
   // Writing surfaces. Three years of published work is a differentiator most
   // Android candidates do not have, and until now none of it was on the résumé.
   writing: "https://dev.to/darkpandawarrior",
-  // No "available immediately" here. Neev Consulting runs to Present on the
+  // No "available immediately" here. Neev Technologies runs to Present on the
   // same page, and in this market a notice period is assumed — the two
   // together read as either hiding unemployment or not intending to serve
   // notice.
@@ -31,7 +31,7 @@ export const profile = {
   availabilityShort: "Remote or Pune / Bengaluru",
   // Casual blurb shown on the portfolio homepage hero
   intro:
-    "5+ years building production Android. I owned the platform behind a ~964k-LOC financial SaaS app serving 50,000+ monthly users. I joined it with zero Kotlin in the codebase. I took the UI layer to ~87% Compose. Location accuracy, crash-free sessions, architecture a team can move fast in. Beyond mobile, I lead engineering at Neev Consulting and run a multi-CLI agent harness.",
+    "5+ years building production Android. I owned the platform behind a ~964k-LOC financial SaaS app serving 50,000+ monthly users. I joined it with zero Kotlin in the codebase. I took the UI layer to ~87% Compose. Location accuracy, crash-free sessions, architecture a team can move fast in. Beyond mobile, I lead engineering at Neev Technologies and run a multi-CLI agent harness.",
   // One-pager summary. Same claims, a third of the lines — on a single page
   // every line the summary takes is a line the experience section loses, and
   // the experience section is what gets him called.
@@ -39,7 +39,7 @@ export const profile = {
     "Senior Android Engineer, 5+ years in Kotlin. I owned a 964k LOC financial SaaS app as both its technical owner and its Product Owner, from sprint planning through release. I inherited it as Java and took the UI layer to Jetpack Compose and Material 3, on Clean Architecture with MVVM and MVI, immutable UiState over Coroutines and Flow, Hilt, Room and Retrofit. The hardest parts were underneath the UI, in the location pipeline and in performance at scale.",
   // Formal summary shown on the résumé view (ATS-friendly, keyword-dense)
   summary:
-    "Senior Android Engineer, 5+ years in Kotlin. I owned the Android platform behind a 964k LOC financial SaaS app as both its technical owner and its Product Owner, from sprint planning and requirements through release and the crash dashboard the next morning. I inherited it as Java with no Kotlin in it and rebuilt it on Clean Architecture with MVVM and MVI, immutable UiState over Coroutines and Flow, Hilt, Room and Retrofit. The depth is in the hard systems and in performance at scale: staged dead reckoning with Kalman smoothing on the GPS pipeline, Android Keystore encryption and SSL pinning that carried the app through VAPT, and a crash reduction that came off the concurrency model rather than defensive catches. Before that, three years owning Android on a white label mobility super app. Beyond mobile, I am Founding Engineer and Tech Lead at Neev Consulting, and I built a private agent harness (320 merged PRs in about four months, three AI coding CLIs). The systems feed each other: the harness runs Neev's agent layer.",
+    "Senior Android Engineer, 5+ years in Kotlin. I owned the Android platform behind a 964k LOC financial SaaS app as both its technical owner and its Product Owner, from sprint planning and requirements through release and the crash dashboard the next morning. I inherited it as Java with no Kotlin in it and rebuilt it on Clean Architecture with MVVM and MVI, immutable UiState over Coroutines and Flow, Hilt, Room and Retrofit. The depth is in the hard systems and in performance at scale: staged dead reckoning with Kalman smoothing on the GPS pipeline, Android Keystore encryption and SSL pinning that carried the app through VAPT, and a crash reduction that came off the concurrency model rather than defensive catches. Before that, three years owning Android on a white label mobility super app. I build Kotlin Multiplatform in the open through three products, Doori, PaymentsLab-KMP and Gaddi, across Android, iOS, watchOS, Wear OS and Desktop. Beyond mobile, I am Founding Engineer and Tech Lead at Neev Technologies, where I wrote the AI assistant layer of an ERPNext and Frappe platform, and I built a private agent harness (484 merged PRs in about five months, three AI coding CLIs). The systems feed each other: the KMP toolkit came out of production Android work, and the harness runs the agent layer at Neev.",
 };
 
 export const education = {

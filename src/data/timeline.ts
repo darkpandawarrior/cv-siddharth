@@ -25,9 +25,9 @@ export interface Timeline {
 }
 
 export const timeline: Timeline = {
-  "generatedAt": "2026-11-20T15:50:32.368Z",
+  "generatedAt": "2026-12-09T08:53:28.623Z",
   "from": "2019-01",
-  "to": "2026-11",
+  "to": "2026-12",
   "months": [
     "2019-01",
     "2019-02",
@@ -123,7 +123,8 @@ export const timeline: Timeline = {
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "lanes": [
     {
@@ -227,21 +228,22 @@ export const timeline: Timeline = {
         "2026-08": 20,
         "2026-09": 20,
         "2026-10": 20,
-        "2026-11": 3
+        "2026-11": 3,
+        "2026-12": 3
       },
-      "total": 927,
+      "total": 930,
       "milestones": [
         {
           "ym": "2026-04",
           "lane": "work",
           "kind": "role",
-          "label": "Neev Consulting: Founding Engineer, Tech Lead"
+          "label": "Neev Technologies: Founding Engineer, Tech Lead"
         },
         {
           "ym": "2026-05",
           "lane": "work",
           "kind": "delivered",
-          "label": "Tech lead of ERP systems for project based firms, built on one ERPNext and Frappe platform forked per client. Wrote 488 of the 647 merged PRs across six repositories, under Jira an"
+          "label": "Tech lead of ERP systems for project based firms, built on one ERPNext and Frappe platform forked per client. The first client went live on 2 December 2026. Wrote 502 of the 857 me"
         },
         {
           "ym": "2026-08",
@@ -250,7 +252,7 @@ export const timeline: Timeline = {
           "label": "Designed the delivery platform and its client forks: a 60 doctype vertical for an environmental engineering contractor (RFQs, bills of quantities, award, milestones, retention), a "
         },
         {
-          "ym": "2026-10",
+          "ym": "2026-11",
           "lane": "work",
           "kind": "delivered",
           "label": "Built the guard rails for coding agents on client code: a gate that keeps client amounts, names and contacts out of the repo, core edit guards, a plan gate and a release register. "
@@ -528,11 +530,12 @@ export const timeline: Timeline = {
         "2026-06": 296,
         "2026-07": 272,
         "2026-08": 205,
-        "2026-09": 240,
-        "2026-10": 4,
-        "2026-11": 94
+        "2026-09": 44,
+        "2026-10": 223,
+        "2026-11": 125,
+        "2026-12": 18
       },
-      "total": 19300,
+      "total": 19372,
       "peak": {
         "ym": "2020-12",
         "v": 619
@@ -639,7 +642,8 @@ export const timeline: Timeline = {
         "2026-08": 2,
         "2026-09": 0,
         "2026-10": 0,
-        "2026-11": 1
+        "2026-11": 1,
+        "2026-12": 0
       },
       "total": 25,
       "milestones": [
@@ -765,12 +769,13 @@ export const timeline: Timeline = {
         "2026-05": 49,
         "2026-06": 1415,
         "2026-07": 3223,
-        "2026-08": 1768,
-        "2026-09": 3004,
+        "2026-08": 1766,
+        "2026-09": 3006,
         "2026-10": 1563,
-        "2026-11": 917
+        "2026-11": 1595,
+        "2026-12": 236
       },
-      "total": 12418,
+      "total": 13332,
       "milestones": [
         {
           "ym": "2026-08",

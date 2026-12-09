@@ -312,6 +312,10 @@ place.
   site or an agent constructs.
 - The `stars-hyg41-m5.bin` binary format: GLOBE's star catalogue.
 
+## License
+
+Split, like [the-loopdown](https://github.com/darkpandawarrior/the-loopdown). The code is MIT. The personal content is all rights reserved: the CV and resume text, photos, project write-ups and personal branding. See [LICENSE](LICENSE) for the exact scope. Third-party data below keeps its own licence.
+
 ## Data licences
 
 - `src/data/osm/mutha.json` and `heavy/world/terrain/*`: [Open Database

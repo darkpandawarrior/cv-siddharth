@@ -66,7 +66,7 @@ export interface Contribution {
  * Refreshed by scripts/gen-oss-stats.mjs alongside upstreamStats and
  * mifosMergedPRs.
  */
-export const upstreamMergedPRs = 30;
+export const upstreamMergedPRs = 34;
 
 export const openSource: Contribution[] = [
   { repo: "career-ops-hq/career-ops", title: "fix(deps): make js-yaml imports work on both 4.x and 5.x", url: "https://github.com/career-ops-hq/career-ops/pull/2656", status: "merged", date: "2026-08-12", org: "career-ops-hq" },
