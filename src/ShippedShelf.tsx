@@ -1,3 +1,4 @@
+import { Disclose } from "./Disclose.tsx";
 import { Link } from "@tanstack/react-router";
 import { Star, Download, ExternalLink, ArrowRight } from "lucide-react";
 import { storeApps, fleet, delisted, fleetStats } from "./data/store.ts";
@@ -112,10 +113,11 @@ export function ShippedShelf() {
         </ul>
 
         {/* ── The fleet, as a crowd rather than a table ──────────────────── */}
-        <div className="mt-14 border-t border-line pt-10">
-          <h3 className="font-display text-xl font-bold tracking-tight">
-            …and {reached - storeApps.length} more, under other people&rsquo;s names
-          </h3>
+        <Disclose
+          label={`…and ${reached - storeApps.length} more, under other people’s names`}
+          hint="the white-label fleet and how the list was rebuilt"
+        >
+        <div className="pt-4">
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400">
             The Jugnoo rider and driver apps were a white-label platform: every client got its own
             build of the same codebase, its own branding, and its own listing on Play under its own
@@ -174,6 +176,7 @@ export function ShippedShelf() {
             </Link>
           </div>
         </div>
+        </Disclose>
       </div>
     </section>
   );

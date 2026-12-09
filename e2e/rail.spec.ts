@@ -169,10 +169,13 @@ test.describe("anomaly rail — section wayfinding (home only)", () => {
       .poll(() => sections.locator('button[aria-current="true"]').count())
       .toBe(1);
 
-    await page.locator("#skills").scrollIntoViewIfNeeded();
+    // Skills is now near the end of a shorter page: the document cannot always scroll far enough
+    // to put its top in the observer band (15% to 30% from the top), so the section after it
+    // (EB Profiles) can hold the marker at the bottom. Either is the marker moving correctly.
+    await page.evaluate(() => document.getElementById("skills")?.scrollIntoView({ block: "start" }));
     await expect
       .poll(() => sections.locator('button[aria-current="true"]').getAttribute("aria-label"))
-      .toBe("Skills");
+      .toMatch(/^(Skills|EB Profiles)$/);
   });
 
   test("the section nav does not render off the home route", async ({ page }) => {
