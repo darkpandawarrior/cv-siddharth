@@ -1,3 +1,4 @@
+import { Disclose } from "./Disclose.tsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Hydrate } from "@tanstack/react-start";
 import { visible } from "@tanstack/react-start/hydration";
@@ -642,6 +643,11 @@ function HowExpander({ items }: { items: string[] }) {
  * their footer "Builds" entries and their ⌘K rows.
  */
 const REPO_ONLY = new Set(["portfolio", "kmp-family", "the-loopdown"]);
+/** Cards with media on the home page; every other project is an index row. */
+const FEATURED_PROJECTS = 2;
+/** Case-study cards on the home page; the rest are index rows. */
+const FEATURED_CASES = 2;
+const homeProjects = projects.filter((p) => !REPO_ONLY.has(p.slug));
 
 // Case study → its Lab Bench experiment.
 const LAB_OF: Record<string, LabKey> = {
@@ -671,7 +677,7 @@ function CaseStudies() {
       </Reveal>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        {rest.map((cs, i) => (
+        {rest.slice(0, FEATURED_CASES).map((cs, i) => (
           <Reveal key={cs.slug} className="h-full" delay={(i % 2) * 120}>
             <TiltCard>
               <article id={cs.slug} className="panel card-elevated group flex h-full scroll-mt-24 flex-col p-6 transition hover:border-accent/50">
@@ -728,6 +734,18 @@ function CaseStudies() {
           </Reveal>
         ))}
       </div>
+      <div className="design-notes mt-8" role="group" aria-label="More case studies">
+        {rest.slice(FEATURED_CASES).map((cs) => (
+          <details key={cs.slug} id={cs.slug} name="more-cases" className="design-note scroll-mt-24">
+            <summary>
+              <span className="design-note-index">{cs.metric}</span>
+              <span className="design-note-title">{cs.title}</span>
+            </summary>
+            <p className="design-note-body">{cs.problem}</p>
+            <p className="design-note-body font-medium">{cs.outcome}</p>
+          </details>
+        ))}
+      </div>
     </section>
   );
 }
@@ -748,7 +766,7 @@ function Projects() {
           </p>
         </Reveal>
         <div className="grid gap-6 sm:grid-cols-2">
-          {projects.filter((p) => !REPO_ONLY.has(p.slug)).map((p, i) => {
+          {homeProjects.slice(0, FEATURED_PROJECTS).map((p, i) => {
             const externalHref = p.links[0]?.url;
             const go = () => {
               if (p.detail) { navigate({ to: "/project/$slug", params: { slug: p.slug } }); return; }
@@ -904,6 +922,30 @@ function Projects() {
             );
           })}
         </div>
+        {/* Featured plus index: the first cards carry media and the pitch, the rest
+            are one hairline row each. Eight full cards was 2,400px; the index
+            keeps every project one tap away at a fraction of that. */}
+        <ul className="project-index mt-8" aria-label="More projects">
+          {homeProjects.slice(FEATURED_PROJECTS).map((p) => {
+            const href = p.links[0]?.url;
+            const inner = (
+              <>
+                <span className="project-index-name">{p.name}</span>
+                <span className="project-index-tag">{p.tagline}</span>
+                <span className="project-index-status">[&nbsp;{p.status}&nbsp;]</span>
+              </>
+            );
+            return (
+              <li key={p.slug}>
+                {p.detail ? (
+                  <Link to="/project/$slug" params={{ slug: p.slug }} className="project-index-row">{inner}</Link>
+                ) : (
+                  <a href={href} target="_blank" rel="noreferrer" className="project-index-row">{inner}</a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
         {/* A "Recently shipped" changelog used to close this section: nine
             entries, every one of them a restatement of a card 2,551px above it,
             under a heading that collided by name with the real #shipped shelf.
@@ -967,9 +1009,9 @@ function ExperienceSection() {
           <p className="section-eyebrow mb-2">// background</p>
           <h2 className="font-display mb-10 text-h2 font-bold tracking-tight">Experience</h2>
         </Reveal>
-        <div ref={trackRef} className="relative space-y-10 pl-8 sm:pl-10">
+        <div ref={trackRef} className="relative space-y-6 pl-8 sm:pl-10">
           <TimelineSpine trackRef={trackRef} />
-          {experience.map((job) => (
+          {experience.map((job, jobIndex) => (
             <Reveal key={job.company}>
               <div className="relative">
                 <span className="timeline-dot absolute -left-8 top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-ink sm:-left-10" />
@@ -983,7 +1025,7 @@ function ExperienceSection() {
                   <ul className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-300">
                     <Expandable
                       items={job.points}
-                      visibleCount={4}
+                      visibleCount={jobIndex === 0 ? 3 : 1}
                       renderItem={(p) => (
                         <li key={p.text} className="flex gap-2">
                           <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70" />
@@ -1099,8 +1141,9 @@ function Skills() {
         </div>
       )}
 
+      <Disclose label="Every skill, as a list" hint={`${chips.length} items`}>
       <Reveal delay={100}>
-        <div className="mt-6 flex flex-wrap gap-2.5">
+        <div className="mt-2 flex flex-wrap gap-2.5">
           {chips.map(({ item, group }) => {
             const dimmed = active !== null && active !== group;
             const highlighted = active === group;
@@ -1120,6 +1163,7 @@ function Skills() {
           })}
         </div>
       </Reveal>
+      </Disclose>
     </section>
   );
 }
