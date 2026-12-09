@@ -41,7 +41,7 @@ export const perimeter = [
   },
   {
     "file": "lanes.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 45,
     "generator": "npm run gen:lanes"
   },
@@ -65,7 +65,7 @@ export const perimeter = [
   },
   {
     "file": "repoStats.ts",
-    "generatedAt": "2026-11-17",
+    "generatedAt": "2026-11-22",
     "slaDays": 30,
     "generator": "npm run gen:repo-stats"
   },
@@ -83,7 +83,7 @@ export const perimeter = [
   },
   {
     "file": "timeline.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 45,
     "generator": "npm run gen:timeline"
   },
@@ -226,20 +226,6 @@ export const leverage = [
 export type Drift = { repo: string; upstream: string; pin: string; behind: number | null; pinnedAt: string | null };
 export const drift: Drift[] = [
   {
-    "repo": "Doori",
-    "upstream": "kmp-build-logic",
-    "pin": "1ccb6bc",
-    "behind": 0,
-    "pinnedAt": "2026-11-06"
-  },
-  {
-    "repo": "Doori",
-    "upstream": "kmp-toolkit",
-    "pin": "d4d0222",
-    "behind": 0,
-    "pinnedAt": "2026-11-06"
-  },
-  {
     "repo": "Gaddi",
     "upstream": "kmp-build-logic",
     "pin": "1ccb6bc",
@@ -257,30 +243,44 @@ export const drift: Drift[] = [
     "repo": "PaymentsLab-KMP",
     "upstream": "kmp-build-logic",
     "pin": "b8a97a1",
-    "behind": null,
-    "pinnedAt": null
+    "behind": 2,
+    "pinnedAt": "2026-11-06"
   },
   {
     "repo": "PaymentsLab-KMP",
     "upstream": "kmp-toolkit",
     "pin": "5ae7844",
-    "behind": null,
-    "pinnedAt": null
+    "behind": 1,
+    "pinnedAt": "2026-11-06"
   },
   {
     "repo": "kmp-app-template",
     "upstream": "kmp-build-logic",
     "pin": "b8a97a1",
-    "behind": null,
-    "pinnedAt": null
+    "behind": 2,
+    "pinnedAt": "2026-11-06"
   },
   {
     "repo": "kmp-app-template",
     "upstream": "kmp-toolkit",
     "pin": "5ae7844",
-    "behind": null,
-    "pinnedAt": null
+    "behind": 1,
+    "pinnedAt": "2026-11-06"
+  },
+  {
+    "repo": "Candidai",
+    "upstream": "kmp-build-logic",
+    "pin": "1ccb6bc",
+    "behind": 0,
+    "pinnedAt": "2026-11-06"
+  },
+  {
+    "repo": "Candidai",
+    "upstream": "kmp-toolkit",
+    "pin": "d4d0222",
+    "behind": 0,
+    "pinnedAt": "2026-11-06"
   }
 ];
 
-export const opsGeneratedAt = "2026-11-20";
+export const opsGeneratedAt = "2026-12-09";
