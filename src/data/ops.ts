@@ -17,7 +17,7 @@ export const perimeter = [
   },
   {
     "file": "chess.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 21,
     "generator": "npm run gen:chess"
   },
@@ -228,28 +228,28 @@ export const drift: Drift[] = [
   {
     "repo": "Doori",
     "upstream": "kmp-build-logic",
-    "pin": "1ccb6bc",
+    "pin": "5231437",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "Doori",
     "upstream": "kmp-toolkit",
-    "pin": "d4d0222",
+    "pin": "23507a9",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "Gaddi",
     "upstream": "kmp-build-logic",
-    "pin": "1ccb6bc",
+    "pin": "5231437",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "Gaddi",
     "upstream": "kmp-toolkit",
-    "pin": "d4d0222",
+    "pin": "23507a9",
     "behind": null,
     "pinnedAt": null
   },
@@ -271,15 +271,15 @@ export const drift: Drift[] = [
     "repo": "kmp-app-template",
     "upstream": "kmp-build-logic",
     "pin": "5231437",
-    "behind": 0,
-    "pinnedAt": "2026-12-09"
+    "behind": null,
+    "pinnedAt": null
   },
   {
     "repo": "kmp-app-template",
     "upstream": "kmp-toolkit",
     "pin": "23507a9",
-    "behind": 0,
-    "pinnedAt": "2026-12-09"
+    "behind": null,
+    "pinnedAt": null
   }
 ];
 

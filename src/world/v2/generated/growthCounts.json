@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T14:29:23.843Z",
+  "generatedAt": "2026-12-09T21:52:25.166Z",
   "counts": {
     "year-strata": 8,
     "weir": 4,
@@ -491,9 +491,9 @@
       "peakAt": "2026-12-09T08:53:28.623Z"
     },
     "river-width:2026-12": {
-      "current": 21.79019555878287,
-      "peak": 21.79019555878287,
-      "peakAt": "2026-12-09T14:29:23.843Z"
+      "current": 22.053881552258687,
+      "peak": 22.053881552258687,
+      "peakAt": "2026-12-09T21:52:25.166Z"
     },
     "district-bench:foundation": {
       "current": 46,

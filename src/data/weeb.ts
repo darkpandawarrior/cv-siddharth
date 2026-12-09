@@ -543,6 +543,15 @@ export const weeb = {
       "romaji": "Akudama Drive"
     },
     {
+      "anilistId": 21686,
+      "rows": [
+        "Kiss him not me",
+        "Watamote"
+      ],
+      "english": "Kiss Him, Not Me",
+      "romaji": "Watashi ga Motete Dousunda"
+    },
+    {
       "anilistId": 99629,
       "rows": [
         "Angels of Death",
