@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T13:09:09.342Z",
+  "generatedAt": "2026-12-09T14:29:23.843Z",
   "counts": {
     "year-strata": 8,
     "weir": 4,
@@ -471,12 +471,12 @@
       "peakAt": "2026-11-16T16:37:06.853Z"
     },
     "river-width:2026-08": {
-      "current": 29.103925029913427,
+      "current": 29.106194010828855,
       "peak": 29.106194010828855,
       "peakAt": "2026-11-16T16:37:06.853Z"
     },
     "river-width:2026-09": {
-      "current": 30.17031686771295,
+      "current": 30.16898235075397,
       "peak": 30.17031686771295,
       "peakAt": "2026-12-09T08:53:28.623Z"
     },
@@ -491,9 +491,9 @@
       "peakAt": "2026-12-09T08:53:28.623Z"
     },
     "river-width:2026-12": {
-      "current": 21.67066698669324,
-      "peak": 21.748319738943252,
-      "peakAt": "2026-12-09T08:53:28.623Z"
+      "current": 21.79019555878287,
+      "peak": 21.79019555878287,
+      "peakAt": "2026-12-09T14:29:23.843Z"
     },
     "district-bench:foundation": {
       "current": 46,
@@ -631,9 +631,9 @@
       "peakAt": "2026-09-25"
     },
     "reach-installs:reach-installs": {
-      "current": 3017075,
-      "peak": 3017075,
-      "peakAt": "2026-11-16T16:37:06.853Z"
+      "current": 3021115,
+      "peak": 3021115,
+      "peakAt": "2026-12-09T14:29:23.843Z"
     },
     "reach-upstream:reach-upstream": {
       "current": 34,

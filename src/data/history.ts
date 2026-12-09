@@ -134,21 +134,23 @@ export const historyMonths: HistoryMonth[] = [
   },
   {
     "ym": "2026-12",
-    "commits": 10,
-    "insertions": 186,
-    "deletions": 147,
-    "filesChanged": 42,
+    "commits": 13,
+    "insertions": 1136,
+    "deletions": 1250,
+    "filesChanged": 67,
     "subjects": [
-      "feat(resume): refresh to Neev Technologies, re-measured counts, split license (#319)"
+      "feat(resume): refresh to Neev Technologies, re-measured counts, split license (#319)",
+      "feat(design): radius and motion tokens, measured hero for projects without a screen (#320)",
+      "feat(design): indexed design notes, tech rows, disclosure on long home blocks (#322)"
     ],
     "cumulative": {
-      "commits": 1356,
-      "insertions": 321220,
-      "deletions": 68315
+      "commits": 1359,
+      "insertions": 322170,
+      "deletions": 69418
     }
   }
 ] as const;
 export const historyGeneratedAt = "2026-12-09";
 export const historyFrom = "2026-06";
 export const historyTo = "2026-12";
-export const totalCommits = 1356;
+export const totalCommits = 1359;

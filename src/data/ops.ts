@@ -59,7 +59,7 @@ export const perimeter = [
   },
   {
     "file": "providers.ts",
-    "generatedAt": "2026-09-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 45,
     "generator": "npm run gen:providers"
   },
@@ -89,13 +89,13 @@ export const perimeter = [
   },
   {
     "file": "weeb.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 21,
     "generator": "npm run gen:weeb"
   },
   {
     "file": "weebTitles.ts",
-    "generatedAt": "2026-11-20",
+    "generatedAt": "2026-12-09",
     "slaDays": 45,
     "generator": "npm run gen:weeb"
   },
@@ -229,71 +229,57 @@ export const drift: Drift[] = [
     "repo": "Doori",
     "upstream": "kmp-build-logic",
     "pin": "1ccb6bc",
-    "behind": 0,
-    "pinnedAt": "2026-11-06"
+    "behind": null,
+    "pinnedAt": null
   },
   {
     "repo": "Doori",
     "upstream": "kmp-toolkit",
     "pin": "d4d0222",
-    "behind": 0,
-    "pinnedAt": "2026-11-06"
+    "behind": null,
+    "pinnedAt": null
   },
   {
     "repo": "Gaddi",
     "upstream": "kmp-build-logic",
     "pin": "1ccb6bc",
-    "behind": 0,
-    "pinnedAt": "2026-11-06"
+    "behind": null,
+    "pinnedAt": null
   },
   {
     "repo": "Gaddi",
     "upstream": "kmp-toolkit",
     "pin": "d4d0222",
-    "behind": 0,
-    "pinnedAt": "2026-11-06"
+    "behind": null,
+    "pinnedAt": null
   },
   {
     "repo": "PaymentsLab-KMP",
-    "upstream": "kmp-build-logic",
-    "pin": "b8a97a1",
-    "behind": 2,
-    "pinnedAt": "2026-11-06"
-  },
-  {
-    "repo": "PaymentsLab-KMP",
-    "upstream": "kmp-toolkit",
-    "pin": "5ae7844",
-    "behind": 1,
-    "pinnedAt": "2026-11-06"
-  },
-  {
-    "repo": "kmp-app-template",
-    "upstream": "kmp-build-logic",
-    "pin": "b8a97a1",
-    "behind": 2,
-    "pinnedAt": "2026-11-06"
-  },
-  {
-    "repo": "kmp-app-template",
-    "upstream": "kmp-toolkit",
-    "pin": "5ae7844",
-    "behind": 1,
-    "pinnedAt": "2026-11-06"
-  },
-  {
-    "repo": "Candidai",
     "upstream": "kmp-build-logic",
     "pin": "1ccb6bc",
-    "behind": 0,
-    "pinnedAt": "2026-11-06"
+    "behind": null,
+    "pinnedAt": null
   },
   {
-    "repo": "Candidai",
+    "repo": "PaymentsLab-KMP",
     "upstream": "kmp-toolkit",
     "pin": "d4d0222",
+    "behind": null,
+    "pinnedAt": null
+  },
+  {
+    "repo": "kmp-app-template",
+    "upstream": "kmp-build-logic",
+    "pin": "5231437",
     "behind": 0,
-    "pinnedAt": "2026-11-06"
+    "pinnedAt": "2026-12-09"
+  },
+  {
+    "repo": "kmp-app-template",
+    "upstream": "kmp-toolkit",
+    "pin": "23507a9",
+    "behind": 0,
+    "pinnedAt": "2026-12-09"
   }
 ];
 

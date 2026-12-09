@@ -10,6 +10,6 @@
   "namedChunks": {
     "dist-esm": 1666666
   },
-  "largestChunkBytes": 1690000,
-  "totalDeploySizeBytes": 32600000
+  "largestChunkBytes": 1880000,
+  "totalDeploySizeBytes": 33900000
 }

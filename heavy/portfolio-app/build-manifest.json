@@ -1,7 +1,7 @@
 {
   "repo": "darkpandawarrior/cv-siddharth-kmp",
-  "commit": "89458f2",
+  "commit": "df2fd57",
   "builtAt": "2026-12-09",
-  "engine": "Compose Multiplatform 1.13.0-beta02 / Kotlin 2.5.0-Beta2",
+  "engine": "Compose Multiplatform 1.13.0 / Kotlin 2.5.0",
   "bytes": 17572124
 }
