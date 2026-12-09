@@ -297,7 +297,7 @@
 
 /* ForceGraph: 3D relationship view with a list that always agrees with it. */
 .force-graph { margin: 0; }
-.force-graph-stage { position: relative; height: 0; overflow: hidden; border-radius: var(--radius-2xl); background: var(--color-void); }
+.force-graph-stage { position: relative; isolation: isolate; height: 0; overflow: hidden; border-radius: var(--radius-2xl); background: var(--color-void); }
 .force-graph-stage.is-3d { height: 380px; border: var(--stroke-hair) solid var(--color-line); }
 @media (min-width: 768px) { .force-graph-stage.is-3d { height: 460px; } }
 .force-graph-legend { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .75rem 0 0; padding: 0; list-style: none; font: .6875rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
