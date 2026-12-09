@@ -11,10 +11,10 @@ import { projects } from "../src/data/profile.ts";
 
 const projectSlugs = new Set(projects.map((p) => p.slug));
 
-test("the constellation carries 9 project nodes, including sinc-p and kmp-family", () => {
+test("the constellation carries 14 project nodes, including sinc-p and kmp-family", () => {
   const projectNodes = NODES.filter((n) => projectSlugs.has(n.id));
   expect(projectNodes.map((n) => n.id).sort()).toEqual([...projectSlugs].sort());
-  expect(projectNodes).toHaveLength(9);
+  expect(projectNodes).toHaveLength(14);
   expect(projectNodes.some((n) => n.id === "sinc-p")).toBe(true);
   expect(projectNodes.some((n) => n.id === "kmp-family")).toBe(true);
 });

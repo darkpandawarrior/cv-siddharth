@@ -56,9 +56,34 @@ export const systemGraph: SystemGraph = {
       "label": "The KMP toolkit family"
     },
     {
+      "id": "outbox-demo",
+      "kind": "repo",
+      "label": "Outbox demo"
+    },
+    {
       "id": "the-loopdown",
       "kind": "repo",
       "label": "The Loopdown"
+    },
+    {
+      "id": "agent-harness",
+      "kind": "repo",
+      "label": "The agent harness"
+    },
+    {
+      "id": "github-repo-finder",
+      "kind": "repo",
+      "label": "GithubRepoFinder"
+    },
+    {
+      "id": "unreal-builder",
+      "kind": "repo",
+      "label": "unreal-builder"
+    },
+    {
+      "id": "harness-eval",
+      "kind": "repo",
+      "label": "harness-eval"
     },
     {
       "id": "kmp-build-logic",
@@ -79,11 +104,6 @@ export const systemGraph: SystemGraph = {
       "id": "career-ops",
       "kind": "repo",
       "label": "career-ops"
-    },
-    {
-      "id": "agent-harness",
-      "kind": "repo",
-      "label": "agent-harness"
     },
     {
       "id": "darkpandawarrior",
@@ -499,7 +519,35 @@ export const systemGraph: SystemGraph = {
     },
     {
       "from": "agent-harness",
+      "to": "outbox-demo",
+      "kind": "operates",
+      "evidence": "declared",
+      "detail": "operated by the private agent harness"
+    },
+    {
+      "from": "agent-harness",
       "to": "the-loopdown",
+      "kind": "operates",
+      "evidence": "declared",
+      "detail": "operated by the private agent harness"
+    },
+    {
+      "from": "agent-harness",
+      "to": "github-repo-finder",
+      "kind": "operates",
+      "evidence": "declared",
+      "detail": "operated by the private agent harness"
+    },
+    {
+      "from": "agent-harness",
+      "to": "unreal-builder",
+      "kind": "operates",
+      "evidence": "declared",
+      "detail": "operated by the private agent harness"
+    },
+    {
+      "from": "agent-harness",
+      "to": "harness-eval",
       "kind": "operates",
       "evidence": "declared",
       "detail": "operated by the private agent harness"
@@ -598,6 +646,20 @@ export const systemGraph: SystemGraph = {
       "detail": "paymentslab-kmp/settings.gradle.kts"
     },
     {
+      "from": "candidai",
+      "to": "kmp-build-logic",
+      "kind": "includeBuild",
+      "evidence": "measured",
+      "detail": "candidai/settings.gradle.kts"
+    },
+    {
+      "from": "candidai",
+      "to": "kmp-toolkit",
+      "kind": "includeBuild",
+      "evidence": "measured",
+      "detail": "candidai/settings.gradle.kts"
+    },
+    {
       "from": "kmp-toolkit",
       "to": "kmp-build-logic",
       "kind": "includeBuild",
@@ -631,27 +693,13 @@ export const systemGraph: SystemGraph = {
       "kind": "includeBuild",
       "evidence": "measured",
       "detail": "portfolio/settings.gradle.kts"
-    },
-    {
-      "from": "candidai",
-      "to": "kmp-build-logic",
-      "kind": "includeBuild",
-      "evidence": "measured",
-      "detail": "candidai/settings.gradle.kts"
-    },
-    {
-      "from": "candidai",
-      "to": "kmp-toolkit",
-      "kind": "includeBuild",
-      "evidence": "measured",
-      "detail": "candidai/settings.gradle.kts"
     }
   ]
 };
 
 // The sibling-scanned half of `includeBuild`. Each consumer with missing
 // settings keeps its last committed edges; readable settings replace them.
-export const includeBuildPairs = [["doori","kmp-build-logic"],["doori","kmp-toolkit"],["gaddi","kmp-build-logic"],["gaddi","kmp-toolkit"],["paymentslab-kmp","kmp-build-logic"],["paymentslab-kmp","kmp-toolkit"],["kmp-toolkit","kmp-build-logic"],["kmp-app-template","kmp-build-logic"],["kmp-app-template","kmp-toolkit"],["portfolio","kmp-build-logic"],["portfolio","kmp-toolkit"],["candidai","kmp-build-logic"],["candidai","kmp-toolkit"]] as const;
+export const includeBuildPairs = [["doori","kmp-build-logic"],["doori","kmp-toolkit"],["gaddi","kmp-build-logic"],["gaddi","kmp-toolkit"],["paymentslab-kmp","kmp-build-logic"],["paymentslab-kmp","kmp-toolkit"],["candidai","kmp-build-logic"],["candidai","kmp-toolkit"],["kmp-toolkit","kmp-build-logic"],["kmp-app-template","kmp-build-logic"],["kmp-app-template","kmp-toolkit"],["portfolio","kmp-build-logic"],["portfolio","kmp-toolkit"]] as const;
 
 // The sibling-scanned half of `feeds-data` (E3). Missing profile scripts
 // keep the last committed file list.

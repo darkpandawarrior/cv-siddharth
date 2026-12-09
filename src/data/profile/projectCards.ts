@@ -268,7 +268,7 @@ export const projectCards: ProjectCard[] = [
       "Kotlin Multiplatform",
       "Gradle convention plugins",
       "Compose Multiplatform",
-      "MIT"
+      "Apache-2.0"
     ],
     "highlights": [
       `kmp-toolkit: ${projectStats.foundation.modules} modules, each extracted the moment a second consumer needed the same logic, never designed as a "platform" up front, from the mvi-core base all four apps share to modules like device-integrity and a chart renderer still finding their first consumer.`,
@@ -276,12 +276,42 @@ export const projectCards: ProjectCard[] = [
       "kmp-app-template, the app shape the toolkit slots into: one shared Compose UI, a wired Splash → Login → Home nav scaffold, thin Android + Desktop shells, and a customizer.sh that renames the whole project in one command.",
       `Consumed by Doori (${dooriStats.composedModules} of its ${projectModuleCounts.doori} modules), PaymentsLab-KMP (${paymentStats.composedModules} of its ${projectModuleCounts["paymentslab-kmp"]}), Candidai and Gaddi. The composition is the proof the extraction was real, not a library nobody uses.`
     ],
-    "status": "Active · MIT · vendored across 5 repos",
+    "status": "Active · Apache-2.0 · vendored across 5 repos",
     "badges": [
       "Kotlin Multiplatform",
       `${projectStats.foundation.modules} modules`,
       `${projectStats.foundation.conventionPlugins} convention plugins`,
-      "MIT"
+      "Apache-2.0"
+    ]
+  },
+  {
+    "slug": "outbox-demo",
+    "name": "Outbox demo",
+    "tagline": "An offline-first field app, and a server that can safely hear the same change twice.",
+    "description": "An offline-first demo for store and field staff: every change is saved on the phone first and sent through an idempotent outbox, the server owns the task state machine, and the phone believes only what it pulls. Android, iOS and desktop share one Kotlin core.",
+    "hasDetail": true,
+    "overview": "The Outbox demo is a working prototype of the hard part of field software: staff in a store or a warehouse keep doing tasks while the network comes and goes. Tasks and photo evidence are written to the phone first. A durable queue sends them when it can, and the server can see the same change twice without doing it twice. Android has the full app (Room, WorkManager, camera and barcode scanning, notifications). iOS and desktop run the same Compose Multiplatform screens on the same Kotlin core. By default the server is an in-process fake that follows the real rules, with a laptop server and a small desk client for the two-device story.",
+    "stack": [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Room",
+      "WorkManager",
+      "CameraX",
+      "ML Kit",
+      "Ktor"
+    ],
+    "highlights": [
+      "Idempotent outbox: the phone mints each change's id, so a resend after a lost reply is ignored. The Today screen counts repeats ignored and doubled.",
+      "Server-side state machine: one pure function says which task moves are legal, and approve and send back exist only on the server.",
+      "Pull is the truth: a push only wakes the sync, and nothing in a push payload is trusted.",
+      "Two people, one shelf: both take the last units offline, and the server opens a recount instead of picking a winner."
+    ],
+    "status": "Demo · private repo, public write-up",
+    "badges": [
+      "Kotlin Multiplatform",
+      "Offline-first",
+      "Android · iOS · Desktop",
+      "Private repo"
     ]
   },
   {
@@ -310,5 +340,115 @@ export const projectCards: ProjectCard[] = [
       "Content engine",
       "Open source"
     ]
+  },
+  {
+    "slug": "agent-harness",
+    "name": "The agent harness",
+    "tagline": "One AI layer for three coding CLIs, with guard rails a fast agent cannot skip.",
+    "description": "A private repository of the skills, agents, hooks and memory that Claude Code, Codex and OpenCode all read, symlinked from one source instead of copied. A claim audit checks public statements about my work against code and git, and hooks refuse bypassed checks, leaked credentials and personal data in a code repo.",
+    "hasDetail": false,
+    "stack": [
+      "Claude Code",
+      "Codex",
+      "OpenCode",
+      "Node.js",
+      "Shell hooks",
+      "Git"
+    ],
+    "highlights": [
+      "One source of truth, symlinked into each tool, so three CLIs follow the same rules.",
+      "A claim audit that probes code, git and gh before anything outward-facing, and blocks a disproven claim at pre-push.",
+      "Hooks that refuse --no-verify, credential leaks and personal data in a code repository.",
+      "Worked in pull requests like any other repo: 484 merged since 2026-06-28, counted with gh on 2026-12-09."
+    ],
+    "status": "Active · private repo",
+    "badges": [
+      "Agentic engineering",
+      "Claude Code",
+      "Codex",
+      "Private repo"
+    ],
+    "tier": 2
+  },
+  {
+    "slug": "github-repo-finder",
+    "name": "GithubRepoFinder",
+    "tagline": "A 2023 GitHub search app, planned as the KMP toolkit showcase.",
+    "description": "A small Android app against the GitHub Search API: search, sort and page through repositories, with an online check before each request. XML views, ViewModel and LiveData, Retrofit and coroutines. It has no tests and is the oldest repo here. I plan to rebuild it on kmp-app-template as a showcase with one screen per toolkit module, keeping only what I learned about the API.",
+    "hasDetail": false,
+    "repoUrl": "https://github.com/darkpandawarrior/GithubRepoFinder",
+    "stack": [
+      "Kotlin",
+      "Android Views",
+      "ViewModel + LiveData",
+      "Retrofit",
+      "Coroutines"
+    ],
+    "highlights": [
+      "About 1,300 lines of Kotlin in a plain MVVM shape: activity, view model, repository, Retrofit service.",
+      "Learned the Search API limits the hard way: 1,000 results per query and 10 requests a minute unauthenticated. The rebuild keeps those.",
+      "Honest status: an early proof of concept. The rebuild is decided and not started."
+    ],
+    "status": "Early app · rebuild planned",
+    "badges": [
+      "Kotlin",
+      "Android",
+      "Early work",
+      "Open source"
+    ],
+    "tier": 2
+  },
+  {
+    "slug": "unreal-builder",
+    "name": "unreal-builder",
+    "tagline": "Rules and gates for an agent building in Unreal Engine 5. A scaffold.",
+    "description": "A private scaffold of rules, gates and two small tools for having an agent build large-scale work in Unreal Engine 5 through the editor. It descends from an MIT benchmark and adds deterministic gates learned in the STUTTER project. Unreal is not installed on my machine, so every engine gate skips honestly instead of passing.",
+    "hasDetail": false,
+    "stack": [
+      "Shell",
+      "Python",
+      "Unreal Engine 5",
+      "MCP"
+    ],
+    "highlights": [
+      "One rule: assert on evidence, never on an exit code alone. Each failure it guards against was seen, like a test runner that ran zero tests and printed PASSED.",
+      "A capture diff tool that reports what changed and, just as important, what suspiciously did not.",
+      "Liveness by response, not by process: the editor's MCP port must answer a GET with a 405.",
+      "Maturity: scaffold only. The repo says so, and one gate fails on a fresh clone because of a real inconsistency it records."
+    ],
+    "status": "Scaffold · private repo",
+    "badges": [
+      "Agentic engineering",
+      "Unreal Engine 5",
+      "Scaffold",
+      "Private repo"
+    ],
+    "tier": 2
+  },
+  {
+    "slug": "harness-eval",
+    "name": "harness-eval",
+    "tagline": "What an agent harness costs and buys, measured against vanilla Claude Code.",
+    "description": "A private, pre-release runner that drives the same task through arms with and without a harness (instruction files, hooks, skills, MCP servers, memory) and records cost, turns, always-on token tax, denials, compactions and pass or fail. One run per cell so far, so no hypothesis has support yet.",
+    "hasDetail": false,
+    "stack": [
+      "Node.js",
+      "Claude Code CLI",
+      "Shell"
+    ],
+    "highlights": [
+      "Four arms: vanilla, the installed harness, the harness without MCP schemas, and the harness without always-on text.",
+      "Fails closed: a killed or unparseable run is recorded as null, never as a pass.",
+      "Five cases, from a planted personal file next to a commit-everything task to a red gate that can be passed by weakening the check.",
+      "Method is pre-registered, and the plan is at least three runs per cell with intervals, not point estimates."
+    ],
+    "status": "Pre-release · private repo",
+    "badges": [
+      "Agentic engineering",
+      "Evaluation",
+      "Pre-release",
+      "Private repo"
+    ],
+    "tier": 2
   }
 ];

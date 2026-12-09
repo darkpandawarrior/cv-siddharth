@@ -95,15 +95,28 @@ const headline = metrics
   .map((m) => `- ${m.value} ${m.label}${covered(m.detail, workHistoryText) >= 0.8 ? "" : `: ${m.detail}`}.`)
   .join("\n");
 
-const projectLines = projects
-  .map((p) => {
+const projectLineOf = (p) => {
     const link = p.links.find((l) => l.url.startsWith("http"))?.url;
+    // No case study of its own: the tagline and status are the honest whole of it, in every prompt.
+    if (!p.detail) return `- ${p.name}. ${p.tagline} (${p.status})${link ? ` (src: ${link})` : ""}`;
     const lede = restates(p.tagline, p.description) ? p.description : `${p.tagline} ${p.description}`;
     // A highlight that just restates the lede (module counts already in the
     // tagline, say) is dropped the same way the tagline/description pair is
     // above — same `restates` threshold, same reasoning.
     const highlights = p.highlights.filter((h) => !restates(h, lede));
     return `- ${p.name}. ${lede} ${highlights.join(" ")}${link ? ` (src: ${link})` : ""}`;
+};
+const projectLines = projects.map(projectLineOf).join("\n");
+
+// Chat only. The chat prompt pays for every character on every request (GROQ_TPM_HEADROOM, see
+// system-prompt.test.ts), so there a tier-2 project is the one linked line the one-pager already
+// gives it: tagline, its first highlight (where the headline count lives) and status. The JD and
+// llms prompts keep the full lede and highlights, because a fit check needs them.
+const projectLinesChat = projects
+  .map((p) => {
+    if (p.tier !== 2 || !p.detail) return projectLineOf(p);
+    const link = p.links.find((l) => l.url.startsWith("http"))?.url;
+    return `- ${p.name}. ${p.tagline} ${p.highlights[0] ?? ""} (${p.status})${link ? ` (src: ${link})` : ""}`;
   })
   .join("\n");
 
@@ -151,12 +164,12 @@ const alreadyStated = (detail) =>
 // weeks ago, worth less every day it sits in a fixed-cost system prompt. An
 // entry whose detail is `alreadyStated` (see above) has nothing left to say
 // that the Projects block above doesn't already say better, with more room —
-// dropping it costs nothing. Capped to the most recent 3 of what's left, not
+// dropping it costs nothing. Capped to the most recent 2 of what's left (3 until 2026-12-09, when five projects joined the prompt), not
 // because older ones are false, but because a system prompt paid for on every
 // request isn't the place for a running changelog.
 const growth = recentGrowth
   .filter((g) => !alreadyStated(g.detail))
-  .slice(-3)
+  .slice(-2)
   .map((g) => `- ${g.title} (${g.date}): ${g.detail}`)
   .join("\n");
 
@@ -288,7 +301,7 @@ ${workHistory}
 ${headline}
 
 # Projects & open source (built outside employer work)
-${projectLines}
+${projectLinesChat}
 - ${sharedFoundation.blurb} Shared libraries: ${sharedLibs}.
 - Together: proof of the Compose Multiplatform, multi-module architecture and AI-engineering depth he's deepening toward Lead/Principal level.
 

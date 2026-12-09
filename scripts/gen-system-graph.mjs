@@ -66,7 +66,8 @@ const INFRA_LABELS = { darkpandawarrior: "GitHub profile README" };
 
 const repoNodes = [
   ...projects.map((p) => ({ id: p.slug, kind: "repo", label: p.name ?? p.slug })),
-  ...INFRA_REPOS.map((id) => ({ id, kind: "repo", label: INFRA_LABELS[id] ?? id })),
+  // An infra repo that is also a registry project (agent-harness since 2026-12-09) is one node, labelled by the project.
+  ...INFRA_REPOS.filter((id) => !projects.some((p) => p.slug === id)).map((id) => ({ id, kind: "repo", label: INFRA_LABELS[id] ?? id })),
 ];
 const repoIds = new Set(repoNodes.map((n) => n.id));
 
@@ -305,6 +306,14 @@ const STORY_MANIFEST = [
   // foundation edge" choice for the same project.
   { id: "sinc-p", label: "SINC-P", sub: "campus platform", r: 12, color: GREEN, target: "#project/sinc-p" },
   { id: "kmp-family", label: "KMP toolkit family", sub: "shared build logic", r: 13, color: GREEN, target: "#project/kmp-family" },
+  // The 2026-12 additions (storyMap.test.ts pins every registry slug). outbox-demo hangs off the
+  // KMP family because its sync layer reuses kmp-toolkit's offline-outbox; the three agent projects
+  // hang off the harness; unreal-builder also inherits Stutter's verification gates.
+  { id: "outbox-demo", label: "Outbox demo", sub: "offline-first field app", r: 12, color: GREEN, target: "#project/outbox-demo" },
+  { id: "agent-harness", label: "Agent harness", sub: "one layer, three CLIs", r: 12, color: PURPLE, target: "#project/agent-harness" },
+  { id: "github-repo-finder", label: "GithubRepoFinder", sub: "early app", r: 10, color: GREEN, target: "#project/github-repo-finder" },
+  { id: "unreal-builder", label: "unreal-builder", sub: "scaffold", r: 10, color: PURPLE, target: "#project/unreal-builder" },
+  { id: "harness-eval", label: "harness-eval", sub: "pre-release", r: 10, color: PURPLE, target: "#project/harness-eval" },
   { id: "experience", label: "Experience", r: 11, color: CYAN, target: "#experience" },
   { id: "skills", label: "Skills", r: 11, color: CYAN, target: "#skills" },
   { id: "the-loopdown", label: "The Loopdown", sub: "field notes", r: 15, color: PURPLE, target: "#loopdown" },
@@ -326,6 +335,8 @@ const DECLARED_WIRES = [
   ["sid", "work"], ["sid", "doori"], ["sid", "gaddi"], ["sid", "paymentslab-kmp"],
   ["sid", "candidai"], ["sid", "stutter"], ["sid", "portfolio"],
   ["sid", "sinc-p"], ["sid", "kmp-family"],
+  ["sid", "outbox-demo"], ["sid", "agent-harness"], ["sid", "github-repo-finder"], ["sid", "unreal-builder"], ["sid", "harness-eval"],
+  ["kmp-family", "outbox-demo"], ["agent-harness", "harness-eval"], ["agent-harness", "unreal-builder"], ["stutter", "unreal-builder"],
   ["sid", "experience"], ["sid", "skills"], ["sid", "the-loopdown"], ["sid", "chat"],
   ["doori", "the-loopdown"], ["work", "the-loopdown"], ["books", "the-loopdown"],
   ["doori", "gaddi"], ["gaddi", "paymentslab-kmp"], ["paymentslab-kmp", "candidai"], ["candidai", "stutter"],

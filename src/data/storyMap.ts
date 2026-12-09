@@ -51,8 +51,8 @@ export const NODES: StoryNode[] = [
     "r": 14,
     "color": "#3ddc84",
     "target": "#project/doori",
-    "x": 0.5995,
-    "y": 0.2567
+    "x": 0.5766,
+    "y": 0.2498
   },
   {
     "id": "gaddi",
@@ -61,8 +61,8 @@ export const NODES: StoryNode[] = [
     "r": 12,
     "color": "#3ddc84",
     "target": "#project/gaddi",
-    "x": 0.6838,
-    "y": 0.3044
+    "x": 0.6465,
+    "y": 0.2782
   },
   {
     "id": "paymentslab-kmp",
@@ -71,8 +71,8 @@ export const NODES: StoryNode[] = [
     "r": 12,
     "color": "#3ddc84",
     "target": "#project/paymentslab-kmp",
-    "x": 0.7402,
-    "y": 0.3758
+    "x": 0.7033,
+    "y": 0.3228
   },
   {
     "id": "candidai",
@@ -81,8 +81,8 @@ export const NODES: StoryNode[] = [
     "r": 12,
     "color": "#3ddc84",
     "target": "#project/candidai",
-    "x": 0.76,
-    "y": 0.46
+    "x": 0.742,
+    "y": 0.3796
   },
   {
     "id": "stutter",
@@ -91,8 +91,8 @@ export const NODES: StoryNode[] = [
     "r": 12,
     "color": "#3ddc84",
     "target": "#project/stutter",
-    "x": 0.7402,
-    "y": 0.5442
+    "x": 0.7593,
+    "y": 0.4436
   },
   {
     "id": "portfolio",
@@ -101,8 +101,8 @@ export const NODES: StoryNode[] = [
     "r": 12,
     "color": "#3ddc84",
     "target": "#project/portfolio",
-    "x": 0.6838,
-    "y": 0.6156
+    "x": 0.7535,
+    "y": 0.509
   },
   {
     "id": "sinc-p",
@@ -111,8 +111,8 @@ export const NODES: StoryNode[] = [
     "r": 12,
     "color": "#3ddc84",
     "target": "#project/sinc-p",
-    "x": 0.5995,
-    "y": 0.6633
+    "x": 0.7252,
+    "y": 0.57
   },
   {
     "id": "kmp-family",
@@ -121,8 +121,58 @@ export const NODES: StoryNode[] = [
     "r": 13,
     "color": "#3ddc84",
     "target": "#project/kmp-family",
-    "x": 0.5,
-    "y": 0.68
+    "x": 0.6768,
+    "y": 0.6213
+  },
+  {
+    "id": "outbox-demo",
+    "label": "Outbox demo",
+    "sub": "offline-first field app",
+    "r": 12,
+    "color": "#3ddc84",
+    "target": "#project/outbox-demo",
+    "x": 0.6128,
+    "y": 0.6582
+  },
+  {
+    "id": "agent-harness",
+    "label": "Agent harness",
+    "sub": "one layer, three CLIs",
+    "r": 12,
+    "color": "#8f74ff",
+    "target": "#project/agent-harness",
+    "x": 0.5388,
+    "y": 0.6775
+  },
+  {
+    "id": "github-repo-finder",
+    "label": "GithubRepoFinder",
+    "sub": "early app",
+    "r": 10,
+    "color": "#3ddc84",
+    "target": "#project/github-repo-finder",
+    "x": 0.4612,
+    "y": 0.6775
+  },
+  {
+    "id": "unreal-builder",
+    "label": "unreal-builder",
+    "sub": "scaffold",
+    "r": 10,
+    "color": "#8f74ff",
+    "target": "#project/unreal-builder",
+    "x": 0.3872,
+    "y": 0.6582
+  },
+  {
+    "id": "harness-eval",
+    "label": "harness-eval",
+    "sub": "pre-release",
+    "r": 10,
+    "color": "#8f74ff",
+    "target": "#project/harness-eval",
+    "x": 0.3232,
+    "y": 0.6213
   },
   {
     "id": "experience",
@@ -130,8 +180,8 @@ export const NODES: StoryNode[] = [
     "r": 11,
     "color": "#5ee6ff",
     "target": "#experience",
-    "x": 0.4005,
-    "y": 0.6633
+    "x": 0.2748,
+    "y": 0.57
   },
   {
     "id": "skills",
@@ -139,8 +189,8 @@ export const NODES: StoryNode[] = [
     "r": 11,
     "color": "#5ee6ff",
     "target": "#skills",
-    "x": 0.3162,
-    "y": 0.6156
+    "x": 0.2465,
+    "y": 0.509
   },
   {
     "id": "the-loopdown",
@@ -149,8 +199,8 @@ export const NODES: StoryNode[] = [
     "r": 15,
     "color": "#8f74ff",
     "target": "#loopdown",
-    "x": 0.2598,
-    "y": 0.5442
+    "x": 0.2407,
+    "y": 0.4436
   },
   {
     "id": "books",
@@ -159,8 +209,8 @@ export const NODES: StoryNode[] = [
     "r": 13,
     "color": "#f0883e",
     "target": "https://booksbeforebros.wordpress.com/",
-    "x": 0.1225,
-    "y": 0.5725
+    "x": 0.1008,
+    "y": 0.4385
   },
   {
     "id": "chat",
@@ -169,8 +219,8 @@ export const NODES: StoryNode[] = [
     "r": 13,
     "color": "#5ee6ff",
     "target": "chat",
-    "x": 0.24,
-    "y": 0.46
+    "x": 0.258,
+    "y": 0.3796
   },
   {
     "id": "blueprint",
@@ -179,8 +229,8 @@ export const NODES: StoryNode[] = [
     "r": 12,
     "color": "#f0883e",
     "target": "#blueprint",
-    "x": 0.2598,
-    "y": 0.3758
+    "x": 0.2967,
+    "y": 0.3228
   },
   {
     "id": "oss",
@@ -189,8 +239,8 @@ export const NODES: StoryNode[] = [
     "r": 12,
     "color": "#5ee6ff",
     "target": "#source",
-    "x": 0.3162,
-    "y": 0.3044
+    "x": 0.3535,
+    "y": 0.2782
   },
   {
     "id": "ops",
@@ -198,12 +248,12 @@ export const NODES: StoryNode[] = [
     "r": 11,
     "color": "#5ee6ff",
     "target": "#ops",
-    "x": 0.4005,
-    "y": 0.2567
+    "x": 0.4234,
+    "y": 0.2498
   }
 ];
 
-export const EDGES: [string, string][] = [["sid","work"],["sid","doori"],["sid","gaddi"],["sid","paymentslab-kmp"],["sid","candidai"],["sid","stutter"],["sid","portfolio"],["sid","sinc-p"],["sid","kmp-family"],["sid","experience"],["sid","skills"],["sid","the-loopdown"],["sid","chat"],["doori","the-loopdown"],["work","the-loopdown"],["books","the-loopdown"],["doori","gaddi"],["gaddi","paymentslab-kmp"],["paymentslab-kmp","candidai"],["candidai","stutter"],["kmp-family","doori"],["kmp-family","gaddi"],["kmp-family","paymentslab-kmp"],["kmp-family","candidai"],["kmp-family","portfolio"],["chat","the-loopdown"],["chat","work"],["sid","blueprint"],["sid","oss"],["sid","ops"],["candidai","oss"],["gaddi","portfolio"],["doori","portfolio"],["paymentslab-kmp","portfolio"],["stutter","portfolio"]];
+export const EDGES: [string, string][] = [["sid","work"],["sid","doori"],["sid","gaddi"],["sid","paymentslab-kmp"],["sid","candidai"],["sid","stutter"],["sid","portfolio"],["sid","sinc-p"],["sid","kmp-family"],["sid","outbox-demo"],["sid","agent-harness"],["sid","github-repo-finder"],["sid","unreal-builder"],["sid","harness-eval"],["kmp-family","outbox-demo"],["agent-harness","harness-eval"],["agent-harness","unreal-builder"],["stutter","unreal-builder"],["sid","experience"],["sid","skills"],["sid","the-loopdown"],["sid","chat"],["doori","the-loopdown"],["work","the-loopdown"],["books","the-loopdown"],["doori","gaddi"],["gaddi","paymentslab-kmp"],["paymentslab-kmp","candidai"],["candidai","stutter"],["kmp-family","doori"],["kmp-family","gaddi"],["kmp-family","paymentslab-kmp"],["kmp-family","candidai"],["kmp-family","portfolio"],["chat","the-loopdown"],["chat","work"],["sid","blueprint"],["sid","oss"],["sid","ops"],["candidai","oss"],["gaddi","portfolio"],["doori","portfolio"],["paymentslab-kmp","portfolio"],["stutter","portfolio"]];
 
 /** "measured" edges are read straight from systemGraph.ts's own runs-here
  *  facts; "declared" edges are curated wiring — the same distinction
@@ -218,6 +268,15 @@ export const EDGE_KIND: Record<string, "measured" | "declared"> = {
   "sid->portfolio": "declared",
   "sid->sinc-p": "declared",
   "sid->kmp-family": "declared",
+  "sid->outbox-demo": "declared",
+  "sid->agent-harness": "declared",
+  "sid->github-repo-finder": "declared",
+  "sid->unreal-builder": "declared",
+  "sid->harness-eval": "declared",
+  "kmp-family->outbox-demo": "declared",
+  "agent-harness->harness-eval": "declared",
+  "agent-harness->unreal-builder": "declared",
+  "stutter->unreal-builder": "declared",
   "sid->experience": "declared",
   "sid->skills": "declared",
   "sid->the-loopdown": "declared",

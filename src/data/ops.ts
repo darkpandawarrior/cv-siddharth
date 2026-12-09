@@ -128,7 +128,7 @@ export const leverage = [
   },
   {
     "id": "shared.android.library",
-    "modules": 12,
+    "modules": 14,
     "repos": [
       "kmp-toolkit"
     ]

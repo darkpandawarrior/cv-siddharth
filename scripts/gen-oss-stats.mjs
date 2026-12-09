@@ -6,8 +6,8 @@
  * follow it and returns total_count 0 on the old path — the same trap
  * gen-candidai-stats.mjs's prCount() comment documents on that code path.
  *
- * Four repos, two unrelated upstreams: career-ops-hq/career-ops (the public
- * job-search engine) and three openMF/Mifos repos (kmp-project-template,
+ * Five repos, three unrelated upstreams: career-ops-hq/career-ops (the public
+ * job-search engine), stablyai/orca (the agent IDE) and three openMF/Mifos repos (kmp-project-template,
  * mifos-passcode-cmp, mifos-x-actionhub) — every repo he has actually opened
  * a PR against, not every repo he has forked.
  *
@@ -43,6 +43,8 @@ export const REPOS = [
   { repo: "openMF/kmp-project-template", org: "openMF" },
   { repo: "openMF/mifos-passcode-cmp", org: "openMF" },
   { repo: "openMF/mifos-x-actionhub", org: "openMF" },
+  // Orca (agent IDE). Two open PRs, none merged yet; counted like every other upstream.
+  { repo: "stablyai/orca", org: "stablyai" },
 ];
 
 /** Pure: one repo's `gh pr list --json number,state,mergedAt,...` array ->

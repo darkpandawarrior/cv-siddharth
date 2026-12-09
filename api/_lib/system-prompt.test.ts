@@ -81,12 +81,19 @@ describe("SYSTEM_PROMPT stays inside the Groq budget", () => {
     // guess was wrong: the Dice repo has the scanner, and git says he wrote it.
     // Paying ~240 chars to stop under-claiming verified work is the right trade.
     //
+    // Raised 27,000 -> 28,500 on 2026-12-09 (reviewed). Content that earned it: the outbox-demo
+    // project and a one-line entry each for four small projects (the agent harness,
+    // GithubRepoFinder, unreal-builder, harness-eval), measured at 27,927 chars, about 990 over
+    // the old 26,934. The chat budget did not move: the chat prompt renders tier-2 projects as one
+    // line, a project with no case study as one line, and keeps two growth entries instead of
+    // three (gen-system-prompt.mjs), and landed at 28,365, still under 28,500.
+    //
     // Unlike CHAT_PROMPT_BUDGET_CHARS above, this pin guards nothing real. The
     // comment directly above says it: mode "jd" always routes ROOMY_FIRST, so
     // there is no fast-tier to fall out of. It is a drift detector, and drift
     // detectors are allowed to move when the content that moved them is honest
     // and named. The chat budget is the one that must not creep.
-    expect(JD_SYSTEM_PROMPT.length).toBeLessThan(27_000);
+    expect(JD_SYSTEM_PROMPT.length).toBeLessThan(28_500);
   });
 });
 

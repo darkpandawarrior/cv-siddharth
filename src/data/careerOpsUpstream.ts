@@ -75,6 +75,14 @@ export const upstreamStats: UpstreamStat[] = [
     "open": 0,
     "closedUnmerged": 1,
     "measuredAt": "2026-12-09"
+  },
+  {
+    "repo": "stablyai/orca",
+    "org": "stablyai",
+    "merged": 0,
+    "open": 2,
+    "closedUnmerged": 0,
+    "measuredAt": "2026-12-09"
   }
 ];
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "3ab7775ea544",
+  "generatedAt": "803c3941c903",
   "profile": {
     "name": "Siddharth Pandalai",
     "title": "Senior Android Engineer",
@@ -45,7 +45,12 @@
     "/project/stutter",
     "/project/sinc-p",
     "/project/kmp-family",
+    "/project/outbox-demo",
     "/project/the-loopdown",
+    "/project/agent-harness",
+    "/project/github-repo-finder",
+    "/project/unreal-builder",
+    "/project/harness-eval",
     "/read/the-loopdown-story",
     "/read/ctc-cost-to-company",
     "/read/prophecy-201112003",

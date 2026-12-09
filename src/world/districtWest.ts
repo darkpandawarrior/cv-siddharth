@@ -176,6 +176,12 @@ const PROJECT_DATE: Record<string, string> = {
   // Candidai's own case study cites this exact PR (#1472) as its newest
   // merged upstream contribution — the openSource entry with that URL.
   candidai: "2026-07-03",
+  // 2026-12 additions, each a measured date off the repo itself, not an estimate.
+  "outbox-demo": "2026-12-07", // first commit on origin/master
+  "agent-harness": "2026-06-28", // first merged PR (claim harness-merged-prs)
+  "unreal-builder": "2026-08-17", // first commit
+  "harness-eval": "2026-10-28", // repository created
+  "github-repo-finder": "2023-05-08", // first commit
 };
 
 const UNDATED_STEP = 5; // metres between undated plinths, walking north from the south edge
