@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { ForceGraph } from "./ForceGraph.tsx";
+import { roomsForceGraph } from "./data/forceGraphData.ts";
 import { surfaces, wallSurfaces, DEVICE, type Surface } from "./data/surfaces.ts";
 import { SURFACE_ICON } from "./rooms.tsx";
 import { facets } from "./data/facets.ts";
@@ -25,6 +27,8 @@ import { openLauncher } from "./Launcher.tsx";
  * argument is not lost: the device NAME is still on every tile, and the one
  * line at the top of this component is the link up to the running version.
  */
+
+const ROOMS_GRAPH = roomsForceGraph();
 
 /** Year-pair for a surface the rail has dates for, e.g. "2021 :: 2026". */
 function stamp(surface: Surface): string | null {
@@ -77,6 +81,14 @@ export function SurfaceWall() {
   const { goToSection } = useSectionNav();
   return (
     <div className="mt-10 space-y-12">
+      {/* The world as navigation: every room and page as a node around its chapter. The tiles below
+          stay as the plain, server-rendered links; this is the same registry, drawn. */}
+      <ForceGraph
+        data={ROOMS_GRAPH}
+        title="The rooms of this site"
+        summary="This site at the centre, one hub per chapter, and every room and page around its chapter. Select one, then open it. Drag to orbit."
+        listLabel={`All ${surfaces.length} rooms and pages, as a list`}
+      />
       <p className="kicker mb-2">
         <button
           type="button"

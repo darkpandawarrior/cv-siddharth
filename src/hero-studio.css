@@ -306,8 +306,10 @@
 .force-graph-readout strong { color: var(--color-accent); }
 .force-graph-readout button { margin-left: .5rem; font: .6875rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); text-decoration: underline; min-height: 24px; }
 .force-graph-list { display: grid; gap: 1rem 2rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-.force-graph-list h4 { margin: 0 0 .4rem; font: .6875rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent); }
+.force-graph-group { margin: 0 0 .4rem; font: .6875rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent); }
 .force-graph-list ul { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
 .force-graph-list button { min-height: 32px; padding: 0 .65rem; border: var(--stroke-hair) solid var(--color-line); border-radius: var(--radius-pill); font: .6875rem var(--font-mono); color: var(--color-text-dim); transition: border-color var(--dur-fast), color var(--dur-fast); }
 .force-graph-list button:hover, .force-graph-list button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); }
 .force-graph-list button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.force-graph-open { margin-left: .5rem; font-weight: 600; color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.force-graph-open:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }

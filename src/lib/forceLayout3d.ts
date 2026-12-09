@@ -8,7 +8,7 @@
  * reduced motion. No pure module here imports three, so tests run without WebGL.
  */
 
-export interface ForceNode { id: string; group: string; label: string; weight?: number }
+export interface ForceNode { id: string; group: string; label: string; weight?: number; /** In-site route; when set the readout offers an Open link. */ href?: string }
 export interface ForceEdge { from: string; to: string }
 export type Vec3 = [number, number, number];
 

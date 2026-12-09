@@ -126,3 +126,17 @@ test("force graph keeps its list when WebGL is unavailable (reduced capability p
   await expect(graph.locator("canvas")).toHaveCount(0);
   await expect(graph.getByRole("button", { name: "kmp-toolkit", exact: true })).toBeVisible();
 });
+
+test("home rooms graph: select a room from the list, then open it", async ({ page }) => {
+  await page.goto("/");
+  const graph = page.locator("#surfaces .force-graph").first();
+  await graph.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const b = document.querySelector("#surfaces .force-graph-list button");
+    return b && Object.keys(b).some((key) => key.startsWith("__react"));
+  });
+  await graph.locator(".disclose summary").click();
+  await graph.getByRole("button", { name: "The Terminal", exact: true }).click();
+  await graph.getByRole("link", { name: /Open The Terminal/ }).click();
+  await expect(page).toHaveURL(/\/terminal$/);
+});
