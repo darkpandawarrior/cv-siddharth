@@ -1,4 +1,5 @@
-import { ArrowLeft, Github, Globe, Linkedin, PenLine, Printer } from "lucide-react";
+import { ArrowLeft, Globe, PenLine, Printer } from "lucide-react";
+import { Github, Linkedin } from "./lib/brandIcons";
 import { Fragment } from "react";
 import { Link } from "@tanstack/react-router";
 import { profile, resumeMetrics, experience, education, resumeSkills, skills, languages, competencies, projectCards, openSource, upstreamMergedPRs, upstreamStars} from "./data/profile.ts";
