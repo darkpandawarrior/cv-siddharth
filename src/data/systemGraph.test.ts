@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { systemGraph, includeBuildPairs } from "./systemGraph.ts";
-import { kmpForceGraph, systemForceGraph } from "./forceGraphData.ts";
+import { kmpForceGraph, systemForceGraph, roomsForceGraph } from "./forceGraphData.ts";
 import { forceLayout3d, neighbourhood, type ForceNode, type ForceEdge } from "../lib/forceLayout3d.ts";
 import { RELATED_SERIES } from "./connections.ts";
 import { projects, caseStudies } from "./profile.ts";
@@ -122,7 +122,7 @@ describe("forceLayout3d (src/lib/forceLayout3d.ts)", () => {
 });
 
 describe("force graph adapters", () => {
-  for (const [name, g] of [["kmp", kmpForceGraph()], ["system", systemForceGraph()]] as const) {
+  for (const [name, g] of [["kmp", kmpForceGraph()], ["system", systemForceGraph()], ["rooms", roomsForceGraph()]] as const) {
     it(`${name}: ids are unique and every edge lands on a node`, () => {
       const ids = new Set(g.nodes.map((n) => n.id));
       expect(ids.size).toBe(g.nodes.length);
@@ -135,4 +135,13 @@ describe("force graph adapters", () => {
       for (const n of g.nodes) expect(g.groups[n.group], n.group).toBeDefined();
     });
   }
+});
+
+describe("rooms graph (the world as navigation)", () => {
+  it("has a node with an href for every registered surface", async () => {
+    const { surfaces } = await import("./surfaces.ts");
+    const g = roomsForceGraph();
+    const hrefs = new Set(g.nodes.map((n) => n.href).filter(Boolean));
+    for (const s of surfaces) expect(hrefs.has(s.to), s.to).toBe(true);
+  });
 });

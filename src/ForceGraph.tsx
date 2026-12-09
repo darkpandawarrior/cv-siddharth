@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { ClientOnly } from "@tanstack/react-router";
+import { ClientOnly, Link } from "@tanstack/react-router";
+import { Disclose } from "./Disclose.tsx";
 import { Hydrate } from "@tanstack/react-start";
 import { condition, visible } from "@tanstack/react-start/hydration";
 import ForceGraphScene from "./ForceGraphScene.tsx";
@@ -28,7 +29,7 @@ function isLowEnd(): boolean {
  * selected node connects to. Selecting in any one updates the other two.
  * Reduced motion still gets the 3D view, just without auto-rotation.
  */
-export function ForceGraph({ data, title, summary }: { data: ForceGraphData; title: string; summary: string }) {
+export function ForceGraph({ data, title, summary, listLabel }: { data: ForceGraphData; title: string; summary: string; listLabel?: string }) {
   const [capable, setCapable] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -47,6 +48,25 @@ export function ForceGraph({ data, title, summary }: { data: ForceGraphData; tit
   const grouped = useMemo(
     () => Object.keys(data.groups).map((g) => ({ g, nodes: data.nodes.filter((n) => n.group === g) })).filter((x) => x.nodes.length),
     [data],
+  );
+
+  const LIST = (
+      <div className="force-graph-list">
+        {grouped.map(({ g, nodes }) => (
+          <div key={g} role="group" aria-label={data.groups[g].label}>
+            <p className="force-graph-group" aria-hidden="true">{data.groups[g].label}</p>
+            <ul>
+              {nodes.map((n) => (
+                <li key={n.id}>
+                  <button type="button" aria-pressed={active === n.id} onClick={() => setActive(active === n.id ? null : n.id)}>
+                    {n.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
   );
 
   return (
@@ -69,27 +89,13 @@ export function ForceGraph({ data, title, summary }: { data: ForceGraphData; tit
         {activeNode
           ? <>
               <strong>{activeNode.label}</strong> connects to {linked.length ? linked.map((n) => n.label).join(", ") : "nothing else"}.
+              {activeNode.href && <>{" "}<Link to={activeNode.href as "/"} className="force-graph-open">Open {activeNode.label} &rarr;</Link></>}
               {" "}<button type="button" onClick={() => setActive(null)}>Clear</button>
             </>
           : "Select a node, in the picture or in the list, to see what it connects to."}
       </p>
       <figcaption className="sr-only">{summary}</figcaption>
-      <div className="force-graph-list">
-        {grouped.map(({ g, nodes }) => (
-          <div key={g}>
-            <h4>{data.groups[g].label}</h4>
-            <ul>
-              {nodes.map((n) => (
-                <li key={n.id}>
-                  <button type="button" aria-pressed={active === n.id} onClick={() => setActive(active === n.id ? null : n.id)}>
-                    {n.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      {listLabel ? <Disclose label={listLabel}>{LIST}</Disclose> : LIST}
     </figure>
   );
 }

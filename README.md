@@ -252,7 +252,7 @@ The failure that keeps recurring in this repo is a hand-kept list that falls beh
 
 ```bash
 npm test          # 3397 unit tests across 356 files (vitest)
-npm run test:e2e  # 1008 Playwright tests across 113 files, every registry route
+npm run test:e2e  # 1009 Playwright tests across 113 files, every registry route
 npm run lint
 npx tsc -b        # not --noEmit: different program, different config, misses errors the build fails on
 npm run sentinel  # screenshots: blank, duplicate, uncaptured, orphaned, stale
