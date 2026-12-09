@@ -71,7 +71,7 @@ function SurfaceTile({ surface }: { surface: Surface }) {
 }
 
 /** Tiles per group on the homepage — exactly one row at the lg breakpoint. */
-const PER_GROUP = 3;
+const PER_GROUP = 2;
 
 export function SurfaceWall() {
   const { goToSection } = useSectionNav();
