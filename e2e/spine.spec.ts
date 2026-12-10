@@ -95,8 +95,13 @@ for (const { vp, width, height } of VIEWPORTS) {
       await page.evaluate(() => document.fonts.ready);
 
       if (path === "/globe") {
+        // The HUD mounts after <main>: on a slow runner the overflow menu did not exist yet when
+        // isVisible() ran, so it was never opened and the entries portalled into it ("My story",
+        // "Life journey film") read as missing at 390. Wait for the topbar, then open the menu.
+        await page.locator("[data-globe-topbar] > div:last-child").waitFor({ state: "attached", timeout: 30_000 });
         const controls = page.locator("[data-hud-overflow] > summary");
         if (await controls.isVisible()) await controls.click();
+        await page.locator("[data-story-entry-compact]").first().waitFor({ state: "attached", timeout: 15_000 });
       }
       const a = await audit(page, false);
       const problems: string[] = [];
