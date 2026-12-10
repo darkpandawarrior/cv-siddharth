@@ -8,7 +8,7 @@
 // Run `npm run gen:stats` to refresh.
 export const projectStats = {
   "foundation": {
-    "modules": 46,
+    "modules": 52,
     "providerModules": 20,
     "conventionPlugins": 18
   },
@@ -104,7 +104,7 @@ export const projectStats = {
     ]
   }
 } as const;
-export const projectStatsGeneratedAt = "2026-11-17";
+export const projectStatsGeneratedAt = "2026-12-10";
 export const kmpAdoption = {
   "candidai": {
     "composedModules": 9,
