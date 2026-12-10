@@ -101,7 +101,22 @@ jobs:
       - name: Sync and commit in the Pages repo
         run: node scripts/publish-heavy-assets.mjs
 
-      - name: Push
+      # Pushing cv/ does NOT publish it: the Pages site deploys only through
+      # fdroid-publish.yml over there (cron or dispatch). Without the dispatch
+      # below, new heavy assets 404 live until the next Monday. Only fires when
+      # the sync actually left a commit to push, so an idle run does not
+      # re-sign the F-Droid index. The PAT already carries contents:write on
+      # that repo, which is what POST /dispatches requires.
+      - name: Push, then deploy Pages
         working-directory: ../../Profile/darkpandawarrior.github.io
+        env:
+          GH_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
         run: |
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+            echo "Nothing new in the Pages repo; no deploy needed."
+            exit 0
+          fi
           git push
+          gh api repos/darkpandawarrior/darkpandawarrior.github.io/dispatches \
+            -f event_type=cv-assets
