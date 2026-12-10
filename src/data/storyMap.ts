@@ -146,8 +146,8 @@ export const NODES: StoryNode[] = [
   },
   {
     "id": "github-repo-finder",
-    "label": "GithubRepoFinder",
-    "sub": "early app",
+    "label": "Trove",
+    "sub": "KMP app",
     "r": 10,
     "color": "#3ddc84",
     "target": "#project/github-repo-finder",

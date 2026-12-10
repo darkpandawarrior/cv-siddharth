@@ -17,7 +17,7 @@ const PAGES: Record<string, string> = {
 };
 // Public repositories without a portfolio case study retain their actual scope.
 const OTHER_PUBLIC_REPOS = [
-  { slug: "GithubRepoFinder", name: "GitHub Repo Finder", tagline: "Android prototype · repository search" },
+  { slug: "Trove", name: "Trove", tagline: "Offline GitHub repository reader · Kotlin Multiplatform" },
   { slug: "dee-yes-yay-neetcode-submissions", name: "Algorithm submissions", tagline: "Practice archive · NeetCode solutions" },
   { slug: "darkpandawarrior", name: "GitHub profile", tagline: "Profile README · engineering overview" },
   { slug: "darkpandawarrior.github.io", name: "Portfolio asset host", tagline: "Site infrastructure · static assets and downloads" },

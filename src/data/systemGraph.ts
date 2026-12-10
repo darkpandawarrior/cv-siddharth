@@ -73,7 +73,7 @@ export const systemGraph: SystemGraph = {
     {
       "id": "github-repo-finder",
       "kind": "repo",
-      "label": "GithubRepoFinder"
+      "label": "Trove"
     },
     {
       "id": "unreal-builder",
