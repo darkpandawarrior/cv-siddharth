@@ -4,6 +4,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { Users } from "lucide-react";
 import { VisitorProvider } from "./Visitors.tsx";
 import { canShowCursors } from "./cursorRoutes.ts";
+import { redirectUnloadToPagehide } from "./unloadToPagehide.ts";
 
 /**
  * The shared layer — playhtml (https://github.com/spencerc99/playhtml) over a
@@ -35,6 +36,9 @@ import { canShowCursors } from "./cursorRoutes.ts";
  * per-route feel comes from the cursor room instead, which is configured
  * separately below. */
 const ROOM = "cv-siddharth";
+
+/* playhtml registers a window `unload` listener; Chrome 159 refuses it. See the module. */
+if (typeof window !== "undefined") redirectUnloadToPagehide();
 
 /**
  * Makes point 3 above actually true.

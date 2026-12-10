@@ -62,7 +62,11 @@ test("dragging the map background orbits its nodes", async ({ page }) => {
   await waitForHydration(page);
   const canvas = page.locator("#map canvas");
   await expect(canvas).toBeVisible({ timeout: 30000 });
-  const label = page.locator("#map span").filter({ hasText: /^Doori$/ });
+  // "work" is in ALWAYS_SHOWN (StoryMapScene.tsx), so its label never collapses. The test used
+  // "Doori", whose label the collision pass legitimately hides when 23 nodes crowd the frame:
+  // reproduced with 8x CPU throttle (the CI runner's speed), where it stayed hidden for the
+  // whole 15 s. What this test proves is that dragging orbits the nodes, and any label does that.
+  const label = page.locator("#map [data-story-node-label=\"work\"]");
   await expect(label).toBeVisible();
   const before = await label.boundingBox();
   const bounds = await canvas.boundingBox();
