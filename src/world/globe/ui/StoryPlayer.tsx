@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useOverflowHost } from "./overflowHost.ts";
+import { useOverflowHost, useTopbarHost } from "./overflowHost.ts";
 import { createPortal } from "react-dom";
 import { BookOpen, Clapperboard, Pause, Play, SkipForward } from "lucide-react";
 import { useGlobe, type LayerId } from "../globeStore.ts";
@@ -52,6 +52,7 @@ const pill = "pointer-events-auto flex w-fit items-center gap-1.5 rounded-full g
 
 export default function StoryPlayer(_props: { tier: 1 | 2 | 3 }) {
   const overflowHost = useOverflowHost();
+  const topbarHost = useTopbarHost();
   const selected = useGlobe((s) => s.selected);
   const tourStep = useGlobe((s) => s.tourStep);
   const sheet = useGlobe((s) => s.sheet);
@@ -237,7 +238,7 @@ export default function StoryPlayer(_props: { tier: 1 | 2 | 3 }) {
   const filmFabBusy = busy || open;
   const compact = getComputedStyle(document.documentElement).getPropertyValue("--globe-compact").trim() === "1";
   const sheetOpen = (sheet !== null && (compact || sheet !== "story")) || tourStep !== null;
-  const entryHost = overflowHost ?? document.querySelector("[data-globe-topbar] > div:last-child");
+  const entryHost = overflowHost ?? topbarHost;
   const compactFabs = entryHost && createPortal(
     <>
       {!open && !sheetOpen && (

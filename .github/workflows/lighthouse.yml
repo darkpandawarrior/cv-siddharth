@@ -40,7 +40,11 @@ jobs:
     # arch-L13 calibration dispatches: comparing against the string 'true' here instead made e2e
     # run on every dispatch, the opposite of the point.
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.skip_e2e != true }}
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: from 2026-12-10 the alias hands some jobs the Ubuntu 26.04 image,
+    # where `playwright install --with-deps` (1.65.2) dies with "E: Unable to locate package
+    # fonts-unifont" (exit 100) before a single spec runs. Which shards got it varied run to run
+    # (e2e 1, 2 and others), so it read as flake. The Lighthouse budgets below were calibrated on 24.04.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -67,7 +71,11 @@ jobs:
           retention-days: 7
 
   lhci:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: from 2026-12-10 the alias hands some jobs the Ubuntu 26.04 image,
+    # where `playwright install --with-deps` (1.65.2) dies with "E: Unable to locate package
+    # fonts-unifont" (exit 100) before a single spec runs. Which shards got it varied run to run
+    # (e2e 1, 2 and others), so it read as flake. The Lighthouse budgets below were calibrated on 24.04.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:

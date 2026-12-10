@@ -41,7 +41,8 @@ test.describe("KmpAdoption matrix — /project/kmp-family", () => {
     // one button per catalog module (plus two shared libraries and five apps).
     const heading = page.getByRole("heading", { name: "Every catalog module, and the apps that use it" });
     await heading.scrollIntoViewIfNeeded();
-    const moduleButtons = page.locator(".force-graph-list div", { has: page.getByRole("heading", { name: "module", exact: true }) }).getByRole("button");
+    // The group's label is its aria-label (the visible caption is aria-hidden), so it is a group, not a heading.
+    const moduleButtons = page.locator(".force-graph-list").getByRole("group", { name: "module", exact: true }).getByRole("button");
     await expect(moduleButtons).toHaveCount(kmpGraph.modules.length);
   });
 });

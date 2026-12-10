@@ -36,7 +36,12 @@ function summarizeDrawnTiles(): { total: number; byLevel: LevelCount[] } {
 
 export default function XRay({ tier }: { tier: 1 | 2 | 3 }) {
   const panelRef = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => panelRef.current?.scrollIntoView({ block: "nearest" }), []);
+  // Braces, not an expression body: Chrome 159's scrollIntoView returns a Promise, and an effect
+  // that returns anything but a function makes React call it as cleanup on unmount ("destroy is
+  // not a function" took the whole /globe route down to the error boundary).
+  useLayoutEffect(() => {
+    panelRef.current?.scrollIntoView({ block: "nearest" });
+  }, []);
   const [stats, setStats] = useState<XrayStats>(getXrayStats);
   const [tiles, setTiles] = useState(summarizeDrawnTiles);
   const imagery = useGlobe((s) => s.imagery);
