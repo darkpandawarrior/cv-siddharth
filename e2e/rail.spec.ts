@@ -172,9 +172,15 @@ test.describe("anomaly rail — section wayfinding (home only)", () => {
     // Skills is now near the end of a shorter page: the document cannot always scroll far enough
     // to put its top in the observer band (15% to 30% from the top), so the section after it
     // (EB Profiles) can hold the marker at the bottom. Either is the marker moving correctly.
-    await page.evaluate(() => document.getElementById("skills")?.scrollIntoView({ block: "start" }));
+    // The sections above Skills hydrate lazily and change height after the first jump (the
+    // document grows by several hundred px), so a single scrollIntoView can land short and leave
+    // the marker on the section before it ("Resources"). Re-issue the scroll on every poll: the
+    // assertion is that the marker follows the viewport, not that the first jump was exact.
     await expect
-      .poll(() => sections.locator('button[aria-current="true"]').getAttribute("aria-label"))
+      .poll(async () => {
+        await page.evaluate(() => document.getElementById("skills")?.scrollIntoView({ block: "start" }));
+        return sections.locator('button[aria-current="true"]').getAttribute("aria-label");
+      })
       .toMatch(/^(Skills|EB Profiles)$/);
   });
 

@@ -86,6 +86,23 @@ function useInView<T extends HTMLElement>(threshold = 0.15) {
  *  probe used to look up `#ComposeTarget` by id, which that build does not have,
  *  so it polled for 18s, gave up, and — with no fallback screenshot configured —
  *  the "live" embed on /project/portfolio was a permanently black box. */
+/** The screenshot floor under the live iframe. It was a bare <img> of the raw PNG, which React's
+ *  server renderer also hoisted into a <link rel="preload">: /project/stutter downloaded a
+ *  2.17 MB web_home.png (47 kB as AVIF) and failed the 3.5 MB total-byte-weight gate on its own.
+ *  Same AVIF/WebP negotiation as FitImage; lazy, so no preload hint and no fetch until near view. */
+function LiveFloor({ src }: { src: string }) {
+  const sources = rasterSources(src);
+  const img = <img src={src} alt="Live build preview" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />;
+  if (!sources) return img;
+  return (
+    <picture style={{ display: "contents" }}>
+      <source srcSet={sources.avif} type="image/avif" />
+      {sources.webp && <source srcSet={sources.webp} type="image/webp" />}
+      {img}
+    </picture>
+  );
+}
+
 function LiveEmbed({ url, fallback }: { url: string; fallback?: string }) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -97,9 +114,7 @@ function LiveEmbed({ url, fallback }: { url: string; fallback?: string }) {
 
   return (
     <div ref={ref} className="relative aspect-video w-full overflow-hidden bg-black">
-      {fallback && (
-        <img src={fallback} alt="Live build preview" className="absolute inset-0 h-full w-full object-cover" />
-      )}
+      {fallback && <LiveFloor src={fallback} />}
       {inView && (
         <iframe
           ref={iframeRef}
