@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:52:25.166Z",
+  "generatedAt": "2026-12-10",
   "counts": {
     "year-strata": 8,
     "weir": 4,
@@ -496,9 +496,9 @@
       "peakAt": "2026-12-09T21:52:25.166Z"
     },
     "district-bench:foundation": {
-      "current": 46,
-      "peak": 46,
-      "peakAt": "2026-10-04T13:12:51.700Z"
+      "current": 52,
+      "peak": 52,
+      "peakAt": "2026-12-10"
     },
     "district-bench:doori": {
       "current": 36,
@@ -566,9 +566,9 @@
       "peakAt": "2026-09-25"
     },
     "landmark-facet:bridge:deckLamps": {
-      "current": 46,
-      "peak": 46,
-      "peakAt": "2026-10-04T13:12:51.700Z"
+      "current": 52,
+      "peak": 52,
+      "peakAt": "2026-12-10"
     },
     "landmark-facet:doori:steps": {
       "current": 13,
