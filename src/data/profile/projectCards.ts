@@ -387,6 +387,7 @@ export const projectCards: ProjectCard[] = [
       "kmp-toolkit"
     ],
     "highlights": [
+      "A kept repository reopens with the radios off and makes no requests.",
       "Local first: Keep writes the row and its outbox entry in one transaction, and a kept repository carries its own snapshot, so reopening it makes no requests. I restarted the Android build with the radios off and the kept page opened from the device.",
       "Counts its own requests against GitHub's anonymous limits (10 searches a minute, 60 other requests an hour) and shows what is left, so a limit reads as a message and not as a failure.",
       "Trending is repositories created in a window, ranked by stars, because GitHub search cannot rank by stars gained. The screen says so instead of implying a velocity it cannot measure.",

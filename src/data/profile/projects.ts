@@ -1718,6 +1718,7 @@ export const projects: Project[] = [
       "A Kotlin Multiplatform app for Android, iOS, desktop and the web, rebuilt in December 2026 from a 2023 Android search prototype that was called GithubRepoFinder. Discover shows what is trending, a repository page renders the README, and Keep stores the README, languages and last commits on the device so the page reopens with no connection. Shelves, notes and a side-by-side compare work offline too. It is also the showcase app of kmp-toolkit: sixteen toolkit modules each run on a live screen behind Settings.",
     stack: ["Kotlin Multiplatform", "Compose Multiplatform", "Navigation 3", "Room 3", "Ktor", "kmp-toolkit"],
     highlights: [
+      "A kept repository reopens with the radios off and makes no requests.",
       "Local first: Keep writes the row and its outbox entry in one transaction, and a kept repository carries its own snapshot, so reopening it makes no requests. I restarted the Android build with the radios off and the kept page opened from the device.",
       "Counts its own requests against GitHub's anonymous limits (10 searches a minute, 60 other requests an hour) and shows what is left, so a limit reads as a message and not as a failure.",
       "Trending is repositories created in a window, ranked by stars, because GitHub search cannot rank by stars gained. The screen says so instead of implying a velocity it cannot measure.",
