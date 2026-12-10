@@ -95,7 +95,12 @@ describe("SYSTEM_PROMPT stays inside the Groq budget", () => {
     // there is no fast-tier to fall out of. It is a drift detector, and drift
     // detectors are allowed to move when the content that moved them is honest
     // and named. The chat budget is the one that must not creep.
-    expect(JD_SYSTEM_PROMPT.length).toBeLessThan(28_500);
+    // Raised 28,500 -> 30,000 on 2026-12-11 (reviewed). Content that earned it: Trove's case study
+    // (hasDetail went true; overview, problem, decision, outcome, five sections and the stack
+    // groups now render in the JD prompt) and a one-line highlight. Measured 28,292 -> 29,659,
+    // about 1,367 chars. The chat prompt did not move: it renders a tier-2 project as its tagline
+    // plus first highlight, and Trove's first highlight is now the 68-character offline claim.
+    expect(JD_SYSTEM_PROMPT.length).toBeLessThan(30_000);
   });
 });
 
