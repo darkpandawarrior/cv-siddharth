@@ -17,15 +17,15 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
@@ -42,15 +42,15 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
@@ -63,15 +63,15 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
@@ -84,15 +84,15 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
@@ -113,11 +113,11 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
@@ -142,7 +142,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -163,44 +163,70 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-08"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
           "firstMonth": "2026-07"
+        },
+        {
+          "app": "portfolio",
+          "firstMonth": "2026-12"
         }
       ]
     },
     {
       "id": "designsystem-ai",
-      "usedBy": []
+      "usedBy": [
+        {
+          "app": "doori",
+          "firstMonth": "2026-12"
+        },
+        {
+          "app": "gaddi",
+          "firstMonth": "2026-12"
+        },
+        {
+          "app": "paymentslab-kmp",
+          "firstMonth": "2026-12"
+        }
+      ]
     },
     {
       "id": "designsystem-payments",
-      "usedBy": []
+      "usedBy": [
+        {
+          "app": "doori",
+          "firstMonth": "2026-12"
+        },
+        {
+          "app": "paymentslab-kmp",
+          "firstMonth": "2026-12"
+        }
+      ]
     },
     {
       "id": "ai",
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
@@ -213,15 +239,15 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-10"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-10"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-10"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -230,11 +256,11 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-10"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-10"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -243,15 +269,15 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
@@ -264,15 +290,15 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "gaddi",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         },
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-09"
+          "firstMonth": "2026-12"
         },
         {
           "app": "candidai",
@@ -289,7 +315,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "gaddi",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -298,7 +324,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -307,7 +333,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -316,7 +342,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-10"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -325,7 +351,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -334,7 +360,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "doori",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -355,7 +381,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "gaddi",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -368,7 +394,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -377,7 +403,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -386,7 +412,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -399,7 +425,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -408,7 +434,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -417,7 +443,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -426,7 +452,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -435,7 +461,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -444,7 +470,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -453,7 +479,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -462,7 +488,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -471,7 +497,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -480,7 +506,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -489,7 +515,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -498,7 +524,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -507,7 +533,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -516,7 +542,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -525,7 +551,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     },
@@ -534,7 +560,7 @@ export const kmpGraph: KmpGraph = {
       "usedBy": [
         {
           "app": "paymentslab-kmp",
-          "firstMonth": "2026-07"
+          "firstMonth": "2026-12"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "repo": "darkpandawarrior/PaymentsLab-KMP",
-  "commit": "a958938",
-  "builtAt": "2026-12-09",
-  "engine": "Compose Multiplatform 1.13.0-beta02 / Kotlin 2.5.0-Beta2",
+  "commit": "36a994e",
+  "builtAt": "2026-12-10",
+  "engine": "Compose Multiplatform 1.13.0 / Kotlin 2.5.0",
   "bytes": 13536289
 }

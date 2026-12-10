@@ -1,5 +1,5 @@
 {
-  "generatedAt": "48e3fd74ee8b",
+  "generatedAt": "7e829811c5cd",
   "profile": {
     "name": "Siddharth Pandalai",
     "title": "Senior Android Engineer",
@@ -128,7 +128,7 @@
     },
     "doori": {
       "modules": 36,
-      "composedModules": 16,
+      "composedModules": 18,
       "features": 13,
       "cores": 12,
       "dbVersion": 50,
@@ -150,12 +150,14 @@
         "security",
         "settings",
         "llm-chat",
-        "designsystem"
+        "designsystem",
+        "designsystem-ai",
+        "designsystem-payments"
       ]
     },
     "paymentslab-kmp": {
       "modules": 17,
-      "composedModules": 31,
+      "composedModules": 33,
       "providers": 0,
       "features": 4,
       "cores": 9,
@@ -171,6 +173,8 @@
         "security",
         "network",
         "designsystem",
+        "designsystem-ai",
+        "designsystem-payments",
         "result",
         "ai",
         "ai-testing",
@@ -202,7 +206,7 @@
     "gaddi": {
       "modules": 15,
       "screenshots": 61,
-      "composedModules": 11,
+      "composedModules": 12,
       "substitutedModules": [
         "mvi-core",
         "common",
@@ -214,7 +218,8 @@
         "llm-chat",
         "result",
         "ai-testing",
-        "designsystem"
+        "designsystem",
+        "designsystem-ai"
       ]
     }
   },

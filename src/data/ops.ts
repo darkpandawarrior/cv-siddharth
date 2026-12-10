@@ -5,31 +5,31 @@
 export const perimeter = [
   {
     "file": "anthology.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 21,
     "generator": "npm run gen:anthology"
   },
   {
     "file": "archiveText.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 45,
     "generator": "npm run gen:archive-text"
   },
   {
     "file": "chess.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 21,
     "generator": "npm run gen:chess"
   },
   {
     "file": "chessDeep.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 21,
     "generator": "npm run gen:chess-deep"
   },
   {
     "file": "history.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 21,
     "generator": "npm run gen:history"
   },
@@ -41,13 +41,13 @@ export const perimeter = [
   },
   {
     "file": "lanes.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 45,
     "generator": "npm run gen:lanes"
   },
   {
     "file": "loopdownArt.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 45,
     "generator": "npm run gen:loopdown-art"
   },
@@ -59,7 +59,7 @@ export const perimeter = [
   },
   {
     "file": "providers.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-11",
     "slaDays": 45,
     "generator": "npm run gen:providers"
   },
@@ -77,31 +77,31 @@ export const perimeter = [
   },
   {
     "file": "systemGraph.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 30,
     "generator": "npm run gen:system-graph"
   },
   {
     "file": "timeline.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 45,
     "generator": "npm run gen:timeline"
   },
   {
     "file": "weeb.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 21,
     "generator": "npm run gen:weeb"
   },
   {
     "file": "weebTitles.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 45,
     "generator": "npm run gen:weeb"
   },
   {
     "file": "writing.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 21,
     "generator": "npm run gen:loopdown"
   }
@@ -228,59 +228,59 @@ export const drift: Drift[] = [
   {
     "repo": "Doori",
     "upstream": "kmp-build-logic",
-    "pin": "5231437",
+    "pin": "b5cc15b",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "Doori",
     "upstream": "kmp-toolkit",
-    "pin": "23507a9",
+    "pin": "7e49ea3",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "Gaddi",
     "upstream": "kmp-build-logic",
-    "pin": "5231437",
+    "pin": "b5cc15b",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "Gaddi",
     "upstream": "kmp-toolkit",
-    "pin": "23507a9",
+    "pin": "7e49ea3",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "PaymentsLab-KMP",
     "upstream": "kmp-build-logic",
-    "pin": "1ccb6bc",
+    "pin": "b5cc15b",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "PaymentsLab-KMP",
     "upstream": "kmp-toolkit",
-    "pin": "d4d0222",
+    "pin": "7e49ea3",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "kmp-app-template",
     "upstream": "kmp-build-logic",
-    "pin": "5231437",
+    "pin": "b5cc15b",
     "behind": null,
     "pinnedAt": null
   },
   {
     "repo": "kmp-app-template",
     "upstream": "kmp-toolkit",
-    "pin": "23507a9",
+    "pin": "b08a81a",
     "behind": null,
     "pinnedAt": null
   }
 ];
 
-export const opsGeneratedAt = "2026-12-10";
+export const opsGeneratedAt = "2026-12-11";

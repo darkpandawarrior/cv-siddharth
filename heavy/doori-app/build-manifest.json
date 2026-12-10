@@ -1,7 +1,7 @@
 {
   "repo": "darkpandawarrior/Doori",
-  "commit": "85d0afc",
-  "builtAt": "2026-12-09",
+  "commit": "6b76a7b",
+  "builtAt": "2026-12-10",
   "engine": "Compose Multiplatform 1.13.0 / Kotlin 2.5.0",
-  "bytes": 14363843
+  "bytes": 14363830
 }
