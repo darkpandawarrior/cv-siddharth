@@ -33,6 +33,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Family structural guards (actionlint, retired runner labels, PR concurrency, baseline OS parity)
+  # from kmp-build-logic. weekly family-audit.yml there fails any repo that does not call this.
+  ci-guards:
+    uses: darkpandawarrior/kmp-build-logic/.github/workflows/ci-guards.yml@main
+
   gate:
     runs-on: ubuntu-latest
     steps:
@@ -57,9 +62,30 @@ jobs:
       # reads and writes files, it never builds the twin (sync-twin.mjs does
       # that, in refresh-twin.yml, which is where the wasm actually gets
       # rebuilt).
+      #
+      # Twin PRs verify together: use the twin's branch of the SAME NAME as this PR's
+      # branch when it exists, else its main. The failure this ends: twin PRs merged in
+      # the wrong order turned main red three times in one day (kmp #85/#86/#87 against
+      # site #337/#338/#339), because this check compared against twin MAIN only, so a
+      # site PR that needs its twin's change could not go green until the twin merged,
+      # and the twin could not merge first without breaking the site. The branch name
+      # reaches the shell through env, never interpolated into the script text.
+      - name: Pick the twin branch (same name as this branch, else main)
+        id: twin
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          ref=main
+          if [ "$BRANCH" != main ] && git ls-remote --exit-code --heads \
+              https://github.com/darkpandawarrior/cv-siddharth-kmp.git "refs/heads/$BRANCH" >/dev/null; then
+            ref="$BRANCH"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "check:generated compares against cv-siddharth-kmp@$ref (this branch: $BRANCH)" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
         with:
           repository: darkpandawarrior/cv-siddharth-kmp
+          ref: ${{ steps.twin.outputs.ref }}
           path: cv-siddharth-kmp-checkout
       - name: Put the twin where the scripts expect it
         run: mv cv-siddharth-kmp-checkout ../cv-siddharth-kmp

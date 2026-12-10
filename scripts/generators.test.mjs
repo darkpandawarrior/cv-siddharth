@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-import { GENERATORS, root } from "./generators.mjs";
+import { GENERATORS, REGEN_SKIP, regenOrder, root } from "./generators.mjs";
 
 /**
  * The gate this whole file exists for: scripts/generators.mjs claims to be
@@ -116,4 +116,30 @@ it("refreshes the ops perimeter after history and system graph, before Kotlin", 
     expect(ids.indexOf(source), source).toBeLessThan(ids.indexOf("ops"));
   }
   expect(ids.indexOf("ops")).toBeLessThan(ids.indexOf("kotlin-data"));
+});
+
+describe("npm run regen order", () => {
+  const order = regenOrder().map((g) => g.id);
+
+  it("runs the stamped generators check:generated leaves out, and no network node", () => {
+    expect(order).toEqual(expect.arrayContaining(["ops", "sitemap", "system-graph", "world-plate", "kotlin-data"]));
+    const kinds = new Set(regenOrder().map((g) => g.kind));
+    expect([...kinds].sort()).toEqual(["local", "sibling"]);
+  });
+
+  it("leaves out only what REGEN_SKIP names", () => {
+    for (const id of Object.keys(REGEN_SKIP)) expect(order).not.toContain(id);
+  });
+
+  it("runs every producer before the node that reads its output", () => {
+    const byOutput = new Map(regenOrder().flatMap((g) => g.outputs.map((o) => [o, g.id])));
+    for (const g of regenOrder()) {
+      for (const input of g.inputs) {
+        const producer = byOutput.get(input);
+        if (producer && producer !== g.id) expect(order.indexOf(producer), `${producer} before ${g.id}`).toBeLessThan(order.indexOf(g.id));
+      }
+    }
+    expect(order.indexOf("ops")).toBeGreaterThan(order.indexOf("lanes"));
+    expect(order.indexOf("kotlin-data")).toBeGreaterThan(order.indexOf("ops"));
+  });
 });

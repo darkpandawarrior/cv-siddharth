@@ -44,6 +44,7 @@ jobs:
     # where `playwright install --with-deps` (1.65.2) dies with "E: Unable to locate package
     # fonts-unifont" (exit 100) before a single spec runs. Which shards got it varied run to run
     # (e2e 1, 2 and others), so it read as flake. The Lighthouse budgets below were calibrated on 24.04.
+    # runner-pin: ubuntu-26.04 breaks playwright --with-deps (fonts-unifont); see above
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -75,6 +76,7 @@ jobs:
     # where `playwright install --with-deps` (1.65.2) dies with "E: Unable to locate package
     # fonts-unifont" (exit 100) before a single spec runs. Which shards got it varied run to run
     # (e2e 1, 2 and others), so it read as flake. The Lighthouse budgets below were calibrated on 24.04.
+    # runner-pin: ubuntu-26.04 breaks playwright --with-deps (fonts-unifont); see above
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
