@@ -100,6 +100,10 @@ for (const { vp, width, height } of VIEWPORTS) {
         // "Life journey film") read as missing at 390. Wait for the topbar, then open the menu.
         await page.locator("[data-globe-topbar] > div:last-child").waitFor({ state: "attached", timeout: 30_000 });
         const controls = page.locator("[data-hud-overflow] > summary");
+        // Below 640 the HUD collapses into this menu, which mounts after the topbar: with the CPU
+        // throttled 6x (the CI runner's pace) isVisible() ran before it existed, the click was
+        // skipped and both entries stayed inside a closed <details> with no box.
+        if (width < 640) await controls.waitFor({ state: "visible", timeout: 20_000 });
         if (await controls.isVisible()) await controls.click();
         // Attached is not enough: at 390 the entries first portal into the topbar (hidden by CSS
         // there) and move into the overflow menu once it resolves, so wait until the audit itself
