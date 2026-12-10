@@ -311,7 +311,7 @@ const STORY_MANIFEST = [
   // hang off the harness; unreal-builder also inherits Stutter's verification gates.
   { id: "outbox-demo", label: "Outbox demo", sub: "offline-first field app", r: 12, color: GREEN, target: "#project/outbox-demo" },
   { id: "agent-harness", label: "Agent harness", sub: "one layer, three CLIs", r: 12, color: PURPLE, target: "#project/agent-harness" },
-  { id: "github-repo-finder", label: "GithubRepoFinder", sub: "early app", r: 10, color: GREEN, target: "#project/github-repo-finder" },
+  { id: "github-repo-finder", label: "Trove", sub: "KMP app", r: 10, color: GREEN, target: "#project/github-repo-finder" },
   { id: "unreal-builder", label: "unreal-builder", sub: "scaffold", r: 10, color: PURPLE, target: "#project/unreal-builder" },
   { id: "harness-eval", label: "harness-eval", sub: "pre-release", r: 10, color: PURPLE, target: "#project/harness-eval" },
   { id: "experience", label: "Experience", r: 11, color: CYAN, target: "#experience" },

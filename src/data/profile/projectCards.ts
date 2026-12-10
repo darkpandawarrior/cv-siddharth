@@ -372,28 +372,30 @@ export const projectCards: ProjectCard[] = [
   },
   {
     "slug": "github-repo-finder",
-    "name": "GithubRepoFinder",
-    "tagline": "A 2023 GitHub search app, planned as the KMP toolkit showcase.",
-    "description": "A small Android app against the GitHub Search API: search, sort and page through repositories, with an online check before each request. XML views, ViewModel and LiveData, Retrofit and coroutines. It has no tests and is the oldest repo here. I plan to rebuild it on kmp-app-template as a showcase with one screen per toolkit module, keeping only what I learned about the API.",
+    "name": "Trove",
+    "tagline": "Find GitHub repositories, keep the ones you want, read them with no connection.",
+    "description": "A Kotlin Multiplatform app for Android, iOS, desktop and the web, rebuilt in December 2026 from a 2023 Android search prototype that was called GithubRepoFinder. Discover shows what is trending, a repository page renders the README, and Keep stores the README, languages and last commits on the device so the page reopens with no connection. Shelves, notes and a side-by-side compare work offline too. It is also the showcase app of kmp-toolkit: sixteen toolkit modules each run on a live screen behind Settings.",
     "hasDetail": false,
-    "repoUrl": "https://github.com/darkpandawarrior/GithubRepoFinder",
+    "repoUrl": "https://github.com/darkpandawarrior/Trove",
     "stack": [
-      "Kotlin",
-      "Android Views",
-      "ViewModel + LiveData",
-      "Retrofit",
-      "Coroutines"
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Navigation 3",
+      "Room 3",
+      "Ktor",
+      "kmp-toolkit"
     ],
     "highlights": [
-      "About 1,300 lines of Kotlin in a plain MVVM shape: activity, view model, repository, Retrofit service.",
-      "Learned the Search API limits the hard way: 1,000 results per query and 10 requests a minute unauthenticated. The rebuild keeps those.",
-      "Honest status: an early proof of concept. The rebuild is decided and not started."
+      "Local first: Keep writes the row and its outbox entry in one transaction, and a kept repository carries its own snapshot, so reopening it makes no requests. I restarted the Android build with the radios off and the kept page opened from the device.",
+      "Counts its own requests against GitHub's anonymous limits (10 searches a minute, 60 other requests an hour) and shows what is left, so a limit reads as a message and not as a failure.",
+      "Trending is repositories created in a window, ranked by stars, because GitHub search cannot rank by stars gained. The screen says so instead of implying a velocity it cannot measure.",
+      "A Roborazzi baseline for every screen in day and night, plus a database migration test against real SQLite for the rows the first build saved."
     ],
-    "status": "Early app · rebuild planned",
+    "status": "Active · open source",
     "badges": [
-      "Kotlin",
-      "Android",
-      "Early work",
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Offline-first",
       "Open source"
     ],
     "tier": 2
