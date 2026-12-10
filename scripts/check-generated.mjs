@@ -60,7 +60,8 @@ import { dirtyState } from "./lib/generated-state.mjs";
 import { CHECK_DETERMINISTIC as DETERMINISTIC } from "./generators.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const KMP = join(root, "..", "cv-siddharth-kmp");
+// Same variable gen-kotlin-data.mjs writes to, so the twin this compares is the twin it regenerated.
+const KMP = process.env.CV_SIDDHARTH_KMP_ROOT ?? join(root, "..", "cv-siddharth-kmp");
 
 // ORDER IS LOAD-BEARING: gen-kotlin-data reads the corpora the others write,
 // so running it first emits Kotlin from a stale source and the check then
@@ -70,6 +71,14 @@ const KMP = join(root, "..", "cv-siddharth-kmp");
 // scripts/generators.mjs's topological sort over the real inputs/outputs
 // declared there, so parity with the other two consumers (package.json's
 // build chain, refresh.mjs's STEPS) is structural, not a claim in a comment.
+
+/** The exact command that repairs a failure, with the env this run used so it points at the same twin. */
+function regenCommand() {
+  const env = ["CV_REPOS_ROOT", "CV_SIDDHARTH_KMP_ROOT"]
+    .filter((k) => process.env[k])
+    .map((k) => `${k}=${JSON.stringify(process.env[k])}`);
+  return [...env, "npm run regen"].join(" ");
+}
 
 /** Repos this checks. The second is the whole reason the guard exists. */
 const REPOS = [
@@ -132,9 +141,13 @@ if (moved.length) {
   console.error(
     "check-generated: a committed artifact disagrees with its generator.\n\n" +
       moved.map((m) => "  " + m).join("\n") +
-      "\n\nRun the generators and commit the result. If one of these is not\n" +
-      "actually deterministic, take it out of DETERMINISTIC in this file and\n" +
-      "say why, rather than committing churn on every run.\n",
+      "\n\nFix: run this, then commit the site diff here and the twin diff in\n" +
+      "cv-siddharth-kmp (use the SAME branch name in both, see CONTRIBUTING.md):\n\n" +
+      `  ${regenCommand()}\n\n` +
+      "It runs every offline generator in dependency order, including the stamped\n" +
+      "ones this check skips (gen-ops). If one of the files above is not actually\n" +
+      "deterministic, take it out of DETERMINISTIC (scripts/generators.mjs) and say\n" +
+      "why, rather than committing churn on every run.\n",
   );
   process.exit(1);
 }

@@ -392,7 +392,14 @@ for (const g of GENERATORS) {
  * production — this is a real topological sort, not a comment asserting one.
  */
 export function stageOrder(stage) {
-  const nodes = GENERATORS.filter((g) => stage in g.stages);
+  return orderNodes(
+    GENERATORS.filter((g) => stage in g.stages),
+    (g) => g.stages[stage],
+    `stage "${stage}"`,
+  );
+}
+
+function orderNodes(nodes, position, label) {
   const byOutput = new Map();
   for (const g of nodes) for (const out of g.outputs) byOutput.set(out, g.id);
 
@@ -409,7 +416,7 @@ export function stageOrder(stage) {
   }
 
   const byId = new Map(nodes.map((g) => [g.id, g]));
-  const byPosition = (a, b) => a.stages[stage] - b.stages[stage];
+  const byPosition = (a, b) => position(a) - position(b);
   const ready = nodes.filter((g) => indegree.get(g.id) === 0).sort(byPosition);
   const order = [];
   while (ready.length) {
@@ -425,9 +432,35 @@ export function stageOrder(stage) {
   }
   if (order.length !== nodes.length) {
     const stuck = nodes.filter((g) => !order.includes(g)).map((g) => g.id);
-    throw new Error(`generators.mjs: unresolved dependency (cycle?) in stage "${stage}": ${stuck.join(", ")}`);
+    throw new Error(`generators.mjs: unresolved dependency (cycle?) in ${label}: ${stuck.join(", ")}`);
   }
   return order;
+}
+
+/**
+ * Generators `npm run regen` must NOT run, each with the reason. Everything else that is
+ * kind local or sibling and sits in any pipeline stage runs, in dependency order, INCLUDING
+ * the stamped ones check-generated.mjs leaves out of DETERMINISTIC (gen-ops, gen-system-graph,
+ * gen-sitemap, gen-world-plate): regen is "make the committed files current", not "prove them
+ * deterministic", so a wall-clock stamp is the point, not a defect.
+ */
+export const REGEN_SKIP = {
+  "project-heroes": "re-encodes PNGs and the encoder is not byte-stable: eight binary diffs from identical pixels",
+  images: "AVIF/WebP siblings are gitignored, so nothing committed derives from it; sharp over ~190 rasters costs minutes (prebuild runs it)",
+  og: "renders PNG images (public/projects/*/og.png): binary churn, and no data file derives from it",
+};
+
+/**
+ * Every generator `npm run regen` runs, topologically sorted over real inputs/outputs. Network
+ * and private-env nodes are out (a regen must be offline and hermetic on a bare checkout);
+ * sibling nodes are in because they degrade to "keep committed figures" when a repo is absent.
+ * Tie-break: refresh position, else build position, else check position after both.
+ */
+export function regenOrder() {
+  const nodes = GENERATORS.filter(
+    (g) => (g.kind === "local" || g.kind === "sibling") && Object.keys(g.stages).length > 0 && !(g.id in REGEN_SKIP),
+  );
+  return orderNodes(nodes, (g) => g.stages.refresh ?? 100 + (g.stages.build ?? 100 + (g.stages.check ?? 0)), "regen");
 }
 
 /** package.json's prebuild/predev derive from this via scripts/run-pipeline.mjs. */

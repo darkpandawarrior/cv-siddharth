@@ -68,6 +68,7 @@
     "gen:terrain": "node scripts/world-v2/gen-terrain.mjs",
     "gen:world-models": "node scripts/gen-world-models.mjs",
     "capture:globe-plate": "node scripts/capture-globe-plate.mjs",
+    "regen": "node scripts/regen.mjs",
     "check:generated": "node scripts/check-generated.mjs",
     "check:freshness": "node scripts/check-freshness.mjs",
     "check:answers": "node scripts/check-answers.mjs",
