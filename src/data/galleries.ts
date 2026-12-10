@@ -166,6 +166,31 @@ export const galleries: Record<string, string[]> = {
     "https://darkpandawarrior.github.io/cv/projects/gaddi/screenshots/tutorial_coup_phone.png",
     "https://darkpandawarrior.github.io/cv/projects/gaddi/screenshots/tutorial_intro.png"
   ],
+  "github-repo-finder": [
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/compare_light.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/desktop_discover_light.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/desktop_repo_dark.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/desktop_trove_dark.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/desktop_trove_light.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/discover_dark.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/discover_light.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/discover_offline_light.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/hero.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/repo_kept_dark.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/repo_kept_light.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/repo_offline_light.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/trove_dark.png",
+    "https://darkpandawarrior.github.io/cv/projects/github-repo-finder/screenshots/trove_light.png"
+  ],
+  "kmp-family": [
+    "https://darkpandawarrior.github.io/cv/projects/kmp-family/screenshots/field_ops_01_today.png",
+    "https://darkpandawarrior.github.io/cv/projects/kmp-family/screenshots/field_ops_02_offline_saved.png",
+    "https://darkpandawarrior.github.io/cv/projects/kmp-family/screenshots/field_ops_05_sync_activity.png",
+    "https://darkpandawarrior.github.io/cv/projects/kmp-family/screenshots/field_ops_06_conflict.png",
+    "https://darkpandawarrior.github.io/cv/projects/kmp-family/screenshots/field_ops_09_tablet_two_pane.png",
+    "https://darkpandawarrior.github.io/cv/projects/kmp-family/screenshots/field_ops_12_recount.png",
+    "https://darkpandawarrior.github.io/cv/projects/kmp-family/screenshots/field_ops_16_chaos_sync.png"
+  ],
   "outbox-demo": [
     "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/chaos_sync_screen.png",
     "https://darkpandawarrior.github.io/cv/projects/outbox-demo/screenshots/conflict_screen.png",

@@ -1423,6 +1423,17 @@ export const projects: Project[] = [
     ],
     status: "Active · Apache-2.0 · vendored across 5 repos",
     badges: ["Kotlin Multiplatform", `${projectStats.foundation.modules} modules`, `${projectStats.foundation.conventionPlugins} convention plugins`, "Apache-2.0"],
+    // Real captures of kmp-toolkit's field-ops sample app, the toolkit's own
+    // consumer of offline-sync, the outbox and the design system. Not mock-ups.
+    screens: [
+      { file: "field_ops_09_tablet_two_pane.png", caption: "field-ops sample, tablet: task list and detail side by side, from the toolkit's design system" },
+      { file: "field_ops_01_today.png", caption: "field-ops sample: Today, read from the phone's own database" },
+      { file: "field_ops_02_offline_saved.png", caption: "field-ops sample: saved offline, waiting in the outbox" },
+      { file: "field_ops_05_sync_activity.png", caption: "field-ops sample: Activity, what the sync engine did and what each answer means" },
+      { file: "field_ops_06_conflict.png", caption: "field-ops sample: a conflict, the server's version kept and said in words" },
+      { file: "field_ops_12_recount.png", caption: "field-ops sample: two people took the last units, so the system opens a recount" },
+      { file: "field_ops_16_chaos_sync.png", caption: "field-ops sample: a flaky network, retried and none doubled" },
+    ],
     detail: {
       overview:
         "The KMP toolkit family is three decoupled repos (kmp-toolkit, kmp-build-logic and kmp-app-template) instead of one \"platform\" repo, so that using one of them never means dragging the other two along. None of the three were designed up front: each exists because a second consumer needed something the first one already had, and extracting it once was cheaper than copy-pasting it again. The family is vendored into Doori, PaymentsLab-KMP, Candidai, Gaddi and this portfolio's own Compose Multiplatform twin via Gradle includeBuild, so a fix or a version bump lands once and every consumer picks it up on its own schedule.",
@@ -1715,6 +1726,76 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", url: "https://github.com/darkpandawarrior/Trove" }],
     status: "Active · open source",
     badges: ["Kotlin Multiplatform", "Compose Multiplatform", "Offline-first", "Open source"],
+    icon: "/projects/github-repo-finder/brand/trove-icon.svg",
+    targets: [
+      {
+        platform: "Android",
+        deviceFrame: "phone",
+        screens: ["discover_light.png", "repo_kept_light.png", "trove_light.png", "compare_light.png", "discover_offline_light.png", "repo_offline_light.png", "discover_dark.png", "repo_kept_dark.png", "trove_dark.png"],
+        note: "Renders of the real screens from the repository's screenshot tests, same Compose code the app runs, day then night. Sample repositories, not a live feed.",
+      },
+      {
+        platform: "Desktop",
+        deviceFrame: "desktop",
+        screens: ["desktop_trove_light.png", "desktop_discover_light.png", "desktop_repo_dark.png", "desktop_trove_dark.png"],
+        note: "The same shared UI in a desktop window, day and night.",
+      },
+    ],
+    screens: [
+      { file: "hero.png", caption: "Discover, a repository page and the Trove, day and night" },
+      { file: "discover_light.png", caption: "Discover: repositories created in the last 7 days, most stars first" },
+      { file: "repo_kept_light.png", caption: "A kept repository: shelf, note and a saved copy dated 10 Dec" },
+      { file: "trove_light.png", caption: "Your Trove: readable with no connection, one change waiting to send" },
+      { file: "compare_light.png", caption: "Compare: stars, forks, issues and the best value in a row marked in words" },
+      { file: "discover_offline_light.png", caption: "No connection: Discover says what needs the network and points to the Trove" },
+      { file: "repo_offline_light.png", caption: "A repository you never kept says what it needs, instead of failing" },
+      { file: "discover_dark.png", caption: "Discover at night" },
+      { file: "repo_kept_dark.png", caption: "A kept repository at night" },
+      { file: "trove_dark.png", caption: "Your Trove at night" },
+      { file: "desktop_trove_light.png", caption: "Desktop window: your Trove, day" },
+      { file: "desktop_discover_light.png", caption: "Desktop window: Discover, day" },
+      { file: "desktop_repo_dark.png", caption: "Desktop window: a repository page, night" },
+      { file: "desktop_trove_dark.png", caption: "Desktop window: your Trove, night" },
+    ],
+    detail: {
+      overview:
+        "Trove finds GitHub repositories, lets you read them properly, and keeps the ones you choose on your device with their README, so you can open them again on a plane. There is no account, no sign-in and no server of mine. One Kotlin Multiplatform codebase builds the Android, iOS, desktop and web apps. It began in 2023 as GithubRepoFinder, an Android search prototype, and was rebuilt in December 2026.",
+      problem:
+        "A repository you want to come back to is a tab or a star you will not reopen, and the page you reopen needs a connection to say anything at all. Starring also needs an account, and most readers never sign in.",
+      decision:
+        "Make keeping the feature. One press on Keep stores the repository, its README, its languages and its last commits on the device, and the kept page reads from that copy and makes no requests. Offline is a state with words, not an error.",
+      outcome:
+        "A kept repository reopens in full with the radios off, and the screens say what still needs the network. I restarted the Android build with the radios off and the kept page opened from the device.",
+      outcomeScreenshot: "trove_light.png",
+      sections: [
+        {
+          heading: "Discover",
+          body: "Trending repositories for today, this week or this month, filtered by language, with a grid of topics and plain search. Trending here means repositories created in that window, ranked by stars, because GitHub search cannot rank by stars gained. The screen says so instead of implying a velocity it cannot measure.",
+        },
+        {
+          heading: "Keep, then read it with no connection",
+          body: "A repository page renders the README, a language bar, the last five commits, topics and the numbers. Keep stores all of it on the device. Put the repository on a shelf (To read, To try, Reference, or your own) and write a note. Shelves and notes still edit with no connection, and two or three kept repositories sit side by side in Compare.",
+        },
+        {
+          heading: "Local first, one transaction",
+          body: "Keeping, shelving and noting write a Room 3 row and an outbox entry in one transaction, drained by the toolkit's offline-sync engine. Starring on GitHub is the only operation that ever leaves the device, it is off by default, and a star that needs the network waits in a visible queue instead of being lost.",
+        },
+        {
+          heading: "Limits that read as messages",
+          body: "The app counts its own requests against GitHub's anonymous limits (10 searches a minute, 60 other requests an hour) and shows what is left in Settings, so a limit arrives as a message and never as a failure. The only host it talks to is api.github.com, and it fetches no images.",
+        },
+        {
+          heading: "The screens are the tests",
+          body: "Every screenshot on this page is a Roborazzi render of the real Compose screens, day and night, not a mock-up. Beside them sit ViewModel, repository, query and compare tests on the JVM against real SQLite, and a database migration test for the rows the first build saved.",
+        },
+      ],
+      techStack: [
+        { group: "Shared app", items: ["Kotlin Multiplatform", "Compose Multiplatform", "Navigation 3", "One App() for four platforms"] },
+        { group: "Data", items: ["Room 3 (KMP)", "Ktor", "kmp-toolkit offline-sync outbox"] },
+        { group: "Tests", items: ["JVM tests on real SQLite", "Roborazzi baselines, day and night", "Migration test"] },
+      ],
+      extraLinks: [{ label: "kmp-toolkit, the libraries Trove is built on", url: "#project/kmp-family" }],
+    },
   },
   {
     slug: "unreal-builder",
