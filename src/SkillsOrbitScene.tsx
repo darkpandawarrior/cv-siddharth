@@ -115,6 +115,13 @@ function Orbit({ active, onSelect, onSelectItem }: { active: string | null; onSe
   const [visible, setVisible] = useState<Set<string>>(() => new Set(POINTS.map((p) => p.item)));
   const lastCheck = useRef(0);
   const size = useThree((s) => s.size);
+  // drei's <Html> mounts into `portal || events.connected || gl.domElement.parentNode`, and its mount
+  // effect re-runs when that target changes. The first render sees one target and a later render sees
+  // the connected event source, so each label built a second React root on the SAME element while the
+  // first root's unmount was still queued. The queued unmount then removed a child the second root had
+  // already cleared: an uncaught NotFoundError (removeChild) on `/`, reproduced under a 6x CPU
+  // throttle on slow machines and not at all on fast ones. Labels wait until the target is settled.
+  const labelTarget = useThree((s) => s.events.connected);
 
   useFrame(({ clock, camera }) => {
     if (clock.elapsedTime - lastCheck.current < FACING_CHECK_INTERVAL) return;
@@ -162,7 +169,7 @@ function Orbit({ active, onSelect, onSelectItem }: { active: string | null; onSe
             <Suspense fallback={null}>
               <SkillMarker pos={p.pos} color={color} />
             </Suspense>
-            {visible.has(p.item) && (
+            {labelTarget && visible.has(p.item) && (
               <Html position={p.pos} center distanceFactor={6.5} zIndexRange={[10, 0]}>
                 <button
                   onClick={() => { onSelect(p.group); onSelectItem?.(p.item); }}

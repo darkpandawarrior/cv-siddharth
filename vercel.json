@@ -9,6 +9,11 @@
   ],
   "redirects": [
     {
+      "source": "/projects",
+      "destination": "/#projects",
+      "permanent": false
+    },
+    {
       "source": "/p/resume",
       "destination": "/resume",
       "permanent": true

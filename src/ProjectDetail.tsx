@@ -180,6 +180,31 @@ function Mermaid({ code, id, accent = "#3ddc84", card = "#10231a" }: { code: str
   return <div className="mermaid-wrap flex justify-center overflow-x-auto" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
+/** One architecture diagram. When it carries a `compactCode`, that shows first and a button swaps in
+ *  the full diagram (the full one is evidence, so it stays one click away, never removed). */
+function DiagramCard({ diagram, id, accent, card }: { diagram: { title: string; code: string; compactCode?: string; fullLabel?: string }; id: string; accent?: string; card?: string }) {
+  const [showAll, setShowAll] = useState(false);
+  const compact = diagram.compactCode !== undefined;
+  const code = compact && !showAll ? diagram.compactCode! : diagram.code;
+  return (
+    <div className="panel reveal card-elevated p-5">
+      <h3 className="mb-4 text-sm font-semibold text-zinc-200">{diagram.title}</h3>
+      {/* The mode is part of the id: mermaid.render() wants a fresh element id per render. */}
+      <Mermaid code={code} id={`${id}-${compact && !showAll ? "top" : "all"}`} accent={accent} card={card} />
+      {compact && (
+        <button
+          type="button"
+          onClick={() => setShowAll((v) => !v)}
+          aria-expanded={showAll}
+          className="mt-4 rounded-full border border-line px-4 py-2 text-sm font-semibold text-zinc-300 transition hover:border-accent hover:text-accent"
+        >
+          {showAll ? "Show fewer" : (diagram.fullLabel ?? "Show all")}
+        </button>
+      )}
+    </div>
+  );
+}
+
 /** Share the project via its SSR'd /project/<slug> route — the URL whose
  *  canonical + OG card are this project's own. Uses the native share sheet on
  *  mobile, clipboard everywhere else. */
@@ -823,10 +848,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                 kmp-family's mismatched one. */}
             <div className="grid items-start gap-6 lg:grid-cols-2">
               {d.diagrams.map((dg, i) => (
-                <div key={dg.title} className="panel reveal card-elevated p-5">
-                  <h3 className="mb-4 text-sm font-semibold text-zinc-200">{dg.title}</h3>
-                  <Mermaid code={dg.code} id={`mmd-${slug}-${i}`} accent={t?.accent} card={t?.card} />
-                </div>
+                <DiagramCard key={dg.title} diagram={dg} id={`mmd-${slug}-${i}`} accent={t?.accent} card={t?.card} />
               ))}
             </div>
           </div>

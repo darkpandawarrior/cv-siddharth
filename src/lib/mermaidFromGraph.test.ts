@@ -49,3 +49,27 @@ describe("mermaidFromGraph", () => {
     expect(mermaidFromGraph(fixture)).toBe(mermaidFromGraph(fixture));
   });
 });
+
+describe("mermaidFromGraph compact view", () => {
+  const many: KmpGraph = {
+    ...fixture,
+    modules: Array.from({ length: 20 }, (_, i) => ({
+      id: `mod${i}`,
+      usedBy: i % 5 === 0 ? [{ app: "doori", firstMonth: "2026-01" }, { app: "portfolio", firstMonth: "2026-03" }] : [],
+    })),
+  };
+
+  it("keeps the most adopted modules, says how many it left out, and leaves the full graph unchanged", () => {
+    const full = mermaidFromGraph(many);
+    const compact = mermaidFromGraph(many, { maxModules: 6 });
+    expect(compact.match(/m_mod\d+\[/g)).toHaveLength(6);
+    for (const kept of ["mod0", "mod5", "mod10", "mod15"]) expect(compact).toContain(`m_${kept}[`);
+    expect(compact).toContain('more["+ 14 more modules · show all 20"]');
+    expect(full.match(/m_mod\d+\[/g)).toHaveLength(20);
+    expect(full).not.toContain("more[");
+  });
+
+  it("is the full graph when the limit covers every module", () => {
+    expect(mermaidFromGraph(many, { maxModules: 20 })).toBe(mermaidFromGraph(many));
+  });
+});
