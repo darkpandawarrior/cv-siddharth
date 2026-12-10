@@ -17,7 +17,7 @@ export interface Provider {
   status: string;
 }
 
-export const generatedAt = "2026-12-09";
+export const generatedAt = "2026-12-11";
 
 export const ARCHETYPES = [
   {

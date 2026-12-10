@@ -14,7 +14,7 @@ export const projectStats = {
   },
   "doori": {
     "modules": 36,
-    "composedModules": 16,
+    "composedModules": 18,
     "features": 13,
     "cores": 12,
     "dbVersion": 50,
@@ -36,12 +36,14 @@ export const projectStats = {
       "security",
       "settings",
       "llm-chat",
-      "designsystem"
+      "designsystem",
+      "designsystem-ai",
+      "designsystem-payments"
     ]
   },
   "paymentslab-kmp": {
     "modules": 17,
-    "composedModules": 31,
+    "composedModules": 33,
     "providers": 0,
     "features": 4,
     "cores": 9,
@@ -57,6 +59,8 @@ export const projectStats = {
       "security",
       "network",
       "designsystem",
+      "designsystem-ai",
+      "designsystem-payments",
       "result",
       "ai",
       "ai-testing",
@@ -88,7 +92,7 @@ export const projectStats = {
   "gaddi": {
     "modules": 15,
     "screenshots": 61,
-    "composedModules": 11,
+    "composedModules": 12,
     "substitutedModules": [
       "mvi-core",
       "common",
@@ -100,7 +104,8 @@ export const projectStats = {
       "llm-chat",
       "result",
       "ai-testing",
-      "designsystem"
+      "designsystem",
+      "designsystem-ai"
     ]
   }
 } as const;
@@ -121,11 +126,12 @@ export const kmpAdoption = {
     ]
   },
   "portfolio": {
-    "composedModules": 3,
+    "composedModules": 4,
     "substitutedModules": [
       "network",
       "result",
-      "llm-chat"
+      "llm-chat",
+      "designsystem"
     ]
   }
 } as const;
