@@ -35,7 +35,7 @@ export const perimeter = [
   },
   {
     "file": "kmpGraph.ts",
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-10",
     "slaDays": 45,
     "generator": "npm run gen:stats"
   },
@@ -53,7 +53,7 @@ export const perimeter = [
   },
   {
     "file": "projectStats.ts",
-    "generatedAt": "2026-11-17",
+    "generatedAt": "2026-12-10",
     "slaDays": 21,
     "generator": "npm run gen:stats"
   },
@@ -283,4 +283,4 @@ export const drift: Drift[] = [
   }
 ];
 
-export const opsGeneratedAt = "2026-12-09";
+export const opsGeneratedAt = "2026-12-10";

@@ -136,12 +136,18 @@ test.describe('W11A touch', () => {
     const seam = page.locator('[data-globe-compare-divider]');
     await target(seam); await target(page.getByRole('button', { name: 'Exit compare' }));
     const before = await seam.getAttribute('aria-valuenow');
-    let lastCamera = '';
+    // The camera eases toward its target exponentially, so its fourth decimal keeps moving for
+    // seconds: measured 72.8845 -> 72.8769 over eight 600 ms polls (about 5.4 s) on the software
+    // renderer, which is why an exact-equality poll with a 5 s limit never settled. Settled here
+    // means moved less than 0.0003 deg since the last poll; the geometric tail after that is
+    // under the 0.001 deg drift tolerance asserted below. 15 s is the measured 5.4 s plus runner slack.
+    let lastLat = Number.NaN, lastLon = Number.NaN;
     await expect.poll(() => {
       const params = new URL(page.url()).searchParams;
-      const camera = `${params.get('lat')}:${params.get('lon')}`;
-      const settled = camera === lastCamera; lastCamera = camera; return settled;
-    }, { intervals: [600], timeout: 5000 }).toBe(true);
+      const lat = Number(params.get('lat')), lon = Number(params.get('lon'));
+      const settled = Math.abs(lat - lastLat) < 0.0003 && Math.abs(lon - lastLon) < 0.0003;
+      lastLat = lat; lastLon = lon; return settled;
+    }, { intervals: [600], timeout: 15_000 }).toBe(true);
     const camera = new URL(page.url()).searchParams;
     const box = (await seam.boundingBox())!;
     const client = await page.context().newCDPSession(page);

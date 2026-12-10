@@ -937,7 +937,10 @@ function Projects() {
             );
             return (
               <li key={p.slug}>
-                {p.detail ? (
+                {/* A private project has no outbound link, but every project has its own /project page.
+                    Without this branch the row became an <a> with no href, which failed Lighthouse's
+                    crawlable-anchors audit (SEO 0.92 against the 0.95 gate) for three rows. */}
+                {p.detail || !href ? (
                   <Link to="/project/$slug" params={{ slug: p.slug }} className="project-index-row">{inner}</Link>
                 ) : (
                   <a href={href} target="_blank" rel="noreferrer" className="project-index-row">{inner}</a>

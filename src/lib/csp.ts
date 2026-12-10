@@ -49,8 +49,11 @@ export const CSP_DIRECTIVES: Readonly<Record<string, readonly string[]>> = {
     // playhtml (the shared-interaction layer every room mounts) injects its
     // own <link rel=stylesheet> from its own CDN at runtime — not a choice
     // this app's source makes, so it can't be routed same-origin without
-    // forking the package.
+    // forking the package. It moved from unpkg to jsDelivr (playhtml/dist/style.css),
+    // which tripped e2e/csp.spec.ts on every route that mounts the shared layer;
+    // unpkg stays until a pinned release is confirmed off it.
     "https://unpkg.com",
+    "https://cdn.jsdelivr.net",
   ],
   "img-src": [
     "'self'",

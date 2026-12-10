@@ -47,30 +47,33 @@ test("orbiting the constellation never leaves two visible labels overlapping", a
   await page.mouse.down();
   await page.mouse.move(bounds!.x + bounds!.width / 2 + 200, bounds!.y + bounds!.height / 2, { steps: 20 });
   await page.mouse.up();
-  await page.waitForTimeout(400);
-
   // [data-story-node-label], not a bare "span" — the page also has legend,
   // chip-row and EvidenceChip spans below the canvas that a plain selector
   // catches too, none of which the collision system manages or this test
   // means to assert about.
-  const rects = await page.locator("#map [data-story-node-label]").evaluateAll((spans) =>
-    spans
-      .filter((el) => getComputedStyle(el).visibility !== "hidden")
-      .map((el) => el.getBoundingClientRect())
-      .map((r) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom })),
-  );
-  expect(rects.length).toBeGreaterThan(0);
-
-  const overlaps = (a: (typeof rects)[number], b: (typeof rects)[number]) =>
-    a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-
-  const collisions: string[] = [];
-  for (let i = 0; i < rects.length; i++) {
-    for (let j = i + 1; j < rects.length; j++) {
-      if (overlaps(rects[i], rects[j])) collisions.push(`${i}<->${j}`);
+  //
+  // Polled, not read once after a fixed 400 ms: the collision pass runs every 150 ms and then
+  // needs a render to apply, which on a slow runner can take longer than the old fixed wait and
+  // leave a stale frame with two visible labels overlapping (shard 16 failed this spec on CI).
+  // The claim is that the pass converges to zero overlaps, so wait for that.
+  const overlapping = async () => {
+    const rects = await page.locator("#map [data-story-node-label]").evaluateAll((spans) =>
+      spans
+        .filter((el) => getComputedStyle(el).visibility !== "hidden")
+        .map((el) => el.getBoundingClientRect())
+        .map((r) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom })),
+    );
+    expect(rects.length).toBeGreaterThan(0);
+    const collisions: string[] = [];
+    for (let i = 0; i < rects.length; i++) {
+      for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i], b = rects[j];
+        if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) collisions.push(`${i}<->${j}`);
+      }
     }
-  }
-  expect(collisions, `overlapping visible labels after orbit: ${collisions.join(", ")}`).toEqual([]);
+    return collisions;
+  };
+  await expect.poll(overlapping, { message: "overlapping visible labels after orbit", timeout: 15_000 }).toEqual([]);
 });
 
 test("at 390 the map falls back to the 2D canvas and stays legible, no overlapping chip-row links", async ({ page }) => {
