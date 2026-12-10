@@ -101,7 +101,15 @@ for (const { vp, width, height } of VIEWPORTS) {
         await page.locator("[data-globe-topbar] > div:last-child").waitFor({ state: "attached", timeout: 30_000 });
         const controls = page.locator("[data-hud-overflow] > summary");
         if (await controls.isVisible()) await controls.click();
-        await page.locator("[data-story-entry-compact]").first().waitFor({ state: "attached", timeout: 15_000 });
+        // Attached is not enough: at 390 the entries first portal into the topbar (hidden by CSS
+        // there) and move into the overflow menu once it resolves, so wait until the audit itself
+        // can measure them, which is exactly what the assertions below depend on.
+        await expect
+          .poll(async () => {
+            const boxes = (await audit(page, false)).boxes;
+            return Math.min(boxes["globe-story-entry"]?.length ?? 0, boxes["globe-film-entry"]?.length ?? 0);
+          }, { timeout: 20_000 })
+          .toBeGreaterThan(0);
       }
       const a = await audit(page, false);
       const problems: string[] = [];
