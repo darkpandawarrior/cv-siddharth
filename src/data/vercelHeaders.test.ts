@@ -101,3 +101,21 @@ describe("the CSP allowlist tracks the code that actually reaches these origins"
     }
   });
 });
+
+/**
+ * /projects was a 404 in production while the nav and footer both link "Projects" and people type
+ * the URL. Those links are the home page's #projects section, so the typed URL goes there too.
+ */
+describe("vercel.json /projects redirect", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const config = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")) as {
+    redirects: { source: string; destination: string; permanent?: boolean }[];
+  };
+
+  it("sends /projects to the same anchor the nav and footer use", () => {
+    const rule = config.redirects.find((r) => r.source === "/projects");
+    expect(rule?.destination).toBe("/#projects");
+    // Temporary: a real /projects page may replace the anchor one day, and a 301 would be cached for good.
+    expect(rule?.permanent).toBe(false);
+  });
+});

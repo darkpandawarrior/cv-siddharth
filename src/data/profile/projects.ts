@@ -43,7 +43,9 @@ export interface ProjectDetailData {
   techStack?: { group: string; items: string[] }[];
   extraLinks?: { label: string; url: string }[];
   // Mermaid diagram sources, rendered (dark-themed) on the detail page.
-  diagrams?: { title: string; code: string }[];
+  // `compactCode` is a short version shown first; the page offers `code` (the full
+  // diagram, which is evidence) behind a "show all" toggle labelled `fullLabel`.
+  diagrams?: { title: string; code: string; compactCode?: string; fullLabel?: string }[];
   // Optional roster (e.g. Gaddi's six roles), rendered as a colour-coded grid.
   roles?: { name: string; power: string; color: string }[];
 
@@ -1499,6 +1501,10 @@ export const projects: Project[] = [
           // above once did.
           title: "Module adoption, generated from the measured graph",
           code: mermaidFromGraph(kmpGraph),
+          // 52 unconnected nodes stack into one 5,000px column at 1440 wide, a third of the page.
+          // Lead with the twelve most adopted, with the full graph one toggle away.
+          compactCode: mermaidFromGraph(kmpGraph, { maxModules: 12 }),
+          fullLabel: `Show all ${kmpGraph.modules.length} modules`,
         },
       ],
       extraLinks: [
