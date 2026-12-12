@@ -788,4 +788,4 @@ export const writing: Writing = {
   ]
 };
 
-export const writingGeneratedAt = "2026-12-10";
+export const writingGeneratedAt = "2026-12-11";

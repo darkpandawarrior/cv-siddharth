@@ -6,7 +6,7 @@
 export type ChessData = typeof chess;
 
 export const chess = {
-  "generatedAt": "2026-12-10T23:32:22.670Z",
+  "generatedAt": "2026-12-12T00:16:52.003Z",
   "username": "darkpandawarrior",
   "totals": {
     "games": 19355,
@@ -647,20 +647,21 @@ export const chess = {
     "speed": "rapid"
   },
   "puzzle": {
-    "id": "OzLhC",
-    "fen": "r1b2rk1/1p2np1p/p3p1p1/3pn3/3q4/P1N5/1PB1QPPP/R1B2RK1 w - - 0 1",
+    "id": "lagr7",
+    "fen": "r4rk1/pp1q1ppp/2n5/2p3N1/3p1P2/3P2Pb/PPPBBK1P/R2Q4 w - - 1 1",
     "solution": [
-      "f1d1",
-      "d4b6",
-      "e2e5"
+      "g3g4",
+      "h3g4",
+      "e2g4"
     ],
-    "rating": 1842,
+    "rating": 1874,
     "themes": [
-      "opening",
+      "middlegame",
       "advantage",
-      "short"
+      "short",
+      "quietMove"
     ],
-    "lastMove": "c6e5"
+    "lastMove": "d8d7"
   },
   "arc": [
     {

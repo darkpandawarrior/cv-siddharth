@@ -223,9 +223,9 @@ export const lanes: Lane[] = [
       "2026-09": 3004,
       "2026-10": 1563,
       "2026-11": 1141,
-      "2026-12": 471
+      "2026-12": 510
     },
-    "total": 13112,
+    "total": 13151,
     "peak": {
       "ym": "2026-07",
       "v": 3222
@@ -450,4 +450,4 @@ export const lanes: Lane[] = [
     }
   }
 ] as const;
-export const lanesGeneratedAt = "2026-12-10";
+export const lanesGeneratedAt = "2026-12-12";

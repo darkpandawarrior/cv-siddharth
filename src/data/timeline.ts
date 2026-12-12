@@ -25,7 +25,7 @@ export interface Timeline {
 }
 
 export const timeline: Timeline = {
-  "generatedAt": "2026-12-10T23:15:00.321Z",
+  "generatedAt": "2026-12-11T23:52:23.411Z",
   "from": "2019-01",
   "to": "2026-12",
   "months": [
@@ -773,9 +773,9 @@ export const timeline: Timeline = {
         "2026-09": 3004,
         "2026-10": 1563,
         "2026-11": 1141,
-        "2026-12": 471
+        "2026-12": 510
       },
-      "total": 13112,
+      "total": 13151,
       "milestones": [
         {
           "ym": "2026-08",
