@@ -25,7 +25,7 @@ export interface Timeline {
 }
 
 export const timeline: Timeline = {
-  "generatedAt": "2026-12-10T23:15:00.321Z",
+  "generatedAt": "2026-12-15T02:21:30.623Z",
   "from": "2019-01",
   "to": "2026-12",
   "months": [
@@ -533,9 +533,9 @@ export const timeline: Timeline = {
         "2026-09": 240,
         "2026-10": 4,
         "2026-11": 125,
-        "2026-12": 24
+        "2026-12": 34
       },
-      "total": 19355,
+      "total": 19365,
       "peak": {
         "ym": "2020-12",
         "v": 619
@@ -772,10 +772,10 @@ export const timeline: Timeline = {
         "2026-08": 1768,
         "2026-09": 3004,
         "2026-10": 1563,
-        "2026-11": 1141,
-        "2026-12": 471
+        "2026-11": 1595,
+        "2026-12": 650
       },
-      "total": 13112,
+      "total": 13745,
       "milestones": [
         {
           "ym": "2026-08",
