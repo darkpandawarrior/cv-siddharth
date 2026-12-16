@@ -99,11 +99,15 @@ export const openSource: Contribution[] = [
   { repo: "openMF/kmp-project-template", title: "fix(ci): guard the empty successful_tasks expansion in ci-prepush.sh", url: "https://github.com/openMF/kmp-project-template/pull/299", status: "merged", date: "2026-09-18", org: "openMF" },
   { repo: "openMF/mifos-passcode-cmp", title: "fix(passcode): keep the chosen length when a 6-digit confirmation fails", url: "https://github.com/openMF/mifos-passcode-cmp/pull/82", status: "open", date: "2026-08-31", org: "openMF" },
   { repo: "openMF/mifos-x-actionhub", title: "fix(deployment-status): declare appstore_issuer_id as a secret", url: "https://github.com/openMF/mifos-x-actionhub/pull/89", status: "open", date: "2026-08-31", org: "openMF" },
-  // Orca (stablyai), an agent IDE: a third, unrelated upstream. Three open PRs, none merged; the counts
+  // Orca (stablyai), an agent IDE: a third, unrelated upstream. Seven open PRs, none merged; the counts
   // on the page come from upstreamStats, and the site cites the org, not the numbers.
   { repo: "stablyai/orca", title: "feat(accounts): account field on bots and automations, resolve hook", url: "https://github.com/stablyai/orca/pull/48466", status: "open", date: "2026-11-24", org: "stablyai" },
   { repo: "stablyai/orca", title: "fix(automations): skipped prechecks no longer evict run history", url: "https://github.com/stablyai/orca/pull/52592", status: "open", date: "2026-11-29", org: "stablyai" },
   { repo: "stablyai/orca", title: "fix(automations): fold bursts of security alerts on one repo into one run", url: "https://github.com/stablyai/orca/pull/62109", status: "open", date: "2026-12-09", org: "stablyai" },
+  { repo: "stablyai/orca", title: "feat(mobile): Allow and Deny on Android agent-prompt notifications", url: "https://github.com/stablyai/orca/pull/69989", status: "open", date: "2026-12-15", org: "stablyai" },
+  { repo: "stablyai/orca", title: "feat(mobile): add a Wear OS companion", url: "https://github.com/stablyai/orca/pull/70196", status: "open", date: "2026-12-15", org: "stablyai" },
+  { repo: "stablyai/orca", title: "fix(observability): keep exit code and signal on failed git.exec spans", url: "https://github.com/stablyai/orca/pull/70339", status: "open", date: "2026-12-15", org: "stablyai" },
+  { repo: "stablyai/orca", title: "feat(plugins): agent.account.resolve hook picks the Claude account per chat", url: "https://github.com/stablyai/orca/pull/70403", status: "open", date: "2026-12-15", org: "stablyai" },
 ];
 
 export interface GrowthItem {
