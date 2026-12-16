@@ -105,7 +105,7 @@ Published so far:
 
 Each answer links the page that proves it, and it isn't restated anywhere else.
 
-- **What did he do at Dice.tech?** Senior Android Engineer (SDE-2) & Product Owner at Dice.tech (June 2023 - October 2026); was platform owner of the app behind 50k+ monthly active users (22k+ daily, platform owner at Dice.tech 2023-2026). (https://siddharth-pandalai.vercel.app/#experience)
+- **What did he do at Dice.tech?** Senior Android Engineer (SDE-2) & Product Owner at Dice.tech (June 2023 - August 2026); was platform owner of the app behind 50k+ monthly active users (22k+ daily, platform owner at Dice.tech 2023-2026). (https://siddharth-pandalai.vercel.app/#experience)
 - **What did he do to improve GPS accuracy?** Took GPS accuracy to 95%: up from 50%, by predictive dead reckoning. (https://siddharth-pandalai.vercel.app/#work)
 - **How did he reduce production crashes?** 85% crash reduction: Crashlytics + structured concurrency fixes. (https://siddharth-pandalai.vercel.app/#work)
 - **How much of the app is Jetpack Compose?** ~87% of the UI layer: 455k of 523k UI-layer LOC, verified screen by screen against the legacy XML. (https://siddharth-pandalai.vercel.app/#skills)
