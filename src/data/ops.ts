@@ -17,7 +17,7 @@ export const perimeter = [
   },
   {
     "file": "chess.ts",
-    "generatedAt": "2026-12-10",
+    "generatedAt": "2026-12-16",
     "slaDays": 21,
     "generator": "npm run gen:chess"
   },
@@ -59,7 +59,7 @@ export const perimeter = [
   },
   {
     "file": "providers.ts",
-    "generatedAt": "2026-12-12",
+    "generatedAt": "2026-12-16",
     "slaDays": 45,
     "generator": "npm run gen:providers"
   },
@@ -228,44 +228,44 @@ export const drift: Drift[] = [
   {
     "repo": "Doori",
     "upstream": "kmp-build-logic",
-    "pin": "b5cc15b",
-    "behind": null,
-    "pinnedAt": null
+    "pin": "5b20a3b",
+    "behind": 0,
+    "pinnedAt": "2026-12-16"
   },
   {
     "repo": "Doori",
     "upstream": "kmp-toolkit",
-    "pin": "7e49ea3",
-    "behind": null,
-    "pinnedAt": null
+    "pin": "d39b684",
+    "behind": 0,
+    "pinnedAt": "2026-12-16"
   },
   {
     "repo": "Gaddi",
     "upstream": "kmp-build-logic",
-    "pin": "b5cc15b",
-    "behind": null,
-    "pinnedAt": null
+    "pin": "5b20a3b",
+    "behind": 0,
+    "pinnedAt": "2026-12-16"
   },
   {
     "repo": "Gaddi",
     "upstream": "kmp-toolkit",
-    "pin": "7e49ea3",
-    "behind": null,
-    "pinnedAt": null
+    "pin": "d39b684",
+    "behind": 0,
+    "pinnedAt": "2026-12-16"
   },
   {
     "repo": "PaymentsLab-KMP",
     "upstream": "kmp-build-logic",
-    "pin": "b5cc15b",
-    "behind": null,
-    "pinnedAt": null
+    "pin": "5b20a3b",
+    "behind": 0,
+    "pinnedAt": "2026-12-16"
   },
   {
     "repo": "PaymentsLab-KMP",
     "upstream": "kmp-toolkit",
-    "pin": "7e49ea3",
-    "behind": null,
-    "pinnedAt": null
+    "pin": "d39b684",
+    "behind": 0,
+    "pinnedAt": "2026-12-16"
   },
   {
     "repo": "kmp-app-template",

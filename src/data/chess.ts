@@ -6,28 +6,28 @@
 export type ChessData = typeof chess;
 
 export const chess = {
-  "generatedAt": "2026-12-10T23:32:22.670Z",
+  "generatedAt": "2026-12-16T17:53:25.075Z",
   "username": "darkpandawarrior",
   "totals": {
-    "games": 19355,
-    "wins": 9414,
-    "losses": 9450,
+    "games": 19381,
+    "wins": 9427,
+    "losses": 9463,
     "draws": 491,
     "hours": 763
   },
   "boardTime": {
     "scope": "both platforms, two measurements",
     "lichessHours": 763,
-    "chesscomHours": 315,
-    "combinedHours": 1079,
+    "chesscomHours": 317,
+    "combinedHours": 1080,
     "note": "lichess self-reports playTime.total; the chess.com half is derived from live-game PGN wall clock (UTCDate/StartTime to EndDate/EndTime). Two measurement methods, not one uniform metric.",
     "chesscom": {
-      "games": 4929,
+      "games": 4954,
       "skipped": 0,
-      "excludedDaily": 307,
+      "excludedDaily": 308,
       "byClass": {
         "bullet": 28.7,
-        "blitz": 271.9,
+        "blitz": 273.5,
         "rapid": 14.8
       },
       "meanMinutes": 3.8
@@ -35,9 +35,9 @@ export const chess = {
   },
   "length": {
     "scope": "chess.com",
-    "games": 4929,
+    "games": 4954,
     "median": 32,
-    "mean": 33.944,
+    "mean": 33.931,
     "max": 90,
     "winMedian": 29,
     "lossMedian": 33,
@@ -45,37 +45,37 @@ export const chess = {
       {
         "lo": 0,
         "hi": 20,
-        "n": 737,
-        "winRate": 0.579,
-        "flagShareOfLosses": 0.126
+        "n": 742,
+        "winRate": 0.58,
+        "flagShareOfLosses": 0.125
       },
       {
         "lo": 20,
         "hi": 30,
-        "n": 1397,
-        "winRate": 0.56,
-        "flagShareOfLosses": 0.302
+        "n": 1404,
+        "winRate": 0.558,
+        "flagShareOfLosses": 0.3
       },
       {
         "lo": 30,
         "hi": 40,
-        "n": 1300,
+        "n": 1308,
         "winRate": 0.493,
-        "flagShareOfLosses": 0.352
+        "flagShareOfLosses": 0.35
       },
       {
         "lo": 40,
         "hi": 50,
-        "n": 646,
-        "winRate": 0.467,
+        "n": 647,
+        "winRate": 0.468,
         "flagShareOfLosses": 0.346
       },
       {
         "lo": 50,
         "hi": 60,
-        "n": 402,
-        "winRate": 0.366,
-        "flagShareOfLosses": 0.404
+        "n": 406,
+        "winRate": 0.367,
+        "flagShareOfLosses": 0.405
       },
       {
         "lo": 60,
@@ -85,7 +85,7 @@ export const chess = {
         "flagShareOfLosses": 0.314
       }
     ],
-    "decided": 4739
+    "decided": 4764
   },
   "material": {
     "scope": "chess.com",
@@ -98,7 +98,7 @@ export const chess = {
     "moves": [
       {
         "move": "d4",
-        "n": 1864
+        "n": 1878
       },
       {
         "move": "g3",
@@ -124,18 +124,18 @@ export const chess = {
   },
   "clutch": {
     "scope": "chess.com",
-    "n": 614,
-    "wins": 183,
+    "n": 617,
+    "wins": 184,
     "rate": 0.298
   },
   "checkmate": {
     "scope": "chess.com",
-    "delivered": 745,
-    "received": 1122
+    "delivered": 748,
+    "received": 1129
   },
   "span": {
     "from": "2019-02-09",
-    "to": "2026-12-10"
+    "to": "2026-12-16"
   },
   "activityByYear": [
     {
@@ -176,7 +176,7 @@ export const chess = {
     {
       "year": "2026",
       "lichess": 0,
-      "chesscom": 1567
+      "chesscom": 1593
     }
   ],
   "platforms": [
@@ -214,8 +214,8 @@ export const chess = {
       "id": "chess.com",
       "url": "https://www.chess.com/member/darkpandawarrior",
       "joined": "2021-01-22",
-      "lastActive": "2026-12-10",
-      "games": 5236,
+      "lastActive": "2026-12-16",
+      "games": 5262,
       "peaks": [
         {
           "format": "blitz",
@@ -238,51 +238,51 @@ export const chess = {
     }
   ],
   "thesis": {
-    "decidedOnClock": 0.409,
+    "decidedOnClock": 0.408,
     "lossesOnTime": 0.493,
-    "winsOnTime": 0.325,
+    "winsOnTime": 0.324,
     "deciles": [
       {
         "bucket": 0,
         "win": 0.991,
-        "loss": 0.987,
+        "loss": 0.988,
         "gap": 0.003
       },
       {
         "bucket": 1,
         "win": 0.952,
         "loss": 0.935,
-        "gap": 0.017
+        "gap": 0.016
       },
       {
         "bucket": 2,
         "win": 0.893,
         "loss": 0.86,
-        "gap": 0.034
+        "gap": 0.033
       },
       {
         "bucket": 3,
         "win": 0.822,
-        "loss": 0.77,
+        "loss": 0.771,
         "gap": 0.052
       },
       {
         "bucket": 4,
         "win": 0.746,
-        "loss": 0.679,
+        "loss": 0.68,
         "gap": 0.066
       },
       {
         "bucket": 5,
         "win": 0.67,
         "loss": 0.594,
-        "gap": 0.076
+        "gap": 0.075
       },
       {
         "bucket": 6,
-        "win": 0.585,
+        "win": 0.586,
         "loss": 0.502,
-        "gap": 0.084
+        "gap": 0.083
       },
       {
         "bucket": 7,
@@ -303,11 +303,11 @@ export const chess = {
         "gap": 0.08
       }
     ],
-    "sampleSize": 3652
+    "sampleSize": 3677
   },
   "discipline": {
-    "distinctDays": 2361,
-    "spanDays": 2862,
+    "distinctDays": 2366,
+    "spanDays": 2868,
     "longestDayStreak": 298,
     "longestWin": 12,
     "longestLoss": 14
@@ -315,38 +315,38 @@ export const chess = {
   "tilt": {
     "afterWin": 0.501,
     "afterLoss": 0.47,
-    "n": 8510
+    "n": 8521
   },
   "sessionDecay": [
     {
       "position": 1,
-      "winRate": 0.484,
-      "n": 10600
+      "winRate": 0.485,
+      "n": 10615
     },
     {
       "position": 2,
       "winRate": 0.484,
-      "n": 4305
+      "n": 4311
     },
     {
       "position": 3,
       "winRate": 0.489,
-      "n": 2058
+      "n": 2060
     },
     {
       "position": 4,
-      "winRate": 0.528,
-      "n": 1030
+      "winRate": 0.529,
+      "n": 1031
     },
     {
       "position": 5,
-      "winRate": 0.486,
-      "n": 556
+      "winRate": 0.487,
+      "n": 557
     },
     {
       "position": 6,
-      "winRate": 0.484,
-      "n": 310
+      "winRate": 0.482,
+      "n": 311
     },
     {
       "position": 7,
@@ -595,18 +595,18 @@ export const chess = {
       "openings": [
         {
           "name": "Scandinavian Defense Mieses Kotrc Variation",
-          "count": 226,
-          "share": 0.287
+          "count": 232,
+          "share": 0.29
         },
         {
           "name": "Scandinavian Defense",
-          "count": 66,
-          "share": 0.084
+          "count": 68,
+          "share": 0.085
         },
         {
           "name": "Queens Pawn Opening Zukertort Chigorin Variation",
           "count": 25,
-          "share": 0.032
+          "share": 0.031
         },
         {
           "name": "French Defense Advance Variation",
@@ -615,28 +615,28 @@ export const chess = {
         },
         {
           "name": "Queens Pawn Opening",
-          "count": 22,
-          "share": 0.028
+          "count": 23,
+          "share": 0.029
         }
       ]
     }
   ],
   "colour": {
     "white": {
-      "games": 9678,
+      "games": 9692,
       "winRate": 0.49
     },
     "black": {
-      "games": 9677,
-      "winRate": 0.482
+      "games": 9689,
+      "winRate": 0.483
     }
   },
   "accuracy": {
-    "mean": 70.694,
-    "inWins": 73.666,
-    "inLosses": 64.093,
-    "covered": 537,
-    "total": 5236
+    "mean": 70.664,
+    "inWins": 73.633,
+    "inLosses": 64.056,
+    "covered": 544,
+    "total": 5262
   },
   "bestUpset": {
     "opRating": 1867,
@@ -647,20 +647,26 @@ export const chess = {
     "speed": "rapid"
   },
   "puzzle": {
-    "id": "OzLhC",
-    "fen": "r1b2rk1/1p2np1p/p3p1p1/3pn3/3q4/P1N5/1PB1QPPP/R1B2RK1 w - - 0 1",
+    "id": "SZo2r",
+    "fen": "2k2N2/3n2p1/1p5p/3Q4/P1P3P1/7P/5P1R/2q1n2K b - - 0 1",
     "solution": [
-      "f1d1",
-      "d4b6",
-      "e2e5"
+      "e1d3",
+      "h1g2",
+      "d3f4",
+      "g2g3",
+      "f4d5"
     ],
-    "rating": 1842,
+    "rating": 2015,
     "themes": [
-      "opening",
-      "advantage",
-      "short"
+      "exposedKing",
+      "endgame",
+      "fork",
+      "long",
+      "discoveredAttack",
+      "discoveredCheck",
+      "crushing"
     ],
-    "lastMove": "c6e5"
+    "lastMove": "e6f8"
   },
   "arc": [
     {
@@ -1244,8 +1250,12 @@ export const chess = {
           "r": 1355
         },
         {
-          "t": 1796902128000,
-          "r": 1314
+          "t": 1797402557000,
+          "r": 1330
+        },
+        {
+          "t": 1797439383000,
+          "r": 1305
         }
       ]
     },
