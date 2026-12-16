@@ -23,12 +23,12 @@
  */
 
 /** ATS and job-board provider modules in the upstream `providers/` directory. */
-export const providerCount = 168;
+export const providerCount = 205;
 
 /** Rounded down, because the exact figure is wrong within the hour and "68k+"
  *  is not. Stars only climb on a live repo, so the generator reads a SMALLER
  *  value as a rate-limited response rather than as news. */
-export const upstreamStars = "87k+";
+export const upstreamStars = "88k+";
 
 export interface UpstreamStat {
   repo: string;
@@ -48,9 +48,9 @@ export const upstreamStats: UpstreamStat[] = [
     "repo": "career-ops-hq/career-ops",
     "org": "career-ops-hq",
     "merged": 34,
-    "open": 1,
+    "open": 4,
     "closedUnmerged": 2,
-    "measuredAt": "2026-12-10"
+    "measuredAt": "2026-12-16"
   },
   {
     "repo": "openMF/kmp-project-template",
@@ -58,7 +58,7 @@ export const upstreamStats: UpstreamStat[] = [
     "merged": 2,
     "open": 0,
     "closedUnmerged": 1,
-    "measuredAt": "2026-12-10"
+    "measuredAt": "2026-12-16"
   },
   {
     "repo": "openMF/mifos-passcode-cmp",
@@ -66,7 +66,7 @@ export const upstreamStats: UpstreamStat[] = [
     "merged": 0,
     "open": 1,
     "closedUnmerged": 0,
-    "measuredAt": "2026-12-10"
+    "measuredAt": "2026-12-16"
   },
   {
     "repo": "openMF/mifos-x-actionhub",
@@ -74,15 +74,15 @@ export const upstreamStats: UpstreamStat[] = [
     "merged": 0,
     "open": 0,
     "closedUnmerged": 1,
-    "measuredAt": "2026-12-10"
+    "measuredAt": "2026-12-16"
   },
   {
     "repo": "stablyai/orca",
     "org": "stablyai",
     "merged": 0,
-    "open": 3,
+    "open": 7,
     "closedUnmerged": 0,
-    "measuredAt": "2026-12-10"
+    "measuredAt": "2026-12-16"
   }
 ];
 
