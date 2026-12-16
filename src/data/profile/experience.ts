@@ -56,7 +56,7 @@ export const experience: Experience[] = [
     // a rankable-seniority parser needs on the position line itself without
     // asserting an employer-issued title he doesn't hold.
     role: "Senior Android Engineer (SDE-2) & Product Owner",
-    period: "June 2023 - October 2026",
+    period: "June 2023 - August 2026",
     location: "Pune, India",
     points: [
       {
