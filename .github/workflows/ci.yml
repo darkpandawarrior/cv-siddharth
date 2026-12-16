@@ -113,6 +113,13 @@ jobs:
       # ones are policed by the dated stamps in freshnessSla.ts instead.
       - name: Generated artifacts match their generators
         if: ${{ !cancelled() }}
+        # The rolling bot/data-refresh PR moves the corpora gen-kotlin-data reads, so the
+        # twin drifts by construction and nothing opens a same-named twin branch for it
+        # (that is why rolling refresh PRs #343-#346 never went green). Same handoff
+        # refresh-media.yml uses: twin-only drift is reported and doctor.yml lands it.
+        # Site-side drift still fails, and every other branch is unchanged.
+        env:
+          CHECK_GENERATED_TWIN_DRIFT: ${{ github.head_ref == 'bot/data-refresh' && 'handoff' || '' }}
         run: npm run check:generated
 
       # The 2026-09-05 rename touched hundreds of lines in one pass; this is
