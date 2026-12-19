@@ -27,7 +27,7 @@ export interface CorridorPlateMeta {
   years: CorridorPlateYear[];
 }
 export const corridorPlateMeta: CorridorPlateMeta = {
-  "generatedAt": "2026-12-16T03:04:33.362Z",
+  "generatedAt": "2026-12-19T13:01:35.636Z",
   "width": 2400,
   "height": 800,
   "from": "2019-01",
