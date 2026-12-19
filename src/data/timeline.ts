@@ -25,7 +25,7 @@ export interface Timeline {
 }
 
 export const timeline: Timeline = {
-  "generatedAt": "2026-12-16T02:39:36.122Z",
+  "generatedAt": "2026-12-19T12:37:32.445Z",
   "from": "2019-01",
   "to": "2026-12",
   "months": [
@@ -226,12 +226,12 @@ export const timeline: Timeline = {
         "2026-06": 20,
         "2026-07": 20,
         "2026-08": 20,
-        "2026-09": 20,
-        "2026-10": 20,
+        "2026-09": 3,
+        "2026-10": 3,
         "2026-11": 3,
         "2026-12": 3
       },
-      "total": 930,
+      "total": 896,
       "milestones": [
         {
           "ym": "2026-04",
@@ -276,7 +276,7 @@ export const timeline: Timeline = {
           "label": "I owned requirements as well as delivery: sprint planning, feature allocation across the team, review, release, and the crash dashboard the morning after. Built the platform so a n"
         },
         {
-          "ym": "2023-12",
+          "ym": "2023-11",
           "lane": "work",
           "kind": "delivered",
           "label": "I ran interview loops and hiring for the frontend and React Native teams. Mentored a junior engineer from Flutter to production Kotlin; he now manages this app at the company that "
@@ -294,73 +294,73 @@ export const timeline: Timeline = {
           "label": "I built the in-app AI assistant: streaming responses, server-held conversation history, voice mode, and a feedback loop ranking what people actually ask. Earlier I built the odomet"
         },
         {
-          "ym": "2024-07",
+          "ym": "2024-06",
           "lane": "work",
           "kind": "delivered",
           "label": "I owned the GPS pipeline behind a location-type foreground service for 22,000+ DAU: staged dead reckoning over GPS/IMU with a 1D Kalman smoother and spike rejection, surviving Andr"
         },
         {
-          "ym": "2024-09",
+          "ym": "2024-08",
           "lane": "work",
           "kind": "delivered",
           "label": "I took production crashes down 85%. The fix was the concurrency and threading model, not defensive try/catch. Firebase Crashlytics and Sentry caught regressions before users report"
         },
         {
-          "ym": "2024-12",
+          "ym": "2024-11",
           "lane": "work",
           "kind": "delivered",
           "label": "I hardened the app to VAPT and banking compliance: AES-256 Android Keystore field-level encryption, a biometric access gate, and SSL pinning across 9 domains (5 SHA-256 pins) via b"
         },
         {
-          "ym": "2025-02",
+          "ym": "2025-01",
           "lane": "work",
           "kind": "delivered",
           "label": "I ran the Room persistence layer across two production databases, including all 24 hand-written schema migrations, DataStore, and a WorkManager sync pipeline that keeps working off"
         },
         {
-          "ym": "2025-04",
+          "ym": "2025-03",
           "lane": "work",
           "kind": "delivered",
           "label": "I built the in-app review prompting that took the Play Store listing from 1.6 stars across 67 reviews to 4.5 stars across 27,300, and the A/B experiment framework behind it: determ"
         },
         {
-          "ym": "2025-07",
+          "ym": "2025-06",
           "lane": "work",
           "kind": "delivered",
           "label": "I built the multi-tenant theme platform: a server-supplied tenant seed colour resolves into a full Material 3 scheme at runtime (MaterialKolor), with dark mode, colour override and"
         },
         {
-          "ym": "2025-09",
+          "ym": "2025-08",
           "lane": "work",
           "kind": "delivered",
           "label": "I built a second assistant inside travel that drafts and amends an itinerary in conversation, reusing the same streaming and history layer."
         },
         {
-          "ym": "2025-12",
+          "ym": "2025-10",
           "lane": "work",
           "kind": "delivered",
           "label": "I built the dynamic form engine the expense, travel and procurement modules all render their inputs through, so a new field type is a server change rather than a release."
         },
         {
-          "ym": "2026-02",
+          "ym": "2025-12",
           "lane": "work",
           "kind": "delivered",
           "label": "I built the storage management screen and moved the app onto Scoped Storage, dropping the external-storage permission entirely."
         },
         {
-          "ym": "2026-04",
+          "ym": "2026-03",
           "lane": "work",
           "kind": "delivered",
           "label": "I built the in-app QR payment flow and the corporate card surfaces alongside the expense modules they settle against."
         },
         {
-          "ym": "2026-07",
+          "ym": "2026-05",
           "lane": "work",
           "kind": "delivered",
           "label": "I led the procurement module, from purchase request through goods inward note to invoice, and shipped its vendor-inventory flows through review by the engineer I was mentoring."
         },
         {
-          "ym": "2026-09",
+          "ym": "2026-07",
           "lane": "work",
           "kind": "delivered",
           "label": "I ran the build platform: Fastlane build, signing and release pipelines, the AGP 9 upgrade, and agent tooling wired into the build itself (Firebender over MCP). Kept the app curren"
@@ -533,9 +533,9 @@ export const timeline: Timeline = {
         "2026-09": 240,
         "2026-10": 4,
         "2026-11": 125,
-        "2026-12": 40
+        "2026-12": 52
       },
-      "total": 19371,
+      "total": 19383,
       "peak": {
         "ym": "2020-12",
         "v": 619
@@ -773,9 +773,9 @@ export const timeline: Timeline = {
         "2026-09": 3004,
         "2026-10": 1563,
         "2026-11": 1595,
-        "2026-12": 719
+        "2026-12": 867
       },
-      "total": 13814,
+      "total": 13962,
       "milestones": [
         {
           "ym": "2026-08",
