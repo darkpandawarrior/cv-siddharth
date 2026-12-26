@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T02:39:36.122Z",
+  "generatedAt": "2026-12-26T13:30:15.391Z",
   "counts": {
     "year-strata": 8,
     "weir": 4,
     "footbridge": 0,
-    "pr-stone": 36,
+    "pr-stone": 40,
     "lesson-kite": 23,
     "archive-kite": 10,
     "chess-paddy": 8,
@@ -476,12 +476,12 @@
       "peakAt": "2026-11-16T16:37:06.853Z"
     },
     "river-width:2026-09": {
-      "current": 30.16898235075397,
+      "current": 26.842943437864662,
       "peak": 30.17031686771295,
       "peakAt": "2026-12-09T08:53:28.623Z"
     },
     "river-width:2026-10": {
-      "current": 28.859146688585724,
+      "current": 25.533107775696415,
       "peak": 28.859146688585724,
       "peakAt": "2026-11-16T16:37:06.853Z"
     },
@@ -491,9 +491,9 @@
       "peakAt": "2026-12-09T08:53:28.623Z"
     },
     "river-width:2026-12": {
-      "current": 23.977123359827146,
-      "peak": 23.977123359827146,
-      "peakAt": "2026-12-16T02:39:36.122Z"
+      "current": 25.481141684771966,
+      "peak": 25.481141684771966,
+      "peakAt": "2026-12-26T13:30:15.391Z"
     },
     "district-bench:foundation": {
       "current": 52,
@@ -636,9 +636,9 @@
       "peakAt": "2026-12-09T14:29:23.843Z"
     },
     "reach-upstream:reach-upstream": {
-      "current": 34,
-      "peak": 34,
-      "peakAt": "2026-12-09T08:53:28.623Z"
+      "current": 38,
+      "peak": 38,
+      "peakAt": "2026-12-26T13:30:15.391Z"
     }
   }
 }
