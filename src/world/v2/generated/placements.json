@@ -134,8 +134,8 @@
     0,
     0
   ],
-  "benchmark:work:2023-12:delivered": [
-    -2.793326,
+  "benchmark:work:2023-11:delivered": [
+    2.486333,
     0,
     0
   ],
@@ -149,38 +149,43 @@
     0,
     0
   ],
-  "benchmark:work:2024-07:delivered": [
-    -1.757501,
+  "benchmark:work:2024-06:delivered": [
+    1.24338,
     0,
     0
   ],
-  "benchmark:work:2024-09:delivered": [
-    0.689458,
+  "benchmark:work:2024-08:delivered": [
+    2.787204,
     0,
     0
   ],
-  "benchmark:work:2024-12:delivered": [
-    -0.045662,
+  "benchmark:work:2024-11:delivered": [
+    1.955843,
     0,
     0
   ],
-  "benchmark:work:2025-02:delivered": [
-    -1.095021,
+  "benchmark:work:2025-01:delivered": [
+    3.526331,
     0,
     0
   ],
-  "benchmark:work:2025-04:delivered": [
-    -3.392989,
+  "benchmark:work:2025-03:delivered": [
+    0.908983,
     0,
     0
   ],
-  "benchmark:work:2025-07:delivered": [
-    0.073679,
+  "benchmark:work:2025-06:delivered": [
+    -2.059219,
     0,
     0
   ],
-  "benchmark:work:2025-09:delivered": [
-    3.86035,
+  "benchmark:work:2025-08:delivered": [
+    0.55448,
+    0,
+    0
+  ],
+  "benchmark:work:2025-10:delivered": [
+    -2.349138,
     0,
     0
   ],
@@ -189,13 +194,8 @@
     0,
     0
   ],
-  "benchmark:work:2026-02:delivered": [
-    -3.996389,
-    0,
-    0
-  ],
-  "benchmark:work:2026-04:delivered": [
-    1.218374,
+  "benchmark:work:2026-03:delivered": [
+    -2.87983,
     0,
     0
   ],
@@ -216,11 +216,6 @@
   ],
   "benchmark:work:2026-08:delivered": [
     1.532508,
-    0,
-    0
-  ],
-  "benchmark:work:2026-09:delivered": [
-    -0.816744,
     0,
     0
   ],
