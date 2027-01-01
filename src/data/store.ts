@@ -10,7 +10,7 @@ export const storeApps = [
   {
     "id": "io.eka.ekav2",
     "name": "Dice Employee HQ",
-    "rating": 4.5,
+    "rating": 4.6,
     "installs": "100K+",
     "url": "https://play.google.com/store/apps/details?id=io.eka.ekav2&hl=en&gl=IN",
     "role": "Technical owner & Product Owner",
@@ -48,7 +48,7 @@ export const fleet = [
  {
   "id": "production.smartbikemobility.customer",
   "name": "SmartBike",
-  "rating": 3.5,
+  "rating": 4.1,
   "installs": "1M+",
   "url": "https://play.google.com/store/apps/details?id=production.smartbikemobility.customer&hl=en&gl=IN",
   "side": "rider",
@@ -82,7 +82,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "TT RideShare Ltd",
-  "updated": "Nov 4, 2026",
+  "updated": "Dec 9, 2026",
   "firstSeen": "20190417",
   "icon": "/store/production.ttrides.customer.webp",
   "color": "#CC3333"
@@ -96,7 +96,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Zofeur",
-  "updated": "Nov 23, 2026",
+  "updated": "Dec 23, 2026",
   "firstSeen": "20230405",
   "icon": "/store/production.zofeur.customer.webp",
   "color": "#000000"
@@ -116,20 +116,6 @@ export const fleet = [
   "color": null
  },
  {
-  "id": "production.qooxy.customer",
-  "name": "Qooxy: Livraison à domicile",
-  "rating": 3.7,
-  "installs": "100K+",
-  "url": "https://play.google.com/store/apps/details?id=production.qooxy.customer&hl=en&gl=IN",
-  "side": "rider",
-  "setUpByHim": false,
-  "developer": "Qooxy  Technologies",
-  "updated": "Nov 10, 2026",
-  "firstSeen": "20221024",
-  "icon": "/store/production.qooxy.customer.webp",
-  "color": "#F19F41"
- },
- {
   "id": "com.asap.courier",
   "name": "ASAP",
   "rating": 3.6,
@@ -138,7 +124,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "TMP S.A.",
-  "updated": "Sep 2, 2026",
+  "updated": "Dec 2, 2026",
   "firstSeen": null,
   "icon": "/store/com.asap.courier.webp",
   "color": "#35bdb2"
@@ -170,6 +156,20 @@ export const fleet = [
   "firstSeen": "20240920",
   "icon": "/store/production.togopool.carpool.webp",
   "color": "#ff9b05"
+ },
+ {
+  "id": "production.qooxy.customer",
+  "name": "Qooxy: Livraison à domicile",
+  "rating": null,
+  "installs": "100K+",
+  "url": "https://play.google.com/store/apps/details?id=production.qooxy.customer&hl=en&gl=IN",
+  "side": "rider",
+  "setUpByHim": false,
+  "developer": "Qooxy Services",
+  "updated": "Nov 10, 2026",
+  "firstSeen": "20221024",
+  "icon": "/store/production.qooxy.customer.webp",
+  "color": "#F19F41"
  },
  {
   "id": "production.urban.customer",
@@ -208,7 +208,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "DeliverMe TT Ltd",
-  "updated": "Nov 25, 2026",
+  "updated": "Dec 22, 2026",
   "firstSeen": null,
   "icon": "/store/app.production.delivermett.webp",
   "color": "#6b1a20"
@@ -222,7 +222,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Hitch Limited",
-  "updated": "Nov 27, 2026",
+  "updated": "Dec 16, 2026",
   "firstSeen": "20160529",
   "icon": "/store/com.hitch.webp",
   "color": "#10426C"
@@ -236,7 +236,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "Zofeur",
-  "updated": "Nov 24, 2026",
+  "updated": "Dec 24, 2026",
   "firstSeen": null,
   "icon": "/store/production.zofeur.driver.webp",
   "color": null
@@ -250,43 +250,15 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "PickUp Barbados",
-  "updated": "Nov 27, 2026",
+  "updated": "Dec 18, 2026",
   "firstSeen": "20220123",
   "icon": "/store/production.pickupbarbodas.customer.webp",
   "color": "#FFB800"
  },
  {
-  "id": "product.customer.bena",
-  "name": "1Bena – Food, Delivery & Rides",
-  "rating": 4.1,
-  "installs": "50K+",
-  "url": "https://play.google.com/store/apps/details?id=product.customer.bena&hl=en&gl=IN",
-  "side": "rider",
-  "setUpByHim": false,
-  "developer": "Katariina Karesvaara",
-  "updated": "Sep 4, 2026",
-  "firstSeen": "20210507",
-  "icon": "/store/product.customer.bena.webp",
-  "color": null
- },
- {
-  "id": "production.rydedrive.driver",
-  "name": "Ryde Drive",
-  "rating": 3.9,
-  "installs": "50K+",
-  "url": "https://play.google.com/store/apps/details?id=production.rydedrive.driver&hl=en&gl=IN",
-  "side": "driver",
-  "setUpByHim": false,
-  "developer": "Ryde Technology",
-  "updated": "Oct 12, 2026",
-  "firstSeen": "20241003",
-  "icon": "/store/production.rydedrive.driver.webp",
-  "color": null
- },
- {
   "id": "production.ttrides.driver",
   "name": "TT RideShare Driver",
-  "rating": null,
+  "rating": 4,
   "installs": "50K+",
   "url": "https://play.google.com/store/apps/details?id=production.ttrides.driver&hl=en&gl=IN",
   "side": "driver",
@@ -298,6 +270,34 @@ export const fleet = [
   "color": null
  },
  {
+  "id": "production.rydedrive.driver",
+  "name": "Ryde Drive",
+  "rating": 3.9,
+  "installs": "50K+",
+  "url": "https://play.google.com/store/apps/details?id=production.rydedrive.driver&hl=en&gl=IN",
+  "side": "driver",
+  "setUpByHim": false,
+  "developer": "Ryde Technology",
+  "updated": "Jan 1, 2027",
+  "firstSeen": "20241003",
+  "icon": "/store/production.rydedrive.driver.webp",
+  "color": null
+ },
+ {
+  "id": "product.customer.bena",
+  "name": "1Bena – Food, Delivery & Rides",
+  "rating": null,
+  "installs": "50K+",
+  "url": "https://play.google.com/store/apps/details?id=product.customer.bena&hl=en&gl=IN",
+  "side": "rider",
+  "setUpByHim": false,
+  "developer": "Katariina Karesvaara",
+  "updated": "Sep 4, 2026",
+  "firstSeen": "20210507",
+  "icon": "/store/product.customer.bena.webp",
+  "color": null
+ },
+ {
   "id": "product.customer.rio",
   "name": "Rio Cabs",
   "rating": 4.6,
@@ -306,24 +306,38 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Rio cabs India",
-  "updated": "May 4, 2026",
+  "updated": "May 5, 2026",
   "firstSeen": null,
   "icon": "/store/product.customer.rio.webp",
   "color": "#203944"
  },
  {
-  "id": "production.smartride.customer",
-  "name": "Neon Velocity",
-  "rating": 4.6,
+  "id": "com.tryapptivities.pamdriver",
+  "name": "Pamdriver: Driver & Delivery",
+  "rating": 4,
   "installs": "10K+",
-  "url": "https://play.google.com/store/apps/details?id=production.smartride.customer&hl=en&gl=IN",
-  "side": "rider",
+  "url": "https://play.google.com/store/apps/details?id=com.tryapptivities.pamdriver&hl=en&gl=IN",
+  "side": "driver",
+  "setUpByHim": false,
+  "developer": "Pannaga Technologies",
+  "updated": "Nov 10, 2023",
+  "firstSeen": null,
+  "icon": "/store/com.tryapptivities.pamdriver.webp",
+  "color": null
+ },
+ {
+  "id": "production.smartride.driver",
+  "name": "Drain the Tube",
+  "rating": 3.9,
+  "installs": "10K+",
+  "url": "https://play.google.com/store/apps/details?id=production.smartride.driver&hl=en&gl=IN",
+  "side": "driver",
   "setUpByHim": false,
   "developer": "ADORBIT TECH LIMITED",
-  "updated": "Aug 12, 2026",
-  "firstSeen": "20201101",
-  "icon": "/store/production.smartride.customer.webp",
-  "color": "#CC3333"
+  "updated": "Dec 11, 2026",
+  "firstSeen": "20201031",
+  "icon": "/store/production.smartride.driver.webp",
+  "color": null
  },
  {
   "id": "product.customer.one",
@@ -362,38 +376,24 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "BANGLAMARK  Corporation",
-  "updated": "Jun 27, 2023",
+  "updated": "Jun 28, 2023",
   "firstSeen": null,
   "icon": "/store/com.hurryup.driver.webp",
   "color": null
  },
  {
-  "id": "production.smartride.driver",
-  "name": "Starforge Bastion",
-  "rating": 3.3,
-  "installs": "10K+",
-  "url": "https://play.google.com/store/apps/details?id=production.smartride.driver&hl=en&gl=IN",
-  "side": "driver",
-  "setUpByHim": false,
-  "developer": "ADORBIT TECH LIMITED",
-  "updated": "Aug 12, 2026",
-  "firstSeen": "20201031",
-  "icon": "/store/production.smartride.driver.webp",
-  "color": null
- },
- {
-  "id": "com.tryapptivities.pamdriver",
-  "name": "Pamdriver: Driver & Delivery",
+  "id": "production.smartride.customer",
+  "name": "Search Everything",
   "rating": null,
   "installs": "10K+",
-  "url": "https://play.google.com/store/apps/details?id=com.tryapptivities.pamdriver&hl=en&gl=IN",
-  "side": "driver",
+  "url": "https://play.google.com/store/apps/details?id=production.smartride.customer&hl=en&gl=IN",
+  "side": "rider",
   "setUpByHim": false,
-  "developer": "Pannaga Technologies",
-  "updated": "Nov 10, 2023",
-  "firstSeen": null,
-  "icon": "/store/com.tryapptivities.pamdriver.webp",
-  "color": null
+  "developer": "ADORBIT TECH LIMITED",
+  "updated": "Dec 11, 2026",
+  "firstSeen": "20201101",
+  "icon": "/store/production.smartride.customer.webp",
+  "color": "#CC3333"
  },
  {
   "id": "production.hovr.customer",
@@ -404,7 +404,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Ride HOVR Corporation",
-  "updated": "Nov 21, 2026",
+  "updated": "Dec 19, 2026",
   "firstSeen": "20250305",
   "icon": "/store/production.hovr.customer.webp",
   "color": "#7CDC54"
@@ -418,7 +418,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Hola Connect",
-  "updated": "Sep 8, 2026",
+  "updated": "Dec 9, 2026",
   "firstSeen": null,
   "icon": "/store/product.customer.hola.webp",
   "color": "#2562F7"
@@ -459,7 +459,7 @@ export const fleet = [
   "url": "https://play.google.com/store/apps/details?id=production.hum.customer&hl=en&gl=IN",
   "side": "rider",
   "setUpByHim": false,
-  "developer": "HUM Limited Liability Company",
+  "developer": "HUM, Inc",
   "updated": "Sep 3, 2025",
   "firstSeen": "20240523",
   "icon": "/store/production.hum.customer.webp",
@@ -488,7 +488,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "Ride HOVR Corporation",
-  "updated": "Nov 21, 2026",
+  "updated": "Dec 19, 2026",
   "firstSeen": "20260421",
   "icon": "/store/production.hovr.driver.webp",
   "color": null
@@ -529,8 +529,8 @@ export const fleet = [
   "url": "https://play.google.com/store/apps/details?id=production.hum.driver&hl=en&gl=IN",
   "side": "driver",
   "setUpByHim": false,
-  "developer": "HUM Limited Liability Company",
-  "updated": "Dec 15, 2025",
+  "developer": "HUM, Inc",
+  "updated": "Dec 16, 2025",
   "firstSeen": "20241219",
   "icon": "/store/production.hum.driver.webp",
   "color": null
@@ -558,7 +558,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "DeliverMe TT Ltd",
-  "updated": "Jan 14, 2026",
+  "updated": "Jan 15, 2026",
   "firstSeen": null,
   "icon": "/store/driver.production.delivermett.webp",
   "color": null
@@ -571,11 +571,25 @@ export const fleet = [
   "url": "https://play.google.com/store/apps/details?id=production.qooxy.driver&hl=en&gl=IN",
   "side": "driver",
   "setUpByHim": false,
-  "developer": "Qooxy  Technologies",
-  "updated": "Dec 1, 2026",
+  "developer": "Qooxy Services",
+  "updated": "Dec 31, 2026",
   "firstSeen": "20221026",
   "icon": "/store/production.qooxy.driver.webp",
   "color": null
+ },
+ {
+  "id": "production.nairaxi.customer",
+  "name": "NAIRAXI- Ride, Shop, Delivery",
+  "rating": 4.8,
+  "installs": "5K+",
+  "url": "https://play.google.com/store/apps/details?id=production.nairaxi.customer&hl=en&gl=IN",
+  "side": "rider",
+  "setUpByHim": false,
+  "developer": "TOAST TECHNOLOGIES LTD",
+  "updated": "Apr 17, 2024",
+  "firstSeen": "20230704",
+  "icon": "/store/production.nairaxi.customer.webp",
+  "color": "#4FB852"
  },
  {
   "id": "product.customer.superapp",
@@ -586,7 +600,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "CROWD FORCE",
-  "updated": "Oct 7, 2026",
+  "updated": "Oct 8, 2026",
   "firstSeen": null,
   "icon": "/store/product.customer.superapp.webp",
   "color": "#000000"
@@ -608,7 +622,7 @@ export const fleet = [
  {
   "id": "production.nawi.customer",
   "name": "NAWI RIDES",
-  "rating": null,
+  "rating": 3.2,
   "installs": "5K+",
   "url": "https://play.google.com/store/apps/details?id=production.nawi.customer&hl=en&gl=IN",
   "side": "rider",
@@ -627,8 +641,8 @@ export const fleet = [
   "url": "https://play.google.com/store/apps/details?id=production.woulib.customer&hl=en&gl=IN",
   "side": "rider",
   "setUpByHim": false,
-  "developer": "WOULIB",
-  "updated": "Nov 26, 2025",
+  "developer": "BNJ TRANS",
+  "updated": "Dec 17, 2026",
   "firstSeen": null,
   "icon": "/store/production.woulib.customer.webp",
   "color": "#F2C50E"
@@ -656,24 +670,10 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Pikmi Global Company",
-  "updated": "May 14, 2024",
+  "updated": "May 15, 2024",
   "firstSeen": "20211222",
   "icon": "/store/production.pikmi.customer.webp",
   "color": "#D10A13"
- },
- {
-  "id": "production.nairaxi.customer",
-  "name": "NAIRAXI- Ride, Shop, Delivery",
-  "rating": null,
-  "installs": "5K+",
-  "url": "https://play.google.com/store/apps/details?id=production.nairaxi.customer&hl=en&gl=IN",
-  "side": "rider",
-  "setUpByHim": false,
-  "developer": "TOAST TECHNOLOGIES LTD",
-  "updated": "Apr 17, 2024",
-  "firstSeen": "20230704",
-  "icon": "/store/production.nairaxi.customer.webp",
-  "color": "#4FB852"
  },
  {
   "id": "product.driver.jett",
@@ -704,6 +704,20 @@ export const fleet = [
   "color": null
  },
  {
+  "id": "com.cabby.customer",
+  "name": "Cabby",
+  "rating": null,
+  "installs": "5K+",
+  "url": "https://play.google.com/store/apps/details?id=com.cabby.customer&hl=en&gl=IN",
+  "side": "rider",
+  "setUpByHim": false,
+  "developer": "CABBY FOR ELECTRONIC TRANSPORT SERVICES CO. L.L.C",
+  "updated": "Nov 30, 2025",
+  "firstSeen": null,
+  "icon": "/store/com.cabby.customer.webp",
+  "color": "#E62566"
+ },
+ {
   "id": "product.driver.hola",
   "name": "Hola Driver Ireland",
   "rating": 5,
@@ -712,7 +726,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "Hola Connect",
-  "updated": "Sep 8, 2026",
+  "updated": "Dec 9, 2026",
   "firstSeen": null,
   "icon": "/store/product.driver.hola.webp",
   "color": null
@@ -720,16 +734,58 @@ export const fleet = [
  {
   "id": "product.driver.rio",
   "name": "Rio Partners",
-  "rating": 4.7,
+  "rating": 4.8,
   "installs": "1K+",
   "url": "https://play.google.com/store/apps/details?id=product.driver.rio&hl=en&gl=IN",
   "side": "driver",
   "setUpByHim": false,
   "developer": "Rio cabs India",
-  "updated": "May 4, 2026",
+  "updated": "May 5, 2026",
   "firstSeen": null,
   "icon": "/store/product.driver.rio.webp",
   "color": null
+ },
+ {
+  "id": "production.woulib.driver",
+  "name": "Woulib Chauffeur",
+  "rating": 4.4,
+  "installs": "1K+",
+  "url": "https://play.google.com/store/apps/details?id=production.woulib.driver&hl=en&gl=IN",
+  "side": "driver",
+  "setUpByHim": false,
+  "developer": "BNJ TRANS",
+  "updated": "Dec 17, 2026",
+  "firstSeen": null,
+  "icon": "/store/production.woulib.driver.webp",
+  "color": null
+ },
+ {
+  "id": "product.customer.choffer.shuttle",
+  "name": "Choffer",
+  "rating": 4.3,
+  "installs": "1K+",
+  "url": "https://play.google.com/store/apps/details?id=product.customer.choffer.shuttle&hl=en&gl=IN",
+  "side": "rider",
+  "setUpByHim": false,
+  "developer": "Choffer Technology",
+  "updated": "Feb 5, 2025",
+  "firstSeen": null,
+  "icon": "/store/product.customer.choffer.shuttle.webp",
+  "color": "#FF0000"
+ },
+ {
+  "id": "product.customer.driveme",
+  "name": "DriveMeApp: Book a Ride",
+  "rating": 4,
+  "installs": "1K+",
+  "url": "https://play.google.com/store/apps/details?id=product.customer.driveme&hl=en&gl=IN",
+  "side": "rider",
+  "setUpByHim": false,
+  "developer": "DriveMeApp",
+  "updated": "Aug 30, 2024",
+  "firstSeen": "20241009",
+  "icon": "/store/product.customer.driveme.webp",
+  "color": "#379CC9"
  },
  {
   "id": "product.superapp.driver",
@@ -760,34 +816,6 @@ export const fleet = [
   "color": null
  },
  {
-  "id": "product.customer.driveme",
-  "name": "DriveMeApp: Book a Ride",
-  "rating": null,
-  "installs": "1K+",
-  "url": "https://play.google.com/store/apps/details?id=product.customer.driveme&hl=en&gl=IN",
-  "side": "rider",
-  "setUpByHim": false,
-  "developer": "DriveMeApp",
-  "updated": "Aug 30, 2024",
-  "firstSeen": "20241009",
-  "icon": "/store/product.customer.driveme.webp",
-  "color": "#379CC9"
- },
- {
-  "id": "production.woulib.driver",
-  "name": "Woulib Chauffeur",
-  "rating": null,
-  "installs": "1K+",
-  "url": "https://play.google.com/store/apps/details?id=production.woulib.driver&hl=en&gl=IN",
-  "side": "driver",
-  "setUpByHim": false,
-  "developer": "WOULIB",
-  "updated": "Oct 28, 2025",
-  "firstSeen": null,
-  "icon": "/store/production.woulib.driver.webp",
-  "color": null
- },
- {
   "id": "product.customer.yuber",
   "name": "YUBER Taxi",
   "rating": null,
@@ -796,7 +824,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "YUBLINK ANGOLA",
-  "updated": "May 27, 2025",
+  "updated": "May 28, 2025",
   "firstSeen": null,
   "icon": "/store/product.customer.yuber.webp",
   "color": null
@@ -810,7 +838,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Roda Singapore",
-  "updated": "Nov 11, 2026",
+  "updated": "Dec 31, 2026",
   "firstSeen": null,
   "icon": "/store/product.customer.roda.webp",
   "color": null
@@ -838,7 +866,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "SalamTaxi",
-  "updated": "Dec 7, 2024",
+  "updated": "Dec 8, 2024",
   "firstSeen": null,
   "icon": "/store/product.customer.salamtaxi.webp",
   "color": null
@@ -852,24 +880,10 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Limoz, LLC",
-  "updated": "Apr 24, 2026",
+  "updated": "Dec 31, 2026",
   "firstSeen": "20250119",
   "icon": "/store/product.limoz.customer.webp",
   "color": "#086A2E"
- },
- {
-  "id": "product.customer.choffer.shuttle",
-  "name": "Choffer",
-  "rating": null,
-  "installs": "1K+",
-  "url": "https://play.google.com/store/apps/details?id=product.customer.choffer.shuttle&hl=en&gl=IN",
-  "side": "rider",
-  "setUpByHim": false,
-  "developer": "Choffer Technology",
-  "updated": "Feb 4, 2025",
-  "firstSeen": null,
-  "icon": "/store/product.customer.choffer.shuttle.webp",
-  "color": "#FF0000"
  },
  {
   "id": "product.customer.ttcab",
@@ -880,24 +894,10 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "Iris Technologies Ltd",
-  "updated": "Oct 28, 2024",
+  "updated": "Oct 29, 2024",
   "firstSeen": null,
   "icon": "/store/product.customer.ttcab.webp",
   "color": "#D90000"
- },
- {
-  "id": "com.cabby.customer",
-  "name": "Cabby",
-  "rating": null,
-  "installs": "1K+",
-  "url": "https://play.google.com/store/apps/details?id=com.cabby.customer&hl=en&gl=IN",
-  "side": "rider",
-  "setUpByHim": false,
-  "developer": "CABBY FOR ELECTRONIC TRANSPORT SERVICES CO. L.L.C",
-  "updated": "Nov 30, 2025",
-  "firstSeen": null,
-  "icon": "/store/com.cabby.customer.webp",
-  "color": "#E62566"
  },
  {
   "id": "com.leiwand.user",
@@ -922,7 +922,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "Hitch Limited",
-  "updated": "Aug 20, 2026",
+  "updated": "Dec 3, 2026",
   "firstSeen": "20160915",
   "icon": "/store/com.hitch.driver.webp",
   "color": null
@@ -936,7 +936,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": true,
   "developer": "TAPP RideShare",
-  "updated": "Sep 18, 2024",
+  "updated": "Sep 19, 2024",
   "firstSeen": null,
   "icon": "/store/product.driver.tapp.webp",
   "color": null
@@ -992,7 +992,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "Pikmi Global Company",
-  "updated": "Aug 5, 2024",
+  "updated": "Aug 6, 2024",
   "firstSeen": null,
   "icon": "/store/production.pikmi.driver.webp",
   "color": null
@@ -1006,7 +1006,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "B TAXI",
-  "updated": "Nov 16, 2026",
+  "updated": "Dec 8, 2026",
   "firstSeen": null,
   "icon": "/store/btaxi.rides.driver.webp",
   "color": null
@@ -1020,7 +1020,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "B TAXI",
-  "updated": "Nov 11, 2026",
+  "updated": "Dec 18, 2026",
   "firstSeen": null,
   "icon": "/store/btaxi.rides.passenger.webp",
   "color": null
@@ -1082,20 +1082,6 @@ export const fleet = [
   "color": null
  },
  {
-  "id": "production.redplate.driver",
-  "name": "InterMetroONE Transporter",
-  "rating": 4.6,
-  "installs": "100+",
-  "url": "https://play.google.com/store/apps/details?id=production.redplate.driver&hl=en&gl=IN",
-  "side": "driver",
-  "setUpByHim": false,
-  "developer": "Redplate Technologies Jamaica Limited",
-  "updated": "Sep 10, 2024",
-  "firstSeen": null,
-  "icon": "/store/production.redplate.driver.webp",
-  "color": null
- },
- {
   "id": "product.driver.one",
   "name": "1Drive",
   "rating": 3.8,
@@ -1107,6 +1093,20 @@ export const fleet = [
   "updated": "Feb 7, 2025",
   "firstSeen": null,
   "icon": "/store/product.driver.one.webp",
+  "color": null
+ },
+ {
+  "id": "production.redplate.driver",
+  "name": "InterMetroONE Transporter",
+  "rating": null,
+  "installs": "100+",
+  "url": "https://play.google.com/store/apps/details?id=production.redplate.driver&hl=en&gl=IN",
+  "side": "driver",
+  "setUpByHim": false,
+  "developer": "Redplate Technologies Jamaica Limited",
+  "updated": "Sep 10, 2024",
+  "firstSeen": null,
+  "icon": "/store/production.redplate.driver.webp",
   "color": null
  },
  {
@@ -1132,7 +1132,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "ROMI ride",
-  "updated": "Apr 28, 2025",
+  "updated": "Apr 29, 2025",
   "firstSeen": "20250713",
   "icon": "/store/production.romi.driver.webp",
   "color": null
@@ -1146,7 +1146,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "ROMI ride",
-  "updated": "Apr 28, 2025",
+  "updated": "Apr 29, 2025",
   "firstSeen": "20250713",
   "icon": "/store/production.romi.customer.webp",
   "color": "#ff570b"
@@ -1222,6 +1222,20 @@ export const fleet = [
   "color": null
  },
  {
+  "id": "product.driver.angel",
+  "name": "Island Drive",
+  "rating": 4.3,
+  "installs": "50+",
+  "url": "https://play.google.com/store/apps/details?id=product.driver.angel&hl=en&gl=IN",
+  "side": "driver",
+  "setUpByHim": false,
+  "developer": "Mr. & Mrs. Punta Cana",
+  "updated": "Dec 12, 2025",
+  "firstSeen": null,
+  "icon": "/store/product.driver.angel.webp",
+  "color": null
+ },
+ {
   "id": "product.driver.roda",
   "name": "RODA Driver",
   "rating": null,
@@ -1236,20 +1250,6 @@ export const fleet = [
   "color": null
  },
  {
-  "id": "product.driver.angel",
-  "name": "Island Drive",
-  "rating": null,
-  "installs": "50+",
-  "url": "https://play.google.com/store/apps/details?id=product.driver.angel&hl=en&gl=IN",
-  "side": "driver",
-  "setUpByHim": false,
-  "developer": "Mr. & Mrs. Punta Cana",
-  "updated": "Dec 12, 2025",
-  "firstSeen": null,
-  "icon": "/store/product.driver.angel.webp",
-  "color": null
- },
- {
   "id": "product.customer.btaxi",
   "name": "TAXI NEXLA",
   "rating": null,
@@ -1258,7 +1258,7 @@ export const fleet = [
   "side": "rider",
   "setUpByHim": false,
   "developer": "B TAXI",
-  "updated": "Mar 6, 2025",
+  "updated": "Mar 7, 2025",
   "firstSeen": null,
   "icon": "/store/product.customer.btaxi.webp",
   "color": null
@@ -1272,7 +1272,7 @@ export const fleet = [
   "side": "driver",
   "setUpByHim": false,
   "developer": "B TAXI",
-  "updated": "Mar 6, 2025",
+  "updated": "Mar 7, 2025",
   "firstSeen": null,
   "icon": "/store/product.driver.btaxi.webp",
   "color": null
@@ -1292,7 +1292,7 @@ export const liveClients = [
   "icon": "/store/production.smartbikemobility.customer.webp",
   "color": "#FD7945",
   "setUpByHim": false,
-  "rating": 3.5,
+  "rating": 4.1,
   "apps": [
    {
     "id": "production.smartbikemobility.customer",
@@ -1300,7 +1300,7 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=production.smartbikemobility.customer&hl=en&gl=IN",
     "side": "rider",
     "installs": "1M+",
-    "rating": 3.5,
+    "rating": 4.1,
     "updated": "Sep 20, 2026"
    }
   ]
@@ -1341,7 +1341,7 @@ export const liveClients = [
   "icon": "/store/production.ttrides.customer.webp",
   "color": "#CC3333",
   "setUpByHim": false,
-  "rating": 5,
+  "rating": 4.5,
   "apps": [
    {
     "id": "production.ttrides.customer",
@@ -1350,7 +1350,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "100K+",
     "rating": 5,
-    "updated": "Nov 4, 2026"
+    "updated": "Dec 9, 2026"
    },
    {
     "id": "production.ttrides.driver",
@@ -1358,7 +1358,7 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=production.ttrides.driver&hl=en&gl=IN",
     "side": "driver",
     "installs": "50K+",
-    "rating": null,
+    "rating": 4,
     "updated": "May 4, 2026"
    }
   ]
@@ -1379,7 +1379,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "100K+",
     "rating": 4.7,
-    "updated": "Nov 23, 2026"
+    "updated": "Dec 23, 2026"
    },
    {
     "id": "production.zofeur.driver",
@@ -1388,7 +1388,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "50K+",
     "rating": 4.7,
-    "updated": "Nov 24, 2026"
+    "updated": "Dec 24, 2026"
    }
   ]
  },
@@ -1422,35 +1422,6 @@ export const liveClients = [
   ]
  },
  {
-  "key": "qooxytechnologies",
-  "name": "Qooxy",
-  "developer": "Qooxy  Technologies",
-  "icon": "/store/production.qooxy.customer.webp",
-  "color": "#F19F41",
-  "setUpByHim": false,
-  "rating": 3.7,
-  "apps": [
-   {
-    "id": "production.qooxy.customer",
-    "name": "Qooxy: Livraison à domicile",
-    "url": "https://play.google.com/store/apps/details?id=production.qooxy.customer&hl=en&gl=IN",
-    "side": "rider",
-    "installs": "100K+",
-    "rating": 3.7,
-    "updated": "Nov 10, 2026"
-   },
-   {
-    "id": "production.qooxy.driver",
-    "name": "Qooxy Agent",
-    "url": "https://play.google.com/store/apps/details?id=production.qooxy.driver&hl=en&gl=IN",
-    "side": "driver",
-    "installs": "10K+",
-    "rating": null,
-    "updated": "Dec 1, 2026"
-   }
-  ]
- },
- {
   "key": "tmpsa",
   "name": "ASAP",
   "developer": "TMP S.A.",
@@ -1466,7 +1437,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "100K+",
     "rating": 3.6,
-    "updated": "Sep 2, 2026"
+    "updated": "Dec 2, 2026"
    }
   ]
  },
@@ -1495,7 +1466,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "50K+",
     "rating": 3.9,
-    "updated": "Oct 12, 2026"
+    "updated": "Jan 1, 2027"
    }
   ]
  },
@@ -1516,6 +1487,35 @@ export const liveClients = [
     "installs": "100K+",
     "rating": 2.8,
     "updated": "Jul 6, 2026"
+   }
+  ]
+ },
+ {
+  "key": "qooxyservices",
+  "name": "Qooxy",
+  "developer": "Qooxy Services",
+  "icon": "/store/production.qooxy.customer.webp",
+  "color": "#F19F41",
+  "setUpByHim": false,
+  "rating": null,
+  "apps": [
+   {
+    "id": "production.qooxy.customer",
+    "name": "Qooxy: Livraison à domicile",
+    "url": "https://play.google.com/store/apps/details?id=production.qooxy.customer&hl=en&gl=IN",
+    "side": "rider",
+    "installs": "100K+",
+    "rating": null,
+    "updated": "Nov 10, 2026"
+   },
+   {
+    "id": "production.qooxy.driver",
+    "name": "Qooxy Agent",
+    "url": "https://play.google.com/store/apps/details?id=production.qooxy.driver&hl=en&gl=IN",
+    "side": "driver",
+    "installs": "10K+",
+    "rating": null,
+    "updated": "Dec 31, 2026"
    }
   ]
  },
@@ -1564,7 +1564,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "50K+",
     "rating": 5,
-    "updated": "Nov 25, 2026"
+    "updated": "Dec 22, 2026"
    },
    {
     "id": "driver.production.delivermett",
@@ -1573,7 +1573,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "10K+",
     "rating": null,
-    "updated": "Jan 14, 2026"
+    "updated": "Jan 15, 2026"
    }
   ]
  },
@@ -1593,7 +1593,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "50K+",
     "rating": 4.8,
-    "updated": "Nov 27, 2026"
+    "updated": "Dec 16, 2026"
    },
    {
     "id": "com.hitch.driver",
@@ -1602,7 +1602,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "1K+",
     "rating": null,
-    "updated": "Aug 20, 2026"
+    "updated": "Dec 3, 2026"
    }
   ]
  },
@@ -1622,7 +1622,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "50K+",
     "rating": 4.5,
-    "updated": "Nov 27, 2026"
+    "updated": "Dec 18, 2026"
    }
   ]
  },
@@ -1633,7 +1633,7 @@ export const liveClients = [
   "icon": "/store/product.customer.bena.webp",
   "color": null,
   "setUpByHim": false,
-  "rating": 4.1,
+  "rating": null,
   "apps": [
    {
     "id": "product.customer.bena",
@@ -1641,7 +1641,7 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=product.customer.bena&hl=en&gl=IN",
     "side": "rider",
     "installs": "50K+",
-    "rating": 4.1,
+    "rating": null,
     "updated": "Sep 4, 2026"
    },
    {
@@ -1671,7 +1671,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "10K+",
     "rating": 4.6,
-    "updated": "May 4, 2026"
+    "updated": "May 5, 2026"
    },
    {
     "id": "product.driver.rio",
@@ -1679,14 +1679,34 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=product.driver.rio&hl=en&gl=IN",
     "side": "driver",
     "installs": "1K+",
-    "rating": 4.7,
-    "updated": "May 4, 2026"
+    "rating": 4.8,
+    "updated": "May 5, 2026"
+   }
+  ]
+ },
+ {
+  "key": "pannagatechnologies",
+  "name": "Pamdriver: Driver & Delivery",
+  "developer": "Pannaga Technologies",
+  "icon": "/store/com.tryapptivities.pamdriver.webp",
+  "color": null,
+  "setUpByHim": false,
+  "rating": 4,
+  "apps": [
+   {
+    "id": "com.tryapptivities.pamdriver",
+    "name": "Pamdriver: Driver & Delivery",
+    "url": "https://play.google.com/store/apps/details?id=com.tryapptivities.pamdriver&hl=en&gl=IN",
+    "side": "driver",
+    "installs": "10K+",
+    "rating": 4,
+    "updated": "Nov 10, 2023"
    }
   ]
  },
  {
   "key": "adorbittechlimited",
-  "name": "Neon Velocity",
+  "name": "Search Everything",
   "developer": "ADORBIT TECH LIMITED",
   "icon": "/store/production.smartride.customer.webp",
   "color": "#CC3333",
@@ -1695,21 +1715,21 @@ export const liveClients = [
   "apps": [
    {
     "id": "production.smartride.customer",
-    "name": "Neon Velocity",
+    "name": "Search Everything",
     "url": "https://play.google.com/store/apps/details?id=production.smartride.customer&hl=en&gl=IN",
     "side": "rider",
     "installs": "10K+",
-    "rating": 4.6,
-    "updated": "Aug 12, 2026"
+    "rating": null,
+    "updated": "Dec 11, 2026"
    },
    {
     "id": "production.smartride.driver",
-    "name": "Starforge Bastion",
+    "name": "Drain the Tube",
     "url": "https://play.google.com/store/apps/details?id=production.smartride.driver&hl=en&gl=IN",
     "side": "driver",
     "installs": "10K+",
-    "rating": 3.3,
-    "updated": "Aug 12, 2026"
+    "rating": 3.9,
+    "updated": "Dec 11, 2026"
    }
   ]
  },
@@ -1767,27 +1787,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "10K+",
     "rating": 3.3,
-    "updated": "Jun 27, 2023"
-   }
-  ]
- },
- {
-  "key": "pannagatechnologies",
-  "name": "Pamdriver: Driver & Delivery",
-  "developer": "Pannaga Technologies",
-  "icon": "/store/com.tryapptivities.pamdriver.webp",
-  "color": null,
-  "setUpByHim": false,
-  "rating": null,
-  "apps": [
-   {
-    "id": "com.tryapptivities.pamdriver",
-    "name": "Pamdriver: Driver & Delivery",
-    "url": "https://play.google.com/store/apps/details?id=com.tryapptivities.pamdriver&hl=en&gl=IN",
-    "side": "driver",
-    "installs": "10K+",
-    "rating": null,
-    "updated": "Nov 10, 2023"
+    "updated": "Jun 28, 2023"
    }
   ]
  },
@@ -1807,7 +1807,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "10K+",
     "rating": null,
-    "updated": "Nov 21, 2026"
+    "updated": "Dec 19, 2026"
    },
    {
     "id": "production.hovr.driver",
@@ -1816,7 +1816,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "10K+",
     "rating": null,
-    "updated": "Nov 21, 2026"
+    "updated": "Dec 19, 2026"
    }
   ]
  },
@@ -1836,7 +1836,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "10K+",
     "rating": null,
-    "updated": "Sep 8, 2026"
+    "updated": "Dec 9, 2026"
    },
    {
     "id": "product.driver.hola",
@@ -1845,7 +1845,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "1K+",
     "rating": 5,
-    "updated": "Sep 8, 2026"
+    "updated": "Dec 9, 2026"
    }
   ]
  },
@@ -1908,9 +1908,9 @@ export const liveClients = [
   ]
  },
  {
-  "key": "humlimitedliabilitycompany",
+  "key": "huminc",
   "name": "HUM",
-  "developer": "HUM Limited Liability Company",
+  "developer": "HUM, Inc",
   "icon": "/store/production.hum.customer.webp",
   "color": "#1BAFA1",
   "setUpByHim": false,
@@ -1932,7 +1932,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "10K+",
     "rating": null,
-    "updated": "Dec 15, 2025"
+    "updated": "Dec 16, 2025"
    }
   ]
  },
@@ -1966,6 +1966,35 @@ export const liveClients = [
   ]
  },
  {
+  "key": "toasttechnologiesltd",
+  "name": "NAIRAXI",
+  "developer": "TOAST TECHNOLOGIES LTD",
+  "icon": "/store/production.nairaxi.customer.webp",
+  "color": "#4FB852",
+  "setUpByHim": false,
+  "rating": 4.8,
+  "apps": [
+   {
+    "id": "production.nairaxi.customer",
+    "name": "NAIRAXI- Ride, Shop, Delivery",
+    "url": "https://play.google.com/store/apps/details?id=production.nairaxi.customer&hl=en&gl=IN",
+    "side": "rider",
+    "installs": "5K+",
+    "rating": 4.8,
+    "updated": "Apr 17, 2024"
+   },
+   {
+    "id": "production.nairaxi.driver",
+    "name": "NAIRAXI DRIVER",
+    "url": "https://play.google.com/store/apps/details?id=production.nairaxi.driver&hl=en&gl=IN",
+    "side": "driver",
+    "installs": "1K+",
+    "rating": null,
+    "updated": "Jul 31, 2023"
+   }
+  ]
+ },
+ {
   "key": "crowdforce",
   "name": "Super",
   "developer": "CROWD FORCE",
@@ -1981,7 +2010,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "5K+",
     "rating": 4.1,
-    "updated": "Oct 7, 2026"
+    "updated": "Oct 8, 2026"
    },
    {
     "id": "product.superapp.driver",
@@ -2001,7 +2030,7 @@ export const liveClients = [
   "icon": "/store/production.nawi.customer.webp",
   "color": "#2B8741",
   "setUpByHim": false,
-  "rating": null,
+  "rating": 3.2,
   "apps": [
    {
     "id": "production.nawi.customer",
@@ -2009,7 +2038,7 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=production.nawi.customer&hl=en&gl=IN",
     "side": "rider",
     "installs": "5K+",
-    "rating": null,
+    "rating": 3.2,
     "updated": "Aug 21, 2024"
    },
    {
@@ -2024,13 +2053,13 @@ export const liveClients = [
   ]
  },
  {
-  "key": "woulib",
+  "key": "bnjtrans",
   "name": "Woulib",
-  "developer": "WOULIB",
+  "developer": "BNJ TRANS",
   "icon": "/store/production.woulib.customer.webp",
   "color": "#F2C50E",
   "setUpByHim": false,
-  "rating": null,
+  "rating": 4.4,
   "apps": [
    {
     "id": "production.woulib.customer",
@@ -2039,7 +2068,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "5K+",
     "rating": null,
-    "updated": "Nov 26, 2025"
+    "updated": "Dec 17, 2026"
    },
    {
     "id": "production.woulib.driver",
@@ -2047,8 +2076,8 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=production.woulib.driver&hl=en&gl=IN",
     "side": "driver",
     "installs": "1K+",
-    "rating": null,
-    "updated": "Oct 28, 2025"
+    "rating": 4.4,
+    "updated": "Dec 17, 2026"
    }
   ]
  },
@@ -2097,7 +2126,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "5K+",
     "rating": null,
-    "updated": "May 14, 2024"
+    "updated": "May 15, 2024"
    },
    {
     "id": "production.pikmi.driver",
@@ -2106,36 +2135,56 @@ export const liveClients = [
     "side": "driver",
     "installs": "1K+",
     "rating": null,
-    "updated": "Aug 5, 2024"
+    "updated": "Aug 6, 2024"
    }
   ]
  },
  {
-  "key": "toasttechnologiesltd",
-  "name": "NAIRAXI",
-  "developer": "TOAST TECHNOLOGIES LTD",
-  "icon": "/store/production.nairaxi.customer.webp",
-  "color": "#4FB852",
+  "key": "cabbyforelectronictransportservicescollc",
+  "name": "Cabby",
+  "developer": "CABBY FOR ELECTRONIC TRANSPORT SERVICES CO. L.L.C",
+  "icon": "/store/com.cabby.customer.webp",
+  "color": "#E62566",
   "setUpByHim": false,
   "rating": null,
   "apps": [
    {
-    "id": "production.nairaxi.customer",
-    "name": "NAIRAXI- Ride, Shop, Delivery",
-    "url": "https://play.google.com/store/apps/details?id=production.nairaxi.customer&hl=en&gl=IN",
+    "id": "com.cabby.customer",
+    "name": "Cabby",
+    "url": "https://play.google.com/store/apps/details?id=com.cabby.customer&hl=en&gl=IN",
     "side": "rider",
     "installs": "5K+",
     "rating": null,
-    "updated": "Apr 17, 2024"
+    "updated": "Nov 30, 2025"
+   }
+  ]
+ },
+ {
+  "key": "choffertechnology",
+  "name": "Choffer",
+  "developer": "Choffer Technology",
+  "icon": "/store/product.customer.choffer.shuttle.webp",
+  "color": "#FF0000",
+  "setUpByHim": false,
+  "rating": 4.3,
+  "apps": [
+   {
+    "id": "product.customer.choffer.shuttle",
+    "name": "Choffer",
+    "url": "https://play.google.com/store/apps/details?id=product.customer.choffer.shuttle&hl=en&gl=IN",
+    "side": "rider",
+    "installs": "1K+",
+    "rating": 4.3,
+    "updated": "Feb 5, 2025"
    },
    {
-    "id": "production.nairaxi.driver",
-    "name": "NAIRAXI DRIVER",
-    "url": "https://play.google.com/store/apps/details?id=production.nairaxi.driver&hl=en&gl=IN",
+    "id": "product.driver.choffer",
+    "name": "Choffer Driver",
+    "url": "https://play.google.com/store/apps/details?id=product.driver.choffer&hl=en&gl=IN",
     "side": "driver",
-    "installs": "1K+",
+    "installs": "100+",
     "rating": null,
-    "updated": "Jul 31, 2023"
+    "updated": "Aug 3, 2024"
    }
   ]
  },
@@ -2146,7 +2195,7 @@ export const liveClients = [
   "icon": "/store/product.customer.driveme.webp",
   "color": "#379CC9",
   "setUpByHim": false,
-  "rating": null,
+  "rating": 4,
   "apps": [
    {
     "id": "product.customer.driveme",
@@ -2154,7 +2203,7 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=product.customer.driveme&hl=en&gl=IN",
     "side": "rider",
     "installs": "1K+",
-    "rating": null,
+    "rating": 4,
     "updated": "Aug 30, 2024"
    },
    {
@@ -2184,7 +2233,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "1K+",
     "rating": null,
-    "updated": "May 27, 2025"
+    "updated": "May 28, 2025"
    },
    {
     "id": "product.driver.yuber",
@@ -2213,7 +2262,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "1K+",
     "rating": null,
-    "updated": "Nov 11, 2026"
+    "updated": "Dec 31, 2026"
    },
    {
     "id": "product.driver.roda",
@@ -2271,7 +2320,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "1K+",
     "rating": null,
-    "updated": "Dec 7, 2024"
+    "updated": "Dec 8, 2024"
    },
    {
     "id": "product.driver.salamtaxi",
@@ -2300,7 +2349,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "1K+",
     "rating": null,
-    "updated": "Apr 24, 2026"
+    "updated": "Dec 31, 2026"
    },
    {
     "id": "com.limoz.driver",
@@ -2310,35 +2359,6 @@ export const liveClients = [
     "installs": "100+",
     "rating": null,
     "updated": "Sep 11, 2026"
-   }
-  ]
- },
- {
-  "key": "choffertechnology",
-  "name": "Choffer",
-  "developer": "Choffer Technology",
-  "icon": "/store/product.customer.choffer.shuttle.webp",
-  "color": "#FF0000",
-  "setUpByHim": false,
-  "rating": null,
-  "apps": [
-   {
-    "id": "product.customer.choffer.shuttle",
-    "name": "Choffer",
-    "url": "https://play.google.com/store/apps/details?id=product.customer.choffer.shuttle&hl=en&gl=IN",
-    "side": "rider",
-    "installs": "1K+",
-    "rating": null,
-    "updated": "Feb 4, 2025"
-   },
-   {
-    "id": "product.driver.choffer",
-    "name": "Choffer Driver",
-    "url": "https://play.google.com/store/apps/details?id=product.driver.choffer&hl=en&gl=IN",
-    "side": "driver",
-    "installs": "100+",
-    "rating": null,
-    "updated": "Aug 3, 2024"
    }
   ]
  },
@@ -2358,7 +2378,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "1K+",
     "rating": null,
-    "updated": "Oct 28, 2024"
+    "updated": "Oct 29, 2024"
    },
    {
     "id": "product.clicklabs.ttcab.driver",
@@ -2368,26 +2388,6 @@ export const liveClients = [
     "installs": "500+",
     "rating": null,
     "updated": "Mar 20, 2023"
-   }
-  ]
- },
- {
-  "key": "cabbyforelectronictransportservicescollc",
-  "name": "Cabby",
-  "developer": "CABBY FOR ELECTRONIC TRANSPORT SERVICES CO. L.L.C",
-  "icon": "/store/com.cabby.customer.webp",
-  "color": "#E62566",
-  "setUpByHim": false,
-  "rating": null,
-  "apps": [
-   {
-    "id": "com.cabby.customer",
-    "name": "Cabby",
-    "url": "https://play.google.com/store/apps/details?id=com.cabby.customer&hl=en&gl=IN",
-    "side": "rider",
-    "installs": "1K+",
-    "rating": null,
-    "updated": "Nov 30, 2025"
    }
   ]
  },
@@ -2436,7 +2436,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "1K+",
     "rating": null,
-    "updated": "Sep 18, 2024"
+    "updated": "Sep 19, 2024"
    }
   ]
  },
@@ -2456,7 +2456,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "1K+",
     "rating": null,
-    "updated": "Nov 11, 2026"
+    "updated": "Dec 18, 2026"
    },
    {
     "id": "product.customer.btaxi",
@@ -2465,7 +2465,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "10+",
     "rating": null,
-    "updated": "Mar 6, 2025"
+    "updated": "Mar 7, 2025"
    },
    {
     "id": "btaxi.rides.driver",
@@ -2474,7 +2474,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "1K+",
     "rating": null,
-    "updated": "Nov 16, 2026"
+    "updated": "Dec 8, 2026"
    },
    {
     "id": "product.driver.btaxi",
@@ -2483,7 +2483,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "5+",
     "rating": null,
-    "updated": "Mar 6, 2025"
+    "updated": "Mar 7, 2025"
    }
   ]
  },
@@ -2494,7 +2494,7 @@ export const liveClients = [
   "icon": "/store/production.redplate.customer.new.webp",
   "color": "#e20613",
   "setUpByHim": false,
-  "rating": 4.6,
+  "rating": null,
   "apps": [
    {
     "id": "production.redplate.customer.new",
@@ -2511,7 +2511,7 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=production.redplate.driver&hl=en&gl=IN",
     "side": "driver",
     "installs": "100+",
-    "rating": 4.6,
+    "rating": null,
     "updated": "Sep 10, 2024"
    }
   ]
@@ -2532,7 +2532,7 @@ export const liveClients = [
     "side": "rider",
     "installs": "100+",
     "rating": null,
-    "updated": "Apr 28, 2025"
+    "updated": "Apr 29, 2025"
    },
    {
     "id": "production.romi.driver",
@@ -2541,7 +2541,7 @@ export const liveClients = [
     "side": "driver",
     "installs": "100+",
     "rating": null,
-    "updated": "Apr 28, 2025"
+    "updated": "Apr 29, 2025"
    }
   ]
  },
@@ -2552,7 +2552,7 @@ export const liveClients = [
   "icon": "/store/product.customer.angel.webp",
   "color": null,
   "setUpByHim": false,
-  "rating": null,
+  "rating": 4.3,
   "apps": [
    {
     "id": "product.customer.angel",
@@ -2569,7 +2569,7 @@ export const liveClients = [
     "url": "https://play.google.com/store/apps/details?id=product.driver.angel&hl=en&gl=IN",
     "side": "driver",
     "installs": "50+",
-    "rating": null,
+    "rating": 4.3,
     "updated": "Dec 12, 2025"
    }
   ]
@@ -5276,7 +5276,7 @@ export const fleetStats = {
   "live": 88,
   "setUpByHim": 10,
   "carryingHisCommits": 79,
-  "installFloor": 3021115,
+  "installFloor": 3025115,
   "developers": 47,
   "delisted": 90,
   "archiveChecked": 1257,
@@ -5314,13 +5314,18 @@ export const lastShipped = [
  },
  {
   "year": 2025,
-  "live": 19,
+  "live": 17,
   "gone": 4
  },
  {
   "year": 2026,
-  "live": 42,
+  "live": 43,
   "gone": 1
+ },
+ {
+  "year": 2027,
+  "live": 1,
+  "gone": 0
  }
 ] as const;
 
@@ -5329,4 +5334,4 @@ export const storeGeneratedAt = "2026-10-01";
 /** When a --published-only run last re-verified every listing above against
  *  live Play. check-freshness.mjs reads max(storeGeneratedAt, storeVerifiedAt),
  *  the one stamp that is the run time by definition (G13's one exception). */
-export const storeVerifiedAt = "2026-12-16";
+export const storeVerifiedAt = "2027-01-01";
